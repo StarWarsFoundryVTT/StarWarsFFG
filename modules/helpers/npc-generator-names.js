@@ -4,6 +4,8 @@ const PREFIX = "SWFFG.NpcGenerator.NameTables";
 export const NAME_TABLES = "npcGeneratorNameTables";
 // set once the starter tables are made, so a GM who deletes them doesn't get them back on the next load
 export const NAME_TABLES_SEEDED = "npcGeneratorNameTablesSeeded";
+// the world compendium the starter tables go in
+const NAMES_PACK = "npc-names";
 
 /** Every preset with names as [key, preset]. The defaults' key is "", since their names are for every NPC */
 function presetsWithNames(config = CONFIG.FFG.npcGenerator) {
@@ -23,11 +25,23 @@ function wordsOf(list) {
   return words.map((word) => word.trim()).filter(Boolean);
 }
 
+/** The world compendium the starter name tables go in, made the first time it's needed */
+async function namesPack() {
+  const pack = game.packs.get(`world.${NAMES_PACK}`);
+  if (pack) return pack;
+  return foundry.documents.collections.CompendiumCollection.createCompendium({
+    name: NAMES_PACK,
+    label: game.i18n.localize(`${PREFIX}.Folder`),
+    type: "RollTable",
+  });
+}
+
 /**
- * Makes a roll table for each preset name list, in an "NPC Names" folder with a subfolder per archetype and
- * modifier. Returns the links for the name tables setting, as [{ scope, part, table }]
+ * Makes a roll table for each preset name list, in the NPC Names compendium, under an "NPC Names" folder with a
+ * subfolder per archetype and modifier. Returns the links for the name tables setting, as [{ scope, part, table }]
  */
 export async function createNameTables() {
+  const pack = await namesPack();
   // ids are set here, since createDocuments returns documents sorted by name rather than in the order given
   const folder = (name, parent) => ({ _id: foundry.utils.randomID(), name: name, type: "RollTable", folder: parent });
   const root = folder(game.i18n.localize(`${PREFIX}.Folder`), null);
@@ -52,12 +66,13 @@ export async function createNameTables() {
         results: words.map((word, i) => ({ type: "text", name: word, range: [i + 1, i + 1] })),
       };
       tables.push(table);
-      links.push({ scope: scope, part: part, table: `RollTable.${table._id}` });
+      links.push({ scope: scope, part: part, table: `Compendium.${pack.collection}.RollTable.${table._id}` });
     }
   }
-  await Folder.implementation.create(root, { keepId: true });
-  await Folder.implementation.createDocuments(folders, { keepId: true });
-  await RollTable.implementation.createDocuments(tables, { keepId: true });
+  const options = { pack: pack.collection, keepId: true };
+  await Folder.implementation.create(root, options);
+  await Folder.implementation.createDocuments(folders, options);
+  await RollTable.implementation.createDocuments(tables, options);
   return links;
 }
 
@@ -107,7 +122,13 @@ export class NpcNameTables extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const [, preset] of presetsWithNames()) {
       for (const part of Object.keys(preset.names)) parts[part] = partLabel(part);
     }
+    // the world's tables, then those in every roll table compendium, e.g., the NPC Names one
     const tables = game.tables.map((table) => ({ value: table.uuid, label: table.name }));
+    for (const pack of game.packs.filter((pack) => pack.documentName === "RollTable")) {
+      for (const entry of await pack.getIndex()) {
+        tables.push({ value: entry.uuid, label: `${entry.name} (${pack.metadata.label})` });
+      }
+    }
     game.i18n.sortObjects(tables, "label");
     return Object.assign(context, { rows: this._rows, scopes: scopes, parts: parts, tables: tables });
   }

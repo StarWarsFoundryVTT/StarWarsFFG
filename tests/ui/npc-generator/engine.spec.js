@@ -197,7 +197,7 @@ function entries(tables, scope, part) {
 
 const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
 
-test('a GM\'s first load makes a starter roll table for each name list', async ({ page }) => {
+test('a GM\'s first load makes a starter roll table for each name list in a compendium', async ({ page }) => {
   const tables = await starterTables(page);
   const made = await page.evaluate(async () => {
     const links = game.settings.get('starwarsffg', 'npcGeneratorNameTables');
@@ -205,6 +205,7 @@ test('a GM\'s first load makes a starter roll table for each name list', async (
     // the table linked to one list, e.g., the soldier's titles
     const linked = (scope, part) => docs[links.findIndex((link) => link.scope === scope && link.part === part)];
     return {
+      packs: [...new Set(docs.map((doc) => doc?.pack))],
       folders: [...new Set(docs.map((doc) => doc?.folder?.folder?.name ?? doc?.folder?.name))],
       soldierTitles: game.i18n.localize('SWFFG.NpcGenerator.Names.Soldier.Title').split(',').map((w) => w.trim()),
       familyNames: CONFIG.FFG.npcGenerator.defaults.names.family,
@@ -219,7 +220,8 @@ test('a GM\'s first load makes a starter roll table for each name list', async (
     };
   });
 
-  expect(made.folders, 'every table is in the NPC Names folder').toEqual(['NPC Names']);
+  expect(made.packs, 'every table is in the NPC Names compendium, not the world').toEqual(['world.npc-names']);
+  expect(made.folders, 'under its NPC Names folder').toEqual(['NPC Names']);
   expect(made.misfiled, 'and in the subfolder for its archetype or modifier').toEqual([]);
   expect(entries(tables, '', 'family'), 'the shared family names').toEqual(made.familyNames);
   expect(

@@ -1218,7 +1218,7 @@
   "SWFFG.NpcGenerator.NameTables.Folder": "NPC Names",
   "SWFFG.NpcGenerator.NameTables.TableName": "{scope}: {part}",
   "SWFFG.NpcGenerator.NameTables.Restore": "Restore starter tables",
-  "SWFFG.NpcGenerator.NameTables.RestoreHint": "Makes a fresh copy of the tables the system started with, in a new NPC Names folder",
+  "SWFFG.NpcGenerator.NameTables.RestoreHint": "Makes a fresh copy of the tables the system started with",
   "SWFFG.NpcGenerator.NameTables.Save": "Save",
   "SWFFG.NpcGenerator.Archetype.Soldier": "Soldier",
   "SWFFG.NpcGenerator.Archetype.Sniper": "Sniper",
