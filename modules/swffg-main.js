@@ -446,6 +446,15 @@ Hooks.once("init", async function () {
     default: "",
     type: String,
   });
+  // abilities the NPC generator can give
+  game.settings.register("starwarsffg", "abilityCompendiums", {
+    name: game.i18n.localize("SWFFG.Settings.Purchase.Ability.Name"),
+    hint: game.i18n.localize("SWFFG.Settings.Purchase.Ability.Hint"),
+    scope: "world",
+    config: false,
+    default: "world.star-wars-adversary-abilities",
+    type: String,
+  });
   // backgrounds
   game.settings.register("starwarsffg", "backgroundCompendiums", {
     name: game.i18n.localize("SWFFG.Settings.Purchase.Background.Name"),

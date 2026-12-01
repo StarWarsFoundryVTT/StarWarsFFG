@@ -54,7 +54,7 @@ test('the Actors sidebar opens the generator on a previewed NPC', async ({ page 
     (all) => all.map((section) => section.dataset.section),
   );
   expect(sections, 'stats come straight after characteristics').toEqual(
-    ['species', 'characteristics', 'stats', 'skills', 'talents', 'gear'],
+    ['species', 'characteristics', 'stats', 'skills', 'talents', 'abilities', 'gear'],
   );
 });
 

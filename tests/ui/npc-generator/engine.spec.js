@@ -29,6 +29,16 @@ const ARSENAL = [
   weapon('qa vibroknife', 'Melee', 'Engaged', ['cutting edge melee']),
 ];
 
+const ability = (name, tags) => ({ name: name, type: 'ability', system: { metadata: { tags: tags } } });
+
+const ABILITIES = [
+  ability('qa command', ['npc ability', 'leader', 'tactics']),
+  ability('qa rage', ['npc ability', 'brute', 'melee']),
+  ability('qa second turn', ['npc ability', 'nemesis']),
+  // an ability that isn't tagged for the generator, though it has an officer's tag
+  ability('qa untagged order', ['leader']),
+];
+
 const TALENTS = [
   { name: 'Adversary', type: 'talent', system: { ranks: { ranked: true } } },
   { name: 'Brace', type: 'talent', system: { ranks: { ranked: true } } },
@@ -43,7 +53,7 @@ async function band(page, type, key, tier) {
   }, { type, key, tier });
 }
 
-/** Generates in the page from made-up content. `raw` holds plain item, species, and talent data */
+/** Generates in the page from made-up content. `raw` holds plain item, species, talent, and ability data */
 async function generate(page, options, raw = {}) {
   return page.evaluate(async ({ engine, options, raw }) => {
     const { generate, reroll, toEntry } = await import(engine);
@@ -51,6 +61,7 @@ async function generate(page, options, raw = {}) {
       items: (raw.items ?? []).map((r, i) => toEntry(r, `qa.item.${i}`)),
       species: (raw.species ?? []).map((r, i) => toEntry(r, `qa.species.${i}`)),
       talents: new Map((raw.talents ?? []).map((r, i) => [r.name.toLowerCase(), toEntry(r, `qa.talent.${i}`)])),
+      abilities: (raw.abilities ?? []).map((r, i) => toEntry(r, `qa.ability.${i}`)),
     };
     const { reroll: again, ...rest } = options;
     const draft = await generate({ content, ...rest });
@@ -118,6 +129,32 @@ test('a sniper always carries the long-range weapon for its best combat skill', 
   }
 });
 
+test('abilities are picked by the archetype\'s tags, and only a nemesis gets a nemesis one', async ({ page }) => {
+  const picked = async (type) => {
+    const names = new Set();
+    const counts = [];
+    for (let seed = 1; seed <= 15; seed++) {
+      const options = { archetype: 'officer', type: type, tier: 5, species: false, seed: seed };
+      const { first } = await generate(page, options, { abilities: ABILITIES });
+      counts.push(first.abilities.length);
+      for (const { name } of first.abilities) names.add(name);
+    }
+    return { names: [...names].sort(), most: Math.max(...counts) };
+  };
+  const nemesis = await picked('nemesis');
+  const rival = await picked('rival');
+
+  expect(nemesis.names, 'an officer nemesis gets the leader one and the nemesis one, and nothing else').toEqual([
+    'qa command',
+    'qa second turn',
+  ]);
+  expect(rival.names, 'a rival never gets the nemesis one').toEqual(['qa command']);
+  expect(
+    nemesis.most,
+    'no more than the tier table gives',
+  ).toBeLessThanOrEqual(Math.max(...await band(page, 'nemesis', 'abilities', 5)));
+});
+
 test('a seed repeats its NPC', async ({ page }) => {
   const options = { archetype: 'soldier', type: 'rival', tier: 3, species: false, seed: 77 };
   const { first: once } = await generate(page, options, { items: ARSENAL });
@@ -130,6 +167,30 @@ test('a seed repeats its NPC', async ({ page }) => {
   expect(rerolled.rolls, 'the reroll is counted against its step').toEqual({ skills: 1 });
 });
 
+
+test('a created NPC holds its abilities', async ({ page, world }) => {
+  const source = world.track(await page.evaluate(async () => {
+    const system = { metadata: { tags: ['npc ability', 'leader'] } };
+    const made = await Item.implementation.create({ name: 'qa command', type: 'ability', system: system });
+    return made.uuid;
+  }));
+  const made = await page.evaluate(async ({ engine, source }) => {
+    const { generate, createActor, toEntry } = await import(engine);
+    const raw = (await fromUuid(source)).toObject();
+    const content = { items: [], species: [], talents: new Map(), abilities: [toEntry(raw, source)] };
+    const draft = await generate({ content, archetype: 'officer', type: 'nemesis', tier: 5, species: false, seed: 3 });
+    const actor = await createActor(draft);
+    return {
+      uuid: actor.uuid,
+      drafted: draft.abilities.map((a) => a.name),
+      held: actor.items.filter((item) => item.type === 'ability').map((item) => item.name),
+    };
+  }, { engine: ENGINE, source });
+  world.track(made.uuid);
+
+  expect(made.drafted, 'the draft has the ability').toEqual(['qa command']);
+  expect(made.held, 'and so does the NPC').toEqual(['qa command']);
+});
 
 test('a created NPC holds its species and shows the stats it was rolled with', async ({ page, world }) => {
   const made = await page.evaluate(async (path) => {

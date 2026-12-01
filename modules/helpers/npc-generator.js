@@ -266,6 +266,7 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
       })),
       skills: Object.keys(draft.skills).map((key) => this._skillRow(key)),
       talents: draft.talents.map((talent) => ({ ...talent, ranked: talent.rank > 1 })),
+      abilities: draft.abilities,
       stats: stats,
       locks: Object.fromEntries(SECTIONS.map((s) => [s, !!draft.locks[s]])),
     };

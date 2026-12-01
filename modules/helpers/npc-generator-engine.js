@@ -175,20 +175,22 @@ export function atTier(table, tier, rng) {
 }
 
 /**
- * The species, talents, items, and linked name tables to choose from. The window reads them once, so rerolls are
- * quick
+ * The species, talents, abilities, items, and linked name tables to choose from. The window reads them once, so
+ * rerolls are quick
  */
 export async function loadContent() {
-  const [items, species, talents, nameTables] = await Promise.all([
+  const [items, species, talents, abilities, nameTables] = await Promise.all([
     loadIndex("itemCompendiums", constants.itemTypes),
     loadIndex("speciesCompendiums", ["species"]),
     loadIndex("talentCompendiums", ["talent"]),
+    loadIndex("abilityCompendiums", ["ability"]),
     loadNameTables(),
   ]);
   return {
     items: items,
     species: species,
     talents: new Map(talents.map((talent) => [norm(talent.name), talent])),
+    abilities: abilities,
     nameTables: nameTables,
   };
 }
@@ -394,6 +396,26 @@ async function stepTalents(draft, ctx, rng) {
   }
 }
 
+/** Picks abilities by the recipe's tag search */
+async function stepAbilities(draft, ctx, rng) {
+  const { content, recipe, table, tier } = ctx;
+  draft.abilities = [];
+  if (!table.abilities) return;
+  // only a nemesis can get an ability tagged "nemesis", e.g., a second turn each round
+  const query = { ...recipe.abilities };
+  if (draft.type !== "nemesis") query.exclude = [...(query.exclude ?? []), "nemesis"];
+  else if (query.anyOf?.length) query.anyOf = [...query.anyOf, "nemesis"];
+
+  const taken = new Set();
+  const count = atTier(table.abilities, tier, rng);
+  for (let i = 0; i < count; i++) {
+    const found = pick(content.abilities ?? [], query, rng, taken);
+    if (!found) break;
+    taken.add(found.entry.uuid);
+    draft.abilities.push({ uuid: found.entry.uuid, name: found.entry.name });
+  }
+}
+
 /** Whether an entry passes one of the GM's tag limits: it has an allowed tag (if any are set) and no excluded one */
 function tagsPass(entry, { allow = [], exclude = [] } = {}) {
   if (allow.length && !allow.some((tag) => entry.keys.has(norm(tag)))) return false;
@@ -526,6 +548,7 @@ const STEPS = {
   characteristics: stepCharacteristics,
   skills: stepSkills,
   talents: stepTalents,
+  abilities: stepAbilities,
   gear: stepGear,
   stats: stepStats,
   identity: stepIdentity,
@@ -612,6 +635,7 @@ export async function createActor(draft, { folder } = {}) {
   for (const talent of draft.talents) {
     items.push(await itemData(talent.uuid, { "system.ranks.current": talent.rank }));
   }
+  for (const ability of draft.abilities) items.push(await itemData(ability.uuid));
 
   const system = { ...shown(draft), skills: draft.skills, metadata: { tags: draft.tags } };
   if (draft.species) system.stats.silhouette = { value: draft.species.silhouette };

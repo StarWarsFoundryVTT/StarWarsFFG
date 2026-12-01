@@ -61,6 +61,7 @@ export function mergePreset(base, over) {
     skills: addWeights(base.skills, over.skills),
     species: mergeQuery(base.species, over.species),
     talents: unique(base.talents, over.talents),
+    abilities: mergeQuery(base.abilities, over.abilities),
     gear: gear,
     // a preset's patterns replace those for the same type, e.g., a droid's serial number in place of a name
     namePatterns: { ...base.namePatterns, ...over.namePatterns },
@@ -134,6 +135,7 @@ export function explainModifier(recipe = {}) {
   const skills = shifts(recipe.skills);
   if (skills.length) lines.push(t("Skills", { list: skills.join(", ") }));
   if (recipe.talents?.length) lines.push(t("Talents", { list: recipe.talents.join(", ") }));
+  if (recipe.abilities) lines.push(t("Abilities", { query: describeQuery(recipe.abilities) }));
   if (odds(true)) lines.push(t("Prefer", { list: odds(true) }));
   if (odds(false)) lines.push(t("Avoid", { list: odds(false) }));
   for (const [slot, query] of Object.entries(recipe.gear ?? {})) {

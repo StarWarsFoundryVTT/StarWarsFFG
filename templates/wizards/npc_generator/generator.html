@@ -204,6 +204,17 @@
     </section>
     {{/if}}
 
+    <section class="npc-generator-section" data-section="abilities">
+      {{> sectionHead step="abilities" label="SWFFG.NpcGenerator.App.Section.abilities" locked=preview.locks.abilities}}
+      <ul class="npc-generator-list">
+        {{#each preview.abilities}}
+        <li><a data-action="openDocument" data-uuid="{{uuid}}">{{name}}</a></li>
+        {{else}}
+        <li class="npc-generator-none">{{localize "SWFFG.NpcGenerator.App.NoAbilities"}}</li>
+        {{/each}}
+      </ul>
+    </section>
+
     <section class="npc-generator-section" data-section="gear">
       {{> sectionHead step="gear" label="SWFFG.NpcGenerator.App.Section.gear" locked=preview.locks.gear
           sectionLimits=limits.gear}}
