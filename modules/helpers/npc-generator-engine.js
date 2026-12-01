@@ -1,6 +1,5 @@
 import { norm, resolvePreset } from "./npc-generator-presets.js";
 import { constants } from "../config/ffg-npc-generator.js";
-import { NAME_TABLES } from "./npc-generator-names.js";
 
 /**
  * Builds NPCs. The NPC is first built as a "draft": a plain object holding its species, characteristics, skills,
@@ -194,6 +193,9 @@ export async function loadContent() {
   };
 }
 
+/** The setting that links roll tables to the generator's name lists */
+export const NAME_TABLES = "npcGeneratorNameTables";
+
 /** A roll table result's text. Results imported from older worlds keep it as HTML in the description */
 function resultText(result) {
   if (result.name) return result.name.trim();
@@ -202,7 +204,7 @@ function resultText(result) {
 
 /**
  * The roll tables linked to name lists, as [{ scope, part, names: [{ text, weight }] }]. `scope` is the archetype
- * or modifier the table is for, or "" for every NPC. A table that no longer exists is skipped
+ * or modifier the table is for, "species:<name>" for one species, or "" for every NPC. A missing table is skipped
  */
 export async function loadNameTables() {
   const loaded = [];
@@ -469,18 +471,21 @@ async function stepStats(draft, ctx, rng) {
 
 /**
  * The names each {part} of a name pattern can be filled with, from the roll tables linked to every NPC, the
- * archetype, or one of the modifiers
+ * archetype, or one of the modifiers. A table linked to the NPC's species replaces the others for its part, e.g.,
+ * Wookiee given names in place of the common ones
  */
-function nameLists(ctx) {
-  const lists = {};
+function nameLists(draft, ctx) {
   const scopes = ["", ctx.options.archetype, ...(ctx.options.modifiers ?? [])];
+  const species = draft.species ? `species:${draft.species.name}` : null;
+  const lists = {};
+  const speciesLists = {};
   for (const table of ctx.content.nameTables ?? []) {
-    if (scopes.includes(table.scope)) lists[table.part] = [...(lists[table.part] ?? []), ...table.names];
+    const into = table.scope === species ? speciesLists : scopes.includes(table.scope) ? lists : null;
+    if (into) into[table.part] = [...(into[table.part] ?? []), ...table.names];
   }
-  return lists;
+  return { ...lists, ...speciesLists };
 }
 
-// too broad to do without a regex, sadly
 const NAME_PART = /\{(\w+)\}/g;
 
 /** A name from one of `patterns`, e.g., "{title} {family}" gives "Sergeant Vos". Null when no pattern can be filled */
@@ -504,7 +509,7 @@ async function stepIdentity(draft, ctx, rng) {
     return;
   }
   const patterns = ctx.recipe.namePatterns?.[draft.type] ?? [];
-  const lists = nameLists(ctx);
+  const lists = nameLists(draft, ctx);
   // a few tries for a name no Actor has yet, then take the last one rolled
   const taken = new Set(game.actors.map((actor) => actor.name));
   let name = null;

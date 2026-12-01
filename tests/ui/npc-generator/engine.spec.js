@@ -324,6 +324,32 @@ test('a linked roll table adds its entries to the NPCs it is linked for', async 
   );
 });
 
+test('a species\' name table replaces the shared one', async ({ page }) => {
+  const starter = await starterTables(page);
+  const given = await page.evaluate(async ({ engine, starter }) => {
+    const { generate, loadContent } = await import(engine);
+    const content = await loadContent();
+    content.nameTables = [
+      ...starter,
+      { scope: 'species:Kaminoan', part: 'given', names: [{ text: 'Qa-Kamino', weight: 1 }] },
+    ];
+    // a nemesis' name always has a given name, as its second word or its first
+    const givenNames = async (speciesName) => {
+      const species = content.species.find((entry) => entry.name === speciesName).uuid;
+      const names = [];
+      for (let seed = 1; seed <= 10; seed++) {
+        const draft = await generate({ content, archetype: 'soldier', type: 'nemesis', species, seed });
+        names.push(draft.name);
+      }
+      return names;
+    };
+    return { kaminoan: await givenNames('Kaminoan'), human: await givenNames('Human') };
+  }, { engine: ENGINE, starter });
+
+  for (const name of given.kaminoan) expect(name, 'a Kaminoan\'s given name is its own').toContain('Qa-Kamino');
+  for (const name of given.human) expect(name, 'a human keeps the shared given names').not.toContain('Qa-Kamino');
+});
+
 test('restoring the starter tables makes a fresh set', async ({ page, world }) => {
   await starterTables(page);
   const made = await page.evaluate(async (names) => {

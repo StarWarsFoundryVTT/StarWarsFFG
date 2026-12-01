@@ -1,7 +1,7 @@
+import { NAME_TABLES, loadIndex } from "./npc-generator-engine.js";
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const PREFIX = "SWFFG.NpcGenerator.NameTables";
-// the setting that links roll tables to the generator's name lists
-export const NAME_TABLES = "npcGeneratorNameTables";
 // set once the starter tables are made, so a GM who deletes them doesn't get them back on the next load
 export const NAME_TABLES_SEEDED = "npcGeneratorNameTablesSeeded";
 // the world compendium the starter tables go in
@@ -118,6 +118,10 @@ export class NpcNameTables extends HandlebarsApplicationMixin(ApplicationV2) {
     const context = await super._prepareContext(options);
     const scopes = { "": `${PREFIX}.Every` };
     for (const [scope, preset] of presetsWithNames()) if (scope) scopes[scope] = preset.label;
+    // a species has no starter tables, but the GM can link one, e.g., Wookiee given names
+    const species = await loadIndex("speciesCompendiums", ["species"]);
+    game.i18n.sortObjects(species, "name");
+    for (const { name } of species) scopes[`species:${name}`] = game.i18n.format(`${PREFIX}.Species`, { name: name });
     const parts = {};
     for (const [, preset] of presetsWithNames()) {
       for (const part of Object.keys(preset.names)) parts[part] = partLabel(part);

@@ -7,7 +7,8 @@ import {
   localizationSettings,
   groupManagerSettings,
 } from "./ui-settings.js";
-import { NAME_TABLES, NAME_TABLES_SEEDED, NpcNameTables } from "../helpers/npc-generator-names.js";
+import { NAME_TABLES } from "../helpers/npc-generator-engine.js";
+import { NAME_TABLES_SEEDED, NpcNameTables } from "../helpers/npc-generator-names.js";
 
 export default class SettingsHelpers {
   // Initialize System Settings after the Init Hook
