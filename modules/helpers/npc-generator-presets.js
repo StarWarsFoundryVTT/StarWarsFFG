@@ -62,6 +62,8 @@ export function mergePreset(base, over) {
     species: mergeQuery(base.species, over.species),
     talents: unique(base.talents, over.talents),
     gear: gear,
+    // a preset's patterns replace those for the same type, e.g., a droid's serial number in place of a name
+    namePatterns: { ...base.namePatterns, ...over.namePatterns },
     tags: unique(base.tags, over.tags),
   };
 }

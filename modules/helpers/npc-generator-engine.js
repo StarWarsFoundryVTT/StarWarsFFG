@@ -1,5 +1,6 @@
 import { norm, resolvePreset } from "./npc-generator-presets.js";
 import { constants } from "../config/ffg-npc-generator.js";
+import { NAME_TABLES } from "./npc-generator-names.js";
 
 /**
  * Builds NPCs. The NPC is first built as a "draft": a plain object holding its species, characteristics, skills,
@@ -174,18 +175,44 @@ export function atTier(table, tier, rng) {
   return table[Math.clamp(index, 0, table.length - 1)];
 }
 
-/** The species, talents, and items to choose from. The window reads them once, so rerolls are quick */
+/**
+ * The species, talents, items, and linked name tables to choose from. The window reads them once, so rerolls are
+ * quick
+ */
 export async function loadContent() {
-  const [items, species, talents] = await Promise.all([
+  const [items, species, talents, nameTables] = await Promise.all([
     loadIndex("itemCompendiums", constants.itemTypes),
     loadIndex("speciesCompendiums", ["species"]),
     loadIndex("talentCompendiums", ["talent"]),
+    loadNameTables(),
   ]);
   return {
     items: items,
     species: species,
     talents: new Map(talents.map((talent) => [norm(talent.name), talent])),
+    nameTables: nameTables,
   };
+}
+
+/** A roll table result's text. Results imported from older worlds keep it as HTML in the description */
+function resultText(result) {
+  if (result.name) return result.name.trim();
+  return new DOMParser().parseFromString(result.description ?? "", "text/html").body.textContent.trim();
+}
+
+/**
+ * The roll tables linked to name lists, as [{ scope, part, names: [{ text, weight }] }]. `scope` is the archetype
+ * or modifier the table is for, or "" for every NPC. A table that no longer exists is skipped
+ */
+export async function loadNameTables() {
+  const loaded = [];
+  for (const { scope, part, table: uuid } of game.settings.get("starwarsffg", NAME_TABLES)) {
+    const table = await fromUuid(uuid);
+    if (!table) continue;
+    const names = table.results.map((result) => ({ text: resultText(result), weight: result.weight }));
+    loaded.push({ scope: scope, part: part, names: names.filter((name) => name.text) });
+  }
+  return loaded;
 }
 
 /** What every step reads: the combined recipe, the tier after modifiers, and the type's tier table */
@@ -440,10 +467,52 @@ async function stepStats(draft, ctx, rng) {
   draft.stats = stats;
 }
 
-async function stepIdentity(draft, ctx) {
-  const label = game.i18n.localize(ctx.recipe.label ?? "SWFFG.NpcGenerator.DefaultName");
-  draft.name = ctx.options.name ?? (draft.species ? `${label} (${draft.species.name})` : label);
+/**
+ * The names each {part} of a name pattern can be filled with, from the roll tables linked to every NPC, the
+ * archetype, or one of the modifiers
+ */
+function nameLists(ctx) {
+  const lists = {};
+  const scopes = ["", ctx.options.archetype, ...(ctx.options.modifiers ?? [])];
+  for (const table of ctx.content.nameTables ?? []) {
+    if (scopes.includes(table.scope)) lists[table.part] = [...(lists[table.part] ?? []), ...table.names];
+  }
+  return lists;
+}
+
+// too broad to do without a regex, sadly
+const NAME_PART = /\{(\w+)\}/g;
+
+/** A name from one of `patterns`, e.g., "{title} {family}" gives "Sergeant Vos". Null when no pattern can be filled */
+function rollName(patterns, lists, rng) {
+  const random = {
+    letter: () => String.fromCharCode(65 + rng.int(0, 25)),
+    digit: () => String(rng.int(0, 9)),
+  };
+  const canFill = (part) => random[part] || lists[part]?.length;
+  const usable = patterns.filter((pattern) => [...pattern.matchAll(NAME_PART)].every(([, part]) => canFill(part)));
+  if (!usable.length) return null;
+  const pattern = usable[rng.int(0, usable.length - 1)];
+  const fill = (part) => random[part]?.() ?? rng.weighted(lists[part], (name) => name.weight).text;
+  return pattern.replace(NAME_PART, (match, part) => fill(part));
+}
+
+async function stepIdentity(draft, ctx, rng) {
   draft.tags = [...new Set([...ctx.recipe.tags, ...(ctx.options.tags ?? [])].map(norm))];
+  if (ctx.options.name) {
+    draft.name = ctx.options.name;
+    return;
+  }
+  const patterns = ctx.recipe.namePatterns?.[draft.type] ?? [];
+  const lists = nameLists(ctx);
+  // a few tries for a name no Actor has yet, then take the last one rolled
+  const taken = new Set(game.actors.map((actor) => actor.name));
+  let name = null;
+  for (let tries = 0; tries < constants.nameTries; tries++) {
+    name = rollName(patterns, lists, rng);
+    if (!name || !taken.has(name)) break;
+  }
+  draft.name = name ?? game.i18n.localize(ctx.recipe.label ?? "SWFFG.NpcGenerator.DefaultName");
 }
 
 /** The steps that fill each section of a draft, in the order they run */
@@ -457,7 +526,7 @@ const STEPS = {
   identity: stepIdentity,
 };
 
-/** The sections the GM can see, lock, and reroll (every step but naming) */
+/** The sections the GM can see, lock, and reroll (every step but naming, which has its own reroll button) */
 export const SECTIONS = Object.keys(STEPS).filter((step) => step !== "identity");
 
 async function runFrom(draft, content, first) {

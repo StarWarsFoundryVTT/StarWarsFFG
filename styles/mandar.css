@@ -6369,6 +6369,29 @@ img {
   font-weight: bold;
   color: #191813;
 }
+/* the settings window that links roll tables to the generator's name lists */
+/* the rows scroll, so the buttons below them stay in view */
+.starwarsffg.npc-name-tables .npc-name-tables-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.starwarsffg.npc-name-tables .npc-name-tables-rows {
+  width: 100%;
+  margin: 0.5rem 0;
+  table-layout: fixed;
+}
+.starwarsffg.npc-name-tables .npc-name-tables-rows th:nth-child(1) {
+  width: 10rem;
+}
+.starwarsffg.npc-name-tables .npc-name-tables-rows th:nth-child(2) {
+  width: 13rem;
+}
+.starwarsffg.npc-name-tables .npc-name-tables-rows select {
+  width: 100%;
+}
+.starwarsffg.npc-name-tables .npc-name-tables-rows th:last-child {
+  width: 3rem;
+}
 .starwarsffg.npc-generator .npc-generator-restricted,
 .starwarsffg.npc-generator .npc-generator-restricted label.checkbox {
   display: flex;

@@ -94,7 +94,35 @@ export const tiers = {
 export const defaults = {
   species: { odds: { "name:human": 60 } },
   gear: {},
+  // the shapes a name can take, by adversary type. Each {part} is drawn from the list of that name in `names`,
+  // and {letter} and {digit} are random. A pattern is only used when every list it needs has entries
+  namePatterns: {
+    minion: ["{faction} {group}", "{group}"],
+    rival: ["{title} {family}", "{given} {family}"],
+    nemesis: ["{given} {family}, {epithet}", "{title} {given} {family}"],
+  },
+  // the words for the starter roll tables the names are drawn from, made the first time a GM loads the world.
+  // Each list is either words or a lang key holding comma-separated words, so it can be translated
+  names: {
+    given: [
+      "Aric", "Breck", "Calla", "Coren", "Dax", "Edo", "Fenna", "Harl", "Ilsa", "Jaxa", "Kade", "Kessa", "Lira",
+      "Marek", "Mira", "Nima", "Nyra", "Orrin", "Pell", "Rell", "Ressa", "Rhia", "Sabo", "Sela", "Soren",
+      "Tarn", "Tavi", "Tobin", "Vell", "Vesk", "Vonn", "Wren", "Yeva", "Ysolde", "Zeya",
+    ],
+    family: [
+      "Ardent", "Calder", "Denthe", "Dorne", "Draal", "Feyl", "Garrick", "Halcor", "Hask", "Ivo", "Jarne", "Kast",
+      "Kell", "Lorne", "Maddox", "Merek", "Moreth", "Okoro", "Orlan", "Quell", "Renn", "Rokk", "Sarn", "Strand",
+      "Syndar", "Tal", "Teshik", "Thane", "Toleth", "Ulvar", "Varn", "Venn", "Vos", "Yarrow", "Zell",
+    ],
+  },
 };
+
+/** An archetype's titles (e.g., "Sergeant"), minion group names (e.g., "Squad"), and nemesis epithets */
+const namesFor = (key) => ({
+  title: `SWFFG.NpcGenerator.Names.${key}.Title`,
+  group: `SWFFG.NpcGenerator.Names.${key}.Group`,
+  epithet: `SWFFG.NpcGenerator.Names.${key}.Epithet`,
+});
 
 const LIGHT_ARMOUR = { types: ["armour"], odds: { "light": 3, "heavy": 0.2 } };
 // armour that actually protects, for the archetypes that expect a fight
@@ -111,6 +139,7 @@ const SIDEARM = weapon("ranged: light", { "pistol": 3, "blaster pistol": 3, "hol
 export const archetypes = {
   soldier: {
     label: "SWFFG.NpcGenerator.Archetype.Soldier",
+    names: namesFor("Soldier"),
     characteristics: { Brawn: 2, Agility: 3, Willpower: 1 },
     skills: {
       "Ranged: Heavy": 5, "Athletics": 2, "Resilience": 2, "Vigilance": 2, "Ranged: Light": 1, "Brawl": 1,
@@ -128,6 +157,7 @@ export const archetypes = {
   },
   sniper: {
     label: "SWFFG.NpcGenerator.Archetype.Sniper",
+    names: namesFor("Sniper"),
     characteristics: { Agility: 3, Cunning: 2, Willpower: 1 },
     skills: { "Ranged: Heavy": 5, "Perception": 3, "Stealth": 3, "Vigilance": 2, "Survival": 1, "Cool": 1 },
     talents: ["Sniper Shot", "True Aim", "Deadly Accuracy", "Brace", "Stalker", "Precise Aim"],
@@ -143,6 +173,7 @@ export const archetypes = {
   },
   brute: {
     label: "SWFFG.NpcGenerator.Archetype.Brute",
+    names: namesFor("Brute"),
     characteristics: { Brawn: 4, Willpower: 1 },
     skills: { "Melee": 4, "Brawl": 3, "Coercion": 2, "Resilience": 2, "Athletics": 2 },
     talents: ["Toughened", "Durable", "Feral Strength", "Knockdown", "Grit", "Enduring"],
@@ -155,6 +186,7 @@ export const archetypes = {
   },
   medic: {
     label: "SWFFG.NpcGenerator.Archetype.Medic",
+    names: namesFor("Medic"),
     characteristics: { Intellect: 3, Willpower: 1, Cunning: 1 },
     skills: {
       "Medicine": 5, "Knowledge: Education": 2, "Cool": 2, "Ranged: Light": 2, "Vigilance": 1, "Perception": 1,
@@ -172,6 +204,7 @@ export const archetypes = {
   },
   slicer: {
     label: "SWFFG.NpcGenerator.Archetype.Slicer",
+    names: namesFor("Slicer"),
     characteristics: { Intellect: 4, Cunning: 1 },
     skills: {
       "Computers": 5, "Skulduggery": 2, "Mechanics": 2, "Ranged: Light": 2, "Streetwise": 1, "Deception": 1,
@@ -189,6 +222,8 @@ export const archetypes = {
   },
   pilot: {
     label: "SWFFG.NpcGenerator.Archetype.Pilot",
+    names: { ...namesFor("Pilot"), callsign: "SWFFG.NpcGenerator.Names.Pilot.Callsign" },
+    namePatterns: { rival: ["{title} {family}", "{given} \"{callsign}\" {family}"] },
     characteristics: { Agility: 3, Intellect: 1, Cunning: 1 },
     skills: {
       "Piloting: Space": 5, "Piloting: Planetary": 4, "Gunnery": 3, "Astrogation": 2, "Ranged: Light": 2,
@@ -205,6 +240,7 @@ export const archetypes = {
   },
   officer: {
     label: "SWFFG.NpcGenerator.Archetype.Officer",
+    names: namesFor("Officer"),
     characteristics: { Presence: 3, Willpower: 2, Intellect: 1 },
     skills: {
       "Leadership": 5, "Knowledge: Warfare": 3, "Discipline": 3, "Cool": 2, "Coercion": 2, "Ranged: Light": 2,
@@ -220,6 +256,7 @@ export const archetypes = {
   },
   scout: {
     label: "SWFFG.NpcGenerator.Archetype.Scout",
+    names: namesFor("Scout"),
     characteristics: { Agility: 2, Cunning: 2, Willpower: 1, Brawn: 1 },
     skills: {
       "Survival": 5, "Perception": 3, "Stealth": 3, "Athletics": 2, "Ranged: Heavy": 2,
@@ -238,6 +275,7 @@ export const archetypes = {
   },
   assassin: {
     label: "SWFFG.NpcGenerator.Archetype.Assassin",
+    names: namesFor("Assassin"),
     characteristics: { Agility: 3, Cunning: 3 },
     skills: {
       "Stealth": 5, "Ranged: Light": 3, "Melee": 3, "Skulduggery": 3, "Deception": 2, "Perception": 1,
@@ -254,6 +292,7 @@ export const archetypes = {
   },
   face: {
     label: "SWFFG.NpcGenerator.Archetype.Face",
+    names: namesFor("Face"),
     characteristics: { Presence: 3, Cunning: 2 },
     skills: { "Charm": 5, "Deception": 4, "Negotiation": 3, "Cool": 2, "Streetwise": 2, "Ranged: Light": 1 },
     talents: ["Kill with Kindness", "Smooth Talker", "Convincing Demeanor", "Inspiring Rhetoric"],
@@ -266,6 +305,7 @@ export const archetypes = {
   },
   mechanic: {
     label: "SWFFG.NpcGenerator.Archetype.Mechanic",
+    names: namesFor("Mechanic"),
     characteristics: { Intellect: 3, Brawn: 1 },
     skills: {
       "Mechanics": 5, "Computers": 2, "Ranged: Light": 2, "Piloting: Planetary": 1, "Perception": 1, "Brawl": 1,
@@ -282,6 +322,7 @@ export const archetypes = {
   },
   bountyHunter: {
     label: "SWFFG.NpcGenerator.Archetype.BountyHunter",
+    names: namesFor("BountyHunter"),
     characteristics: { Agility: 3, Brawn: 2, Cunning: 1 },
     skills: {
       "Ranged: Heavy": 4, "Ranged: Light": 3, "Perception": 3, "Vigilance": 2, "Streetwise": 2, "Brawl": 1,
@@ -301,6 +342,7 @@ export const archetypes = {
   },
   forceAdept: {
     label: "SWFFG.NpcGenerator.Archetype.ForceAdept",
+    names: namesFor("ForceAdept"),
     force: true,
     characteristics: { Willpower: 3, Presence: 2, Agility: 1 },
     skills: {
@@ -345,6 +387,7 @@ export const modifiers = {
   },
   imperial: {
     label: "SWFFG.NpcGenerator.Modifier.Imperial",
+    names: { faction: "SWFFG.NpcGenerator.Names.Imperial.Faction" },
     restricted: true,
     skills: { "Discipline": 1, "Knowledge: Warfare": 1 },
     odds: {
@@ -355,6 +398,7 @@ export const modifiers = {
   },
   rebel: {
     label: "SWFFG.NpcGenerator.Modifier.Rebel",
+    names: { faction: "SWFFG.NpcGenerator.Names.Rebel.Faction" },
     restricted: true,
     skills: { Cool: 1 },
     odds: {
@@ -365,6 +409,7 @@ export const modifiers = {
   },
   underworld: {
     label: "SWFFG.NpcGenerator.Modifier.Underworld",
+    names: { faction: "SWFFG.NpcGenerator.Names.Underworld.Faction" },
     restricted: true,
     skills: { "Streetwise": 2, "Knowledge: Underworld": 1, "Coercion": 1 },
     odds: {
@@ -375,6 +420,15 @@ export const modifiers = {
   },
   droid: {
     label: "SWFFG.NpcGenerator.Modifier.Droid",
+    // droids go by a model and a serial, e.g., "KX-4B"
+    names: {
+      model: ["AP", "BD", "BX", "C3", "FX", "GNK", "HK", "IG", "K2", "KX", "LE", "MSE", "R2", "R4", "R5", "WED"],
+    },
+    namePatterns: {
+      minion: ["{model} {group}"],
+      rival: ["{model}-{digit}{letter}"],
+      nemesis: ["{model}-{digit}{digit}, {epithet}"],
+    },
     species: { require: ["name:droid"] },
     characteristics: { Presence: -1 },
     odds: { "drugs and consumables": 0.05, "poisons": 0.05, "medical": 0.3 },
@@ -414,6 +468,8 @@ export const constants = {
   itemTypes: ["weapon", "armour", "gear"],
   // the combat skill an NPC falls back on when nothing trains or names one
   fallbackCombatSkill: "Ranged: Light",
+  // how many names to roll before allowing one an Actor in the world already has
+  nameTries: 10,
   // what a new NPC starts as, unless told otherwise
   start: { archetype: "soldier", type: "rival", tier: 3, minionSize: 3 },
   // the fields read from each compendium's index, so whole documents are never loaded

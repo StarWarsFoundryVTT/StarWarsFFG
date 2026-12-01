@@ -163,3 +163,236 @@ test('a created NPC holds its species and shows the stats it was rolled with', a
   expect(made.armour, 'armour is worn').toEqual([true]);
   expect(made.held, 'every rolled item and talent, plus the species').toBe(made.items);
 });
+
+const NAMES = `${ROOT}/npc-generator-names.js`;
+
+/**
+ * The world's starter name tables, as loadNameTables() reads them. A GM makes them at ready without waiting,
+ * so this waits for them
+ */
+async function starterTables(page) {
+  await expect.poll(
+    () => page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTablesSeeded')),
+    'the starter name tables are made',
+  ).toBe(true);
+  return page.evaluate(async (engine) => (await import(engine)).loadNameTables(), ENGINE);
+}
+
+/** The names generate() gives for each seed, from no other content so only the naming matters */
+async function namesFor(page, options, seeds, nameTables) {
+  return page.evaluate(async ({ engine, options, seeds, nameTables }) => {
+    const { generate } = await import(engine);
+    const content = { items: [], species: [], talents: new Map(), nameTables: nameTables };
+    const names = [];
+    for (const seed of seeds) names.push((await generate({ content, species: false, ...options, seed })).name);
+    return names;
+  }, { engine: ENGINE, options, seeds, nameTables });
+}
+
+/** The entries of the loaded tables for one list, e.g., every NPC's family names */
+function entries(tables, scope, part) {
+  const linked = tables.filter((table) => table.scope === scope && table.part === part);
+  return linked.flatMap((table) => table.names.map((name) => name.text));
+}
+
+const SEEDS = Array.from({ length: 20 }, (_, i) => i + 1);
+
+test('a GM\'s first load makes a starter roll table for each name list', async ({ page }) => {
+  const tables = await starterTables(page);
+  const made = await page.evaluate(async () => {
+    const links = game.settings.get('starwarsffg', 'npcGeneratorNameTables');
+    const docs = await Promise.all(links.map((link) => fromUuid(link.table)));
+    // the table linked to one list, e.g., the soldier's titles
+    const linked = (scope, part) => docs[links.findIndex((link) => link.scope === scope && link.part === part)];
+    return {
+      folders: [...new Set(docs.map((doc) => doc?.folder?.folder?.name ?? doc?.folder?.name))],
+      soldierTitles: game.i18n.localize('SWFFG.NpcGenerator.Names.Soldier.Title').split(',').map((w) => w.trim()),
+      familyNames: CONFIG.FFG.npcGenerator.defaults.names.family,
+      family: { name: linked('', 'family')?.name, formula: linked('', 'family')?.formula },
+      soldierTitlesName: linked('soldier', 'title')?.name,
+      // each archetype's and modifier's tables, by the subfolder they are in
+      misfiled: links.filter((link, i) => {
+        const config = CONFIG.FFG.npcGenerator;
+        const preset = config.archetypes[link.scope] ?? config.modifiers[link.scope];
+        return preset && docs[i]?.folder?.name !== game.i18n.localize(preset.label);
+      }),
+    };
+  });
+
+  expect(made.folders, 'every table is in the NPC Names folder').toEqual(['NPC Names']);
+  expect(made.misfiled, 'and in the subfolder for its archetype or modifier').toEqual([]);
+  expect(entries(tables, '', 'family'), 'the shared family names').toEqual(made.familyNames);
+  expect(
+    entries(tables, 'soldier', 'title'),
+    'a soldier\'s titles, one entry per word',
+  ).toEqual(made.soldierTitles);
+  expect(made.family, 'a table Foundry can roll on as well, named for its list').toEqual({
+    name: 'Family names',
+    formula: `1d${made.familyNames.length}`,
+  });
+  expect(made.soldierTitlesName, 'an archetype\'s table is named for both').toBe('Soldier: Titles');
+});
+
+test('a rival is named from its archetype\'s titles and the shared names', async ({ page }) => {
+  const tables = await starterTables(page);
+  const names = await namesFor(page, { archetype: 'soldier', type: 'rival' }, SEEDS, tables);
+
+  for (const name of names) {
+    const [first, family] = name.split(' ');
+    expect(
+      [...entries(tables, 'soldier', 'title'), ...entries(tables, '', 'given')],
+      `${name}: a soldier's title or a given name`,
+    ).toContain(first);
+    expect(entries(tables, '', 'family'), `${name}: then a family name`).toContain(family);
+  }
+  const again = await namesFor(page, { archetype: 'soldier', type: 'rival' }, SEEDS, tables);
+  expect(again, 'a seed repeats its name').toEqual(names);
+  expect(
+    await namesFor(page, { archetype: 'soldier', type: 'rival', name: 'qa typed name' }, [1], tables),
+    'a typed name wins',
+  ).toEqual(['qa typed name']);
+});
+
+test('a droid is named by its model and a serial number', async ({ page }) => {
+  const tables = await starterTables(page);
+  const names = await namesFor(page, { archetype: 'soldier', modifiers: ['droid'], type: 'rival' }, SEEDS, tables);
+  const serial = new RegExp(`^(${entries(tables, 'droid', 'model').join('|')})-\\d[A-Z]$`);
+  for (const name of names) expect(name, 'e.g., KX-4B').toMatch(serial);
+});
+
+test('a name an Actor already has is rolled again', async ({ page, world }) => {
+  const tables = await starterTables(page);
+  const options = { archetype: 'soldier', type: 'rival' };
+  const [first] = await namesFor(page, options, [5], tables);
+  world.track(await page.evaluate(async (name) => {
+    const actor = await Actor.implementation.create({ name, type: 'rival' });
+    return actor.uuid;
+  }, first));
+
+  const [again] = await namesFor(page, options, [5], tables);
+  expect(again, 'the same seed now gives another name').not.toBe(first);
+});
+
+test('a linked roll table adds its entries to the NPCs it is linked for', async ({ page, world }) => {
+  const tables = await page.evaluate(async () => {
+    const make = (name, results) => RollTable.implementation.create({
+      name: name, results: results.map((result, i) => ({ type: 'text', range: [i + 1, i + 1], ...result })),
+    });
+    // older worlds keep a result's text as HTML in its description
+    const every = await make('qa names for everyone', [
+      { name: 'Qa-Zorbin', weight: 3 },
+      { description: '<p>Qa-Brell</p>' },
+    ]);
+    const medics = await make('qa names for medics', [{ name: 'Qa-Medic' }]);
+    return { every: every.uuid, medics: medics.uuid };
+  });
+  world.track(tables.every);
+  world.track(tables.medics);
+
+  const loaded = await page.evaluate(async ({ engine, tables }) => {
+    const { loadNameTables } = await import(engine);
+    const before = game.settings.get('starwarsffg', 'npcGeneratorNameTables');
+    try {
+      await game.settings.set('starwarsffg', 'npcGeneratorNameTables', [
+        { scope: '', part: 'qaPart', table: tables.every },
+        { scope: 'medic', part: 'qaPart', table: tables.medics },
+      ]);
+      return await loadNameTables();
+    } finally {
+      await game.settings.set('starwarsffg', 'npcGeneratorNameTables', before);
+    }
+  }, { engine: ENGINE, tables });
+  expect(loaded, 'each table\'s entries and weights, read as plain text').toEqual([
+    {
+      scope: '',
+      part: 'qaPart',
+      names: [
+        { text: 'Qa-Zorbin', weight: 3 },
+        { text: 'Qa-Brell', weight: 1 },
+      ],
+    },
+    { scope: 'medic', part: 'qaPart', names: [{ text: 'Qa-Medic', weight: 1 }] },
+  ]);
+
+  // a made-up archetype whose only name is the linked list, so every name must come from a table
+  const archetype = { label: 'qa', namePatterns: { rival: ['{qaPart}'] } };
+  const names = await namesFor(page, { archetype, type: 'rival' }, SEEDS, loaded);
+  expect(new Set(names), 'only the table for every NPC, since this NPC is no medic').toEqual(
+    new Set(['Qa-Zorbin', 'Qa-Brell']),
+  );
+});
+
+test('restoring the starter tables makes a fresh set', async ({ page, world }) => {
+  await starterTables(page);
+  const made = await page.evaluate(async (names) => {
+    const links = await (await import(names)).createNameTables();
+    const tables = await Promise.all(links.map((link) => fromUuid(link.table)));
+    // the root is tracked first, so teardown deletes it last, once its subfolders are gone
+    const folders = new Set(tables.flatMap((table) => [table.folder.folder?.uuid, table.folder.uuid]));
+    return { links: links, folders: [...folders].filter(Boolean) };
+  }, NAMES);
+  for (const folder of made.folders) world.track(folder);
+  for (const link of made.links) world.track(link.table);
+
+  const existing = await page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTables'));
+  expect(
+    made.links.map(({ scope, part }) => ({ scope, part })),
+    'a table for every list the first set had',
+  ).toEqual(existing.map(({ scope, part }) => ({ scope, part })));
+  expect(
+    made.links.filter((link) => existing.some((old) => old.table === link.table)),
+    'and none of them are the first set\'s tables',
+  ).toEqual([]);
+});
+
+test('generating reads the linked tables from the world, edits included', async ({ page, world }) => {
+  const starter = await starterTables(page);
+  const table = world.track(await page.evaluate(async () => {
+    const made = await RollTable.implementation.create({
+      name: 'qa imperial factions',
+      results: [{ type: 'text', name: 'Qa-Legion', range: [1, 1] }],
+    });
+    return made.uuid;
+  }));
+
+  // the minion names an Imperial soldier group gets, with no content passed in, so generate() loads it
+  const minionNames = () => page.evaluate(async (engine) => {
+    const { generate } = await import(engine);
+    const names = [];
+    for (let seed = 1; seed <= 20; seed++) {
+      const options = { archetype: 'soldier', modifiers: ['imperial'], type: 'minion', species: false, seed };
+      names.push((await generate(options)).name);
+    }
+    return names;
+  }, ENGINE);
+  // a minion is "{faction} {group}" or just "{group}", so the factions are the first words that aren't a group's
+  const groups = entries(starter, 'soldier', 'group').map((group) => group.split(' ')[0]);
+  const factions = (names) => {
+    const first = names.map((name) => name.split(' ')[0]);
+    return [...new Set(first)].filter((word) => !groups.includes(word)).sort();
+  };
+
+  const before = await page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTables'));
+  try {
+    // the qa table is the only Imperial faction list
+    await page.evaluate(async ({ before, table }) => {
+      const others = before.filter((link) => !(link.scope === 'imperial' && link.part === 'faction'));
+      await game.settings.set('starwarsffg', 'npcGeneratorNameTables', [
+        ...others,
+        { scope: 'imperial', part: 'faction', table: table },
+      ]);
+    }, { before, table });
+    expect(factions(await minionNames()), 'every faction comes from the linked table').toEqual(['Qa-Legion']);
+
+    await page.evaluate(async (uuid) => {
+      const doc = await fromUuid(uuid);
+      await doc.createEmbeddedDocuments('TableResult', [{ type: 'text', name: 'Qa-Cohort', range: [2, 2] }]);
+    }, table);
+    expect(factions(await minionNames()), 'an entry added to the table is rolled too').toEqual([
+      'Qa-Cohort',
+      'Qa-Legion',
+    ]);
+  } finally {
+    await page.evaluate((value) => game.settings.set('starwarsffg', 'npcGeneratorNameTables', value), before);
+  }
+});

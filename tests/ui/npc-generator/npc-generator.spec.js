@@ -153,3 +153,55 @@ test('Create NPC makes the previewed NPC in the chosen folder', async ({ page, w
   expect(made.talents, 'and the previewed talents').toEqual(draft.talents.map((t) => t.name).sort());
 });
 
+test('the name has its own reroll, which changes nothing else', async ({ page }) => {
+  const app = await openGenerator(page);
+  const before = await draftOf(page);
+  const reroll = app.locator('[data-action="reroll"][data-step="identity"]');
+  await reroll.click();
+  await expect.poll(async () => (await draftOf(page)).rolls.identity, 'the name was rolled again').toBe(1);
+  const after = await draftOf(page);
+
+  // everything but the name and the count of rerolls
+  const kept = (draft) => ({ ...draft, name: undefined, rolls: undefined });
+  expect(kept(after), 'the rest of the NPC is kept').toEqual(kept(before));
+  await expect(app.locator('input[name="name"]'), 'the field shows the rolled name').toHaveAttribute(
+    'placeholder', after.name,
+  );
+
+  await app.locator('input[name="name"]').fill('qa typed name');
+  await app.locator('input[name="name"]').press('Tab');
+  await expect(reroll, 'a typed name has nothing to reroll').toBeDisabled();
+});
+
+test('the name tables menu links a roll table to a name list', async ({ page, world }) => {
+  const table = world.track(await page.evaluate(async () => {
+    const made = await RollTable.implementation.create({ name: 'qa family names' });
+    return made.uuid;
+  }));
+  await expect.poll(
+    () => page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTablesSeeded')),
+    'the starter name tables are made',
+  ).toBe(true);
+  const before = await page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTables'));
+  try {
+    await page.evaluate(() => new (game.settings.menus.get('starwarsffg.npcGeneratorNameTables').type)().render(true));
+    const menu = page.locator('#swffg-npc-name-tables');
+    await expect(menu.locator('tbody tr'), 'a row for each linked table').toHaveCount(before.length);
+    await menu.locator('[data-action="addRow"]').click();
+    // the new row goes after the linked tables
+    const row = `rows.${before.length}`;
+    await menu.locator(`select[name="${row}.scope"]`).selectOption('sniper');
+    await menu.locator(`select[name="${row}.part"]`).selectOption('family');
+    await menu.locator(`select[name="${row}.table"]`).selectOption({ label: 'qa family names' });
+    await menu.locator('[data-action="save"]').click();
+    await expect(menu, 'saving closes the menu').toHaveCount(0);
+
+    const saved = await page.evaluate(() => game.settings.get('starwarsffg', 'npcGeneratorNameTables'));
+    expect(saved, 'the new row is saved after the others').toEqual([
+      ...before,
+      { scope: 'sniper', part: 'family', table: table },
+    ]);
+  } finally {
+    await page.evaluate((value) => game.settings.set('starwarsffg', 'npcGeneratorNameTables', value), before);
+  }
+});

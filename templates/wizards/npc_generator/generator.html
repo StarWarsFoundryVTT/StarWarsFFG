@@ -123,7 +123,12 @@
     </div>
     <div class="form-group">
       <label for="npc-generator-name">{{localize "SWFFG.NpcGenerator.App.Name"}}</label>
-      <input id="npc-generator-name" type="text" name="name" value="{{name}}" placeholder="{{preview.name}}">
+      <div class="form-fields">
+        <input id="npc-generator-name" type="text" name="name" value="{{name}}" placeholder="{{preview.name}}">
+        <button type="button" class="icon fa-solid fa-dice" data-action="reroll" data-step="identity"
+                data-tooltip="{{localize 'SWFFG.NpcGenerator.App.RerollName'}}"
+                aria-label="{{localize 'SWFFG.NpcGenerator.App.RerollName'}}" {{#if name}}disabled{{/if}}></button>
+      </div>
     </div>
     <div class="form-group">
       <label for="npc-generator-folder">{{localize "SWFFG.NpcGenerator.App.Folder"}}</label>

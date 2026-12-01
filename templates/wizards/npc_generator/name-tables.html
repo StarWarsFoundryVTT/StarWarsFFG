@@ -1,0 +1,55 @@
+<div class="npc-name-tables-body">
+  <p class="hint">{{localize "SWFFG.NpcGenerator.NameTables.Explain"}}</p>
+  <div class="npc-name-tables-scroll">
+    <table class="npc-name-tables-rows">
+      <thead>
+        <tr>
+          <th>{{localize "SWFFG.NpcGenerator.NameTables.Scope"}}</th>
+          <th>{{localize "SWFFG.NpcGenerator.NameTables.List"}}</th>
+          <th>{{localize "SWFFG.NpcGenerator.NameTables.Table"}}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows}}
+        <tr>
+          <td>
+            <select name="rows.{{@index}}.scope" aria-label="{{localize 'SWFFG.NpcGenerator.NameTables.Scope'}}">
+              {{selectOptions ../scopes selected=scope localize=true}}
+            </select>
+          </td>
+          <td>
+            <select name="rows.{{@index}}.part" aria-label="{{localize 'SWFFG.NpcGenerator.NameTables.List'}}">
+              {{selectOptions ../parts selected=part}}
+            </select>
+          </td>
+          <td>
+            <select name="rows.{{@index}}.table" aria-label="{{localize 'SWFFG.NpcGenerator.NameTables.Table'}}">
+              {{selectOptions ../tables selected=table valueAttr="value" labelAttr="label"
+                              blank=(localize "SWFFG.NpcGenerator.NameTables.NoTable")}}
+            </select>
+          </td>
+          <td>
+            <button type="button" class="icon fa-solid fa-trash" data-action="removeRow" data-index="{{@index}}"
+                    data-tooltip="{{localize 'SWFFG.NpcGenerator.NameTables.Remove'}}"
+                    aria-label="{{localize 'SWFFG.NpcGenerator.NameTables.Remove'}}"></button>
+          </td>
+        </tr>
+        {{else}}
+        <tr><td colspan="4" class="hint">{{localize "SWFFG.NpcGenerator.NameTables.None"}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  <footer class="form-footer">
+    <button type="button" data-action="addRow">
+      <i class="fa-solid fa-plus"></i> {{localize "SWFFG.NpcGenerator.NameTables.Add"}}
+    </button>
+    <button type="button" data-action="restore" data-tooltip="{{localize 'SWFFG.NpcGenerator.NameTables.RestoreHint'}}">
+      <i class="fa-solid fa-rotate-left"></i> {{localize "SWFFG.NpcGenerator.NameTables.Restore"}}
+    </button>
+    <button type="button" data-action="save">
+      <i class="fa-solid fa-floppy-disk"></i> {{localize "SWFFG.NpcGenerator.NameTables.Save"}}
+    </button>
+  </footer>
+</div>

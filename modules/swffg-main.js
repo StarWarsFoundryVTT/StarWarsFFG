@@ -58,6 +58,7 @@ import {ITEM_DATA_MODELS} from "./data/items/index.js";
 import {ACTOR_DATA_MODELS} from "./data/actors/index.js";
 import {grantStartingItems, offerStartingItemRemoval} from "./helpers/starting-items.js";
 import {NpcGenerator} from "./helpers/npc-generator.js";
+import {seedNameTables} from "./helpers/npc-generator-names.js";
 import {createActor, generate} from "./helpers/npc-generator-engine.js";
 import {listPresets, resolvePreset} from "./helpers/npc-generator-presets.js";
 
@@ -1189,6 +1190,7 @@ function isCurrentVersionNullOrBlank(currentVersion) {
 // Handle migration duties
 Hooks.once("ready", async () => {
   SettingsHelpers.readyLevelSetting();
+  await seedNameTables();
 
   // NOTE: the "currentVersion" will be updated in handleUpdate, preventing the code below from running in the future
   // this is intended to encourage migrating code to this file to clean up the main file

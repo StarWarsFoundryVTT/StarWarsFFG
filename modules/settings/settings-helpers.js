@@ -7,6 +7,7 @@ import {
   localizationSettings,
   groupManagerSettings,
 } from "./ui-settings.js";
+import { NAME_TABLES, NAME_TABLES_SEEDED, NpcNameTables } from "../helpers/npc-generator-names.js";
 
 export default class SettingsHelpers {
   // Initialize System Settings after the Init Hook
@@ -81,6 +82,34 @@ export default class SettingsHelpers {
       icon: "fa-solid fa-user-group",
       type: groupManagerSettings,
       restricted: true,
+    });
+
+    game.settings.registerMenu("starwarsffg", NAME_TABLES, {
+      name: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Name"),
+      hint: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Hint"),
+      label: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Label"),
+      icon: "fa-solid fa-signature",
+      type: NpcNameTables,
+      restricted: true,
+    });
+
+    // the roll tables the NPC generator draws names from, as [{ scope, part, table }]
+    game.settings.register("starwarsffg", NAME_TABLES, {
+      name: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Name"),
+      hint: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Hint"),
+      scope: "world",
+      config: false,
+      default: [],
+      type: Array,
+    });
+
+    // whether this world has had its starter name tables made
+    game.settings.register("starwarsffg", NAME_TABLES_SEEDED, {
+      name: "NPC Name Tables Made",
+      scope: "world",
+      config: false,
+      default: false,
+      type: Boolean,
     });
 
     // Register dice theme setting
