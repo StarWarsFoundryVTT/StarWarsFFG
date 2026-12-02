@@ -1,0 +1,16 @@
+<div class="motivation-trigger-dialog">
+  <div class="form-group">
+    <label>{{localize "SWFFG.MotivationTrigger.Apply.To"}}</label>
+    <select name="target">
+      <option value="party" {{#unless triggered}}selected{{/unless}}>{{localize "SWFFG.MotivationTrigger.Apply.Party"}}</option>
+      {{#each members}}
+      <option value="{{uuid}}" {{#if (eq uuid ../triggered)}}selected{{/if}}>{{name}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{#if doubled}}<p class="motivation-trigger-doubled">{{localize "SWFFG.MotivationTrigger.Apply.Doubled"}}</p>{{/if}}
+  <div class="form-group">
+    <label>{{localize "SWFFG.MotivationTrigger.Apply.Replace"}}</label>
+    <input type="checkbox" name="replace" checked />
+  </div>
+</div>

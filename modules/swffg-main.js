@@ -24,7 +24,8 @@ import { ActorSheetFFGV2 } from "./actors/actor-sheet-ffg-v2.js";
 import { AdversarySheetFFG } from "./actors/adversary-sheet-ffg.js";
 import { AdversarySheetFFGV2 } from "./actors/adversary-sheet-ffg-v2.js";
 import { DicePoolFFG, RollFFG } from "./dice-pool-ffg.js";
-import { GroupManager } from "./groupmanager-ffg.js";
+import { GroupManager, renderGroupManager } from "./groupmanager-ffg.js";
+import { addApplyButton, registerMotivationSettings } from "./helpers/motivation-triggers.js";
 import PopoutEditor from "./popout-editor.js";
 
 import DiceHelpers from "./helpers/dice-helpers.js";
@@ -319,6 +320,7 @@ Hooks.once("init", async function () {
     default: 20,
     type: Number,
   });
+  registerMotivationSettings();
   game.settings.register("starwarsffg", "defaultMorality", {
     name: game.i18n.localize("SWFFG.Settings.Morality.Default.Name"),
     hint: game.i18n.localize("SWFFG.Settings.Morality.Default.Hint"),
@@ -579,11 +581,7 @@ Hooks.once("init", async function () {
       formula: formula,
       decimals: 2,
     };
-    if (canvas) {
-      if (canvas?.groupmanager?.window) {
-        canvas.groupmanager.window.render(true);
-      }
-    }
+    renderGroupManager();
   }
 
   async function gameSkillsList() {
@@ -1186,6 +1184,9 @@ Hooks.on("renderChatMessage", async (app, html, messageData) => {
     itemPillHover(event);
   });
 });
+
+// Obligation and Duty cards rolled from the group manager offer the GM their effects (#1590)
+Hooks.on("renderChatMessageHTML", (message, html) => addApplyButton(message, html));
 
 // Handle crew registration
 Hooks.on("dropActorSheetData", (...args) => {

@@ -76,55 +76,69 @@
       <button class="bulk-XP">{{localize "SWFFG.DescriptionXP"}}</button>
     </div>
   </div>
-  {{/if}} {{#if players.hasObligation}}
-  <div class="obligation-section">
-    <h2>{{localize "SWFFG.ObligationTable"}}</h2>
-    <div class="obligation-table">
+  {{/if}}
+  {{#each motivations as |m|}}{{#if m.visible}}
+  <div class="motivation-section {{m.kind}}-section" data-kind="{{m.kind}}">
+    <h2>{{localize m.title}}</h2>
+    {{#if ../isGM}}
+    <div class="motivation-table-picker">
+      <select class="motivation-table-select">
+        <option value="">{{localize "SWFFG.MotivationTrigger.NoTable"}}</option>
+        {{#each m.tables as |t|}}
+        <option value="{{t.uuid}}" {{#if (eq t.uuid m.table.uuid)}}selected{{/if}}>{{t.name}}</option>
+        {{/each}}
+      </select>
+      <button type="button" class="motivation-create" data-tooltip="SWFFG.MotivationTrigger.Create">
+        <i class="fas fa-plus"></i>
+      </button>
+    </div>
+    {{/if}}
+    {{#if m.table}}
+    <div class="motivation-table">
       <table style="text-align: center;">
         <thead>
-          <th>{{localize "SWFFG.Name"}}</th>
-          <th>{{localize "SWFFG.Type"}}</th>
           <th>{{localize "SWFFG.Range"}}</th>
+          <th>{{localize "SWFFG.Name"}}</th>
+          <th>{{localize "SWFFG.MotivationTrigger.Character"}}</th>
         </thead>
         <tbody>
-          {{#each obligations}}
-          <tr class="obligation player-character" data-character="{{playerId}}">
-            <td style="width: 100px;">{{name}}</td>
-            <td>{{type}}</td>
-            <td>{{rangeStart}}-{{rangeEnd}}</td>
+          {{#each m.rows as |r|}}
+          <tr>
+            <td>{{r.range}}</td>
+            <td>{{r.name}}</td>
+            <td>{{r.actor}}</td>
           </tr>
           {{/each}}
         </tbody>
       </table>
-      <div style="display: flex;">
-        <button class="obligation-button"><i class="fas fa-dice-d20"></i></button>
-      </div>
+      {{#if m.stale}}<p class="motivation-stale"><i class="fas fa-triangle-exclamation"></i> {{m.stale}}</p>{{/if}}
     </div>
+    {{/if}}
+    {{#if ../isGM}}
+    <div class="motivation-actions">
+      {{#if m.table}}
+      <button type="button" class="motivation-roll" data-tooltip="SWFFG.MotivationTrigger.Roll">
+        <i class="fas fa-dice-d20"></i>
+      </button>
+      <button type="button" class="motivation-build" data-tooltip="SWFFG.MotivationTrigger.Build.Button">
+        <i class="fas fa-users"></i>
+      </button>
+      <button type="button" class="motivation-open" data-tooltip="SWFFG.MotivationTrigger.Open">
+        <i class="fas fa-table-list"></i>
+      </button>
+      {{/if}}
+      <button type="button" class="motivation-manual" data-tooltip="SWFFG.MotivationTrigger.Manual">
+        <i class="fas fa-bolt"></i>
+      </button>
+    </div>
+    {{/if}}
   </div>
-  {{/if}} {{#if players.hasDuty}}
-  <div class="duty-section">
-    <h2>{{localize "SWFFG.DutyTable"}}</h2>
-    <div class="duty-table">
-      <table style="text-align: center;">
-        <thead>
-          <th>{{localize "SWFFG.Name"}}</th>
-          <th>{{localize "SWFFG.Type"}}</th>
-          <th>{{localize "SWFFG.Range"}}</th>
-        </thead>
-        <tbody>
-          {{#each duties}}
-          <tr class="obligation player-character" data-character="{{playerId}}">
-            <td style="width: 100px;">{{name}}</td>
-            <td>{{type}}</td>
-            <td>{{rangeStart}}-{{rangeEnd}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-      <div style="display: flex;">
-        <button class="duty-button"><i class="fas fa-dice-d20"></i></button>
-      </div>
-    </div>
+  {{/if}}{{/each}}
+  {{#if isGM}}
+  <div class="motivation-clear-actions">
+    <button type="button" class="motivation-clear">
+      <i class="fas fa-eraser"></i> {{localize "SWFFG.MotivationTrigger.Clear.Button"}}
+    </button>
   </div>
   {{/if}}
 </form>

@@ -6411,3 +6411,30 @@ img {
 .starwarsffg.npc-generator .npc-generator-hint:focus-visible {
   color: #490c0b;
 }
+
+/* Obligation and Duty tables in the group manager (#1590) */
+.starwarsffg.group-manager .motivation-table-picker,
+.starwarsffg.group-manager .motivation-actions {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.starwarsffg.group-manager .motivation-table-picker select {
+  flex: 1;
+}
+.starwarsffg.group-manager .motivation-table-picker button,
+.starwarsffg.group-manager .motivation-actions button {
+  flex: 0 0 2rem;
+}
+.starwarsffg.group-manager .motivation-stale {
+  font-size: 0.8rem;
+  color: #490c0b;
+}
+.application.starwarsffg.motivation-trigger .window-content {
+  background: #d8cbc0 url(../images/bgWindow.jpg) no-repeat;
+  color: #191813;
+}
+.starwarsffg.motivation-trigger .motivation-trigger-doubled {
+  font-weight: bold;
+  color: #490c0b;
+}

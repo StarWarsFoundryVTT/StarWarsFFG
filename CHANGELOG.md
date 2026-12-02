@@ -3,6 +3,7 @@
   * Foundry v14 support added, v13 dropped
   * An NPC generator has been added! ([#1975](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1975))
     * This utilizes data from the SW Adversaries importer. Please re-import for the full experience!
+  * System-level support for Obligation and Duty triggering ([#1590](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1590))
 * Enhancements:
   * The compendium browser can filter by stats such as rarity, damage, speed, or characteristics (exactly or with >, ≥, <, ≤), and by source book, without needing them added as tags ([#2379](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2379))
   * Added Skill Downgrade mods and Characteristic mods (defaults to off) ([#2372](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2372))
@@ -45,6 +46,7 @@
   * Module flags (such as Automated Animations) are no longer blown away ([#2241](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2241))
   * Personal items in a vehicle's cargo no longer modify the vehicle, so gear raising encumbrance capacity no longer raises the vehicle's ([#2186](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2186))
   * Hopefully fixed sheets sometimes rendering incorrectly ([#2418](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2418))
+  * The group manager updates as characters, players, the destiny pool, and its settings change, instead of only when reopened ([#1590](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1590))
   * Granting XP to a character from the group manager no longer sometimes fails and leaves its active effects switched off ([#2439](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2439))
 
 `2.0.4`
