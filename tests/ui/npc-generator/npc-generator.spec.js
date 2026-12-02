@@ -60,6 +60,12 @@ test('the Actors sidebar opens the generator on a previewed NPC', async ({ page 
 
 test('an excluded weapon tag keeps every weapon with it off the NPC', async ({ page }) => {
   const app = await openGenerator(page);
+  // the seeded weapons are a pistol, knuckles, and a sword, and only an officer's primary is always a pistol
+  await app.locator('select[name="archetype"]').selectOption('officer');
+  await expect.poll(async () => {
+    const draft = await draftOf(page);
+    return draft.items.some((item) => item.slot === 'primary');
+  }, 'the officer carries a primary weapon').toBe(true);
   const tag = await page.evaluate(() => {
     const app = foundry.applications.instances.get('swffg-npc-generator');
     const primary = app._draft.items.find((item) => item.slot === 'primary');

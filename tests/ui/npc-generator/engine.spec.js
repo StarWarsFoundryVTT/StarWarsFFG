@@ -213,7 +213,7 @@ test('a created NPC holds its species and shows the stats it was rolled with', a
       },
       species: actor.items.filter((i) => i.type === 'species').map((i) => i.name),
       armour: actor.items.filter((i) => i.type === 'armour').map((i) => i.system.equippable.equipped),
-      items: draft.items.length + draft.talents.length + 1,
+      items: draft.items.length + draft.talents.length + draft.abilities.length + 1,
       held: actor.items.size,
     };
   }, ENGINE);
@@ -222,7 +222,7 @@ test('a created NPC holds its species and shows the stats it was rolled with', a
   expect(made.species, 'the species item is attached').toEqual(['Human']);
   expect(made.prepared, 'species and armour effects do not stack on top of the roll').toEqual(made.wanted);
   expect(made.armour, 'armour is worn').toEqual([true]);
-  expect(made.held, 'every rolled item and talent, plus the species').toBe(made.items);
+  expect(made.held, 'every rolled item, talent, and ability, plus the species').toBe(made.items);
 });
 
 const NAMES = `${ROOT}/npc-generator-names.js`;
