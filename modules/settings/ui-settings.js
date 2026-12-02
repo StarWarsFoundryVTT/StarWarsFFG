@@ -177,6 +177,7 @@ export class xpSpendingSettings extends ffgSettings {
       "starwarsffg.signatureAbilityCompendiums",
       "starwarsffg.forcePowerCompendiums",
       "starwarsffg.talentCompendiums",
+      "starwarsffg.abilityCompendiums",
       "starwarsffg.backgroundCompendiums",
       "starwarsffg.obligationCompendiums",
       "starwarsffg.speciesCompendiums",

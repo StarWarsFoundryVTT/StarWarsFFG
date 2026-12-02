@@ -1,5 +1,6 @@
 import ItemBaseFFG from "../items/itembase-ffg.js";
 import ImportHelpers from "./import-helpers.js";
+import { norm } from "../helpers/npc-generator-presets.js";
 
 export default class SWAImporter extends FormApplication {
   /** @override */
@@ -102,6 +103,7 @@ export default class SWAImporter extends FormApplication {
         if (adversaries) {
           await this._deleteExistingAdversaries();
           await this._handleAdversaries(zip, filter);
+          await this._handleAbilities();
         }
       }
     }
@@ -114,10 +116,12 @@ export default class SWAImporter extends FormApplication {
   }
 
   async _deleteExistingAdversaries() {
-    const pack = game.packs.get("world.star-wars-adversaries");
-    if (pack) {
-      this._importLogger(`Deleting compendium: ${pack.metadata.name}`);
-      await pack.deleteCompendium();
+    for (const id of ["world.star-wars-adversaries", "world.star-wars-adversary-abilities"]) {
+      const pack = game.packs.get(id);
+      if (pack) {
+        this._importLogger(`Deleting compendium: ${pack.metadata.name}`);
+        await pack.deleteCompendium();
+      }
     }
   }
 
@@ -818,6 +822,7 @@ export default class SWAImporter extends FormApplication {
                       const swaAbilityKey = Object.keys(CONFIG.temporary.swa.abilities).find((t) => ability.includes(t));
                       if (swaAbilityKey) {
                         const swaAbility = CONFIG.temporary.swa.abilities[swaAbilityKey];
+                        this._noteAbilityTags(swaAbility.name, item.tags);
                         adversary.items.push({
                           name: swaAbility.name,
                           type: "ability",
@@ -885,6 +890,43 @@ export default class SWAImporter extends FormApplication {
       });
     }
     this._importLogger(`Completed Adversary Import`);
+  }
+
+  // the sw-adversaries tags of the adversaries that use each ability, by ability name
+  _abilityTags = new Map();
+
+  _noteAbilityTags(name, tags = []) {
+    const noted = this._abilityTags.get(name) ?? new Set();
+    for (const tag of tags) if (!tag.includes("book:")) noted.add(tag);
+    this._abilityTags.set(name, noted);
+  }
+
+  /**
+   * Adds every ability in the abilities file to its own compendium, for the NPC generator. Those the generator may
+   * use get the generator's tags in place of the sw-adversaries ones, so those can never change what it picks
+   */
+  async _handleAbilities() {
+    const abilities = Object.values(CONFIG.temporary.swa.abilities ?? {});
+    if (!abilities.length) return;
+    this._importLogger(`Starting Ability Import`);
+    const generatorTags = new Map(
+      Object.entries(CONFIG.FFG.npcGenerator.abilityTags).map(([name, tags]) => [norm(name), tags]),
+    );
+    const items = abilities.map((ability) => {
+      const ours = generatorTags.get(norm(ability.name));
+      const tags = ours ? [CONFIG.FFG.npcGenerator.constants.npcAbility, ...ours] : this._abilityTags.get(ability.name);
+      return {
+        name: ability.name,
+        type: "ability",
+        system: {
+          description: ability.description,
+          metadata: { tags: [...(tags ?? [])] },
+        },
+      };
+    });
+    const pack = await this._getCompendiumPack("Item", "Star Wars Adversary Abilities");
+    await Item.implementation.createDocuments(items, { pack: pack.collection });
+    this._importLogger(`Completed Ability Import`);
   }
 
   _importLog = [];
