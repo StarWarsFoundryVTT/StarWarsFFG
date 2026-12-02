@@ -225,6 +225,44 @@ test('granting XP from the group manager leaves effects as they were', async ({ 
   expect(await consumers.stat(ctx, 'Soak'), 'and the armour still is').toBe(3 + 2);
 });
 
+test('granting XP while effects are slow to suspend leaves them as they were', async ({ world, page, consumers }) => {
+  const ctx = await world.build({
+    actor: 'character',
+    item: 'armour',
+    equipped: true,
+  });
+
+  const before = await api.readEffects(page, ctx.actor);
+
+  // stands in for a character with many effects, whose suspension outlasts the grant dialog closing
+  await page.evaluate(() => {
+    const proto = CONFIG.ActiveEffect.documentClass.prototype;
+    proto.__qaUpdate = proto.update;
+    proto.update = async function (...args) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return this.__qaUpdate(...args);
+    };
+  });
+  try {
+    await api.grantXp(page, ctx.actor, 10);
+    await expect.poll(
+      async () => (await consumers.xp(ctx)).total,
+      { message: 'the XP arrived', timeout: 10000 }
+    ).toBe(250 + 10);
+  } finally {
+    await page.evaluate(() => {
+      const proto = CONFIG.ActiveEffect.documentClass.prototype;
+      proto.update = proto.__qaUpdate;
+      delete proto.__qaUpdate;
+    });
+  }
+
+  await expect.poll(
+    () => api.readEffects(page, ctx.actor),
+    { message: 'every effect is switched back on' }
+  ).toEqual(before);
+});
+
 test('edit mode from the sheet is not written to storage', async ({ world, page, consumers }) => {
   const ctx = await world.build({
     actor: 'character',
