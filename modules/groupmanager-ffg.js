@@ -356,10 +356,11 @@ export class GroupManager extends FormApplication {
           icon: '<i class="fas fa-check"></i>',
           label: game.i18n.localize("SWFFG.GrantXP"),
           callback: async () => {
-            const state = await ActorHelpers.beginEditMode(character, true);
+            // read the inputs first since the dialog closes while effects are being suspended
             const container = document.getElementById(id);
             const amount = container.querySelector('input[name="amount"]');
             const note = container.querySelector('input[name="note"]').value;
+            const state = await ActorHelpers.beginEditMode(character, true);
             const available = +character.system.experience.available + +amount.value;
             const total = +character.system.experience.total + +amount.value;
             character.update({ ["system.experience.total"]: +character.system.experience.total + +amount.value });

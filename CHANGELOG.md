@@ -45,6 +45,7 @@
   * Module flags (such as Automated Animations) are no longer blown away ([#2241](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2241))
   * Personal items in a vehicle's cargo no longer modify the vehicle, so gear raising encumbrance capacity no longer raises the vehicle's ([#2186](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2186))
   * Hopefully fixed sheets sometimes rendering incorrectly ([#2418](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2418))
+  * Granting XP to a character from the group manager no longer sometimes fails and leaves its active effects switched off ([#2439](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2439))
 
 `2.0.4`
 * Features:
