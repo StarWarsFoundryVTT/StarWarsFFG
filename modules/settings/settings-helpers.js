@@ -1,3 +1,4 @@
+import { renderGroupManager } from "../groupmanager-ffg.js";
 import {
   rulesetSettings,
   uiSettings,
@@ -171,17 +172,6 @@ export default class SettingsHelpers {
       type: Boolean,
     });
 
-    // Enable auto Soak calculation
-    game.settings.register("starwarsffg", "privateTriggers", {
-      name: game.i18n.localize("SWFFG.EnablePrivateTriggers"),
-      hint: game.i18n.localize("SWFFG.EnablePrivateTriggersHint"),
-      scope: "world",
-      config: false,
-      default: true,
-      type: Boolean,
-      onChange: this.debouncedReload,
-    });
-
     // Register grouping talents so people can let them be ordered by purchase history
     game.settings.register("starwarsffg", "talentSorting", {
       name: game.i18n.localize("SWFFG.EnableSortTalentsByActivationGlobal"),
@@ -217,10 +207,7 @@ export default class SettingsHelpers {
         owned: game.i18n.localize("SWFFG.SettingsPCListModeOwned"),
       },
       onChange: (rule) => {
-        const groupmanager = canvas?.groupmanager?.window;
-        if (groupmanager) {
-          groupmanager.render();
-        }
+        renderGroupManager();
       },
     });
 
@@ -232,10 +219,7 @@ export default class SettingsHelpers {
       config: false,
       type: Number,
       onChange: (rule) => {
-        const groupmanager = canvas?.groupmanager?.window;
-        if (groupmanager) {
-          groupmanager.render();
-        }
+        renderGroupManager();
         let destinyLight = game.settings.get("starwarsffg", "dPoolLight");
         document.getElementById("destinyLight").setAttribute("data-value", destinyLight);
         document.getElementById("destinyLight").innerHTML = destinyLight + `<span>${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-light"))}</span>`;
@@ -248,10 +232,7 @@ export default class SettingsHelpers {
       config: false,
       type: Number,
       onChange: (rule) => {
-        const groupmanager = canvas?.groupmanager?.window;
-        if (groupmanager) {
-          groupmanager.render();
-        }
+        renderGroupManager();
         let destinyDark = game.settings.get("starwarsffg", "dPoolDark");
         document.getElementById("destinyDark").setAttribute("data-value", destinyDark);
         document.getElementById("destinyDark").innerHTML = destinyDark + `<span>${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-dark"))}</span>`;

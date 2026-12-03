@@ -230,7 +230,6 @@ export class groupManagerSettings extends ffgSettings {
   getData(options) {
     const includeSettingsNames = [
       "starwarsffg.pcListMode",
-      "starwarsffg.privateTriggers",
       "starwarsffg.GMCharactersInGroupManager"
     ];
     return super.getData(includeSettingsNames);

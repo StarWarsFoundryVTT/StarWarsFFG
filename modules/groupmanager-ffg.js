@@ -1,5 +1,9 @@
 import {xpLogEarn} from "./helpers/actor-helpers.js";
 import ActorHelpers from "./helpers/actor-helpers.js";
+import {
+  MOTIVATION_KINDS, buildFromParty, clearTriggers, createTable, getParty, getTable, openApplyDialog, rollTable,
+  setTable, staleness, triggeredActor,
+} from "./helpers/motivation-triggers.js";
 
 const CanvasLayerClass = foundry?.canvas?.layers?.CanvasLayer || CanvasLayer;
 export class GroupManagerLayer extends CanvasLayerClass {
@@ -34,8 +38,6 @@ export class GroupManagerLayer extends CanvasLayerClass {
 export class GroupManager extends FormApplication {
   constructor(options) {
     super();
-    this.obligations = [];
-    this.duties = [];
   }
 
   static get defaultOptions() {
@@ -74,66 +76,49 @@ export class GroupManager extends FormApplication {
     if (players.length > 0) {
       players.connected = true;
     }
-    const characters = [];
-    let obligationRangeStart = 0;
-    let dutyRangeStart = 0;
-    if (pcListMode === "active") {
-      players.forEach((player) => {
-        if (player.character) {
-          try {
-            obligationRangeStart = this._addCharacterObligationDuty(player.character, obligationRangeStart, player.character.system.obligationlist, "obligations");
-            dutyRangeStart = this._addCharacterObligationDuty(player.character, dutyRangeStart, player.character.system.dutylist, "duties");
-            //obligationRangeStart = this._addCharacterObligations(player.character, obligationRangeStart);
-            //dutyRangeStart = this._addCharacterDuties(player.character, dutyRangeStart);
-            characters.push(player.character);
-          } catch (err) {
-            CONFIG.logger.warn(`Unable to add player (${player.character.name}) to obligation/duty table`, err);
-          }
-        }
-      });
-    } else if (pcListMode === "owned") {
-      game.actors.filter((actor) => {
-      // filter to characters only
-  if (actor.type !== "character") {
-    return false;
-  }
-  for (let player of players) {
-    if (actor.testUserPermission(player, "OWNER")) {
-      // use actor if any player has ownership
-      return true;
-    }
-  }
-  return false;
-})
-      .forEach((c) => {
-        try {
-          obligationRangeStart = this._addCharacterObligationDuty(c, obligationRangeStart, c.system.obligationlist, "obligations");
-          dutyRangeStart = this._addCharacterObligationDuty(c, dutyRangeStart, c.system.dutylist, "duties");
-          characters.push(c);
-          // obligationRangeStart = this._addCharacterObligations(c, obligationRangeStart);
-          // dutyRangeStart = this._addCharacterDuties(c, dutyRangeStart);
-        } catch (err) {
-          CONFIG.logger.warn(`Unable to add player (${c.name}) to obligation/duty table`, err);
-        }
-      });
-    }
+    const characters = getParty();
 
     const dPool = { light: game.settings.get("starwarsffg", "dPoolLight"), dark: game.settings.get("starwarsffg", "dPoolDark") };
     const initiative = CONFIG.Combat.initiative.formula;
     const isGM = game.user.isGM;
     const theme = CONFIG.FFG.theme;
-    players.hasObligation = this.obligations?.length;
-    let obligations = this.obligations;
-    players.hasDuty = this.duties?.length;
-    let duties = this.duties;
     if (!isGM) this.position.height = 470;
 
     const labels = {
       light: game.settings.get("starwarsffg", "destiny-pool-light"),
       dark: game.settings.get("starwarsffg", "destiny-pool-dark"),
     };
+    const motivations = MOTIVATION_KINDS.map((kind) => this._motivationData(kind, characters, isGM));
 
-    return { dPool, players, initiative, isGM, pcListMode, characters, obligations, duties, theme, labels };
+    return { dPool, players, initiative, isGM, pcListMode, characters, motivations, theme, labels };
+  }
+
+  /**
+   * What the group manager shows for one kind's table: its rows, and for the GM the table picker
+   */
+  _motivationData(kind, party, isGM) {
+    const table = getTable(kind);
+    const visible = isGM || table?.testUserPermission(game.user, "OBSERVER");
+    if (!visible) {
+      return { kind, visible: false };
+    }
+    const results = table ? table.results.contents.sort((a, b) => a.range[0] - b.range[0]) : [];
+    const rows = results.map((result) => ({
+      range: result.range[0] === result.range[1] ? result.range[0] : `${result.range[0]}-${result.range[1]}`,
+      name: result.name || result.description,
+      actor: triggeredActor(kind, result)?.name ?? "",
+    }));
+    const stale = table ? staleness(kind, table, party) : null;
+    const tables = game.tables.contents.map((t) => ({ uuid: t.uuid, name: t.name }));
+    return {
+      kind,
+      visible: true,
+      title: `SWFFG.${kind === "obligation" ? "ObligationTable" : "DutyTable"}`,
+      table: table ? { uuid: table.uuid, name: table.name } : null,
+      tables,
+      rows,
+      stale: stale && game.i18n.format("SWFFG.MotivationTrigger.Stale", stale),
+    };
   }
 
   /* -------------------------------------------- */
@@ -210,12 +195,36 @@ export class GroupManager extends FormApplication {
       this._bulkXP(characters);
     });
 
-    html.find(".obligation-button").click((ev) => {
-      this._rollObligation();
+    // Obligation and Duty tables (#1590)
+    const kindOf = (ev) => ev.currentTarget.closest("[data-kind]").dataset.kind;
+    html.find(".motivation-table-select").change(async (ev) => {
+      await setTable(kindOf(ev), ev.currentTarget.value);
     });
-
-    html.find(".duty-button").click((ev) => {
-      this._rollDuty();
+    html.find(".motivation-create").click(async (ev) => {
+      await createTable(kindOf(ev), getParty());
+    });
+    html.find(".motivation-open").click((ev) => {
+      getTable(kindOf(ev))?.sheet.render(true);
+    });
+    html.find(".motivation-build").click(async (ev) => {
+      const kind = kindOf(ev);
+      const table = getTable(kind);
+      if (table) {
+        await buildFromParty(kind, table, getParty());
+      }
+    });
+    html.find(".motivation-roll").click(async (ev) => {
+      const kind = kindOf(ev);
+      const table = getTable(kind);
+      if (table) {
+        await rollTable(kind, table);
+      }
+    });
+    html.find(".motivation-manual").click((ev) => {
+      openApplyDialog(kindOf(ev), getParty());
+    });
+    html.find(".motivation-clear").click(() => {
+      clearTriggers();
     });
 
     // Open character sheet on row click.
@@ -242,56 +251,6 @@ export class GroupManager extends FormApplication {
     game.settings.set("starwarsffg", "dPoolLight", formDPool.light);
     game.settings.set("starwarsffg", "dPoolDark", formDPool.dark);
     return formData;
-  }
-
-  _addCharacterObligationDuty(character, rangeStart, list, type) {
-    try {
-      Object.values(list).forEach((item) => {
-        let rangeEnd = rangeStart + parseInt(item.magnitude);
-        this[type].push({
-          playerId: character.id,
-          name: character.name,
-          type: item.type,
-          magnitude: item.magnitude,
-          rangeStart: rangeStart + 1,
-          rangeEnd: rangeEnd,
-        });
-        rangeStart = rangeEnd;
-      });
-    } catch (err) {
-      CONFIG.logger.warn(`Unable to add player ${character.name} `);
-    }
-    return rangeStart;
-  }
-
-  async _rollObligation() {
-    this._rollTable(this.obligations, game.i18n.localize("SWFFG.DescriptionObligation"));
-  }
-
-  async _rollDuty() {
-    this._rollTable(this.duties, game.i18n.localize("SWFFG.DescriptionDuty"));
-  }
-
-  async _rollTable(table, type) {
-    let r = new Roll("1d100");
-    await r.evaluate();
-    let rollOptions = game.settings.get("starwarsffg", "privateTriggers") ? { rollMode: "gmroll" } : {};
-    r.toMessage(
-      {
-        flavor: `${game.i18n.localize("SWFFG.Rolling")} ${type}...`,
-      },
-      rollOptions
-    );
-    let filteredTable = table.filter((entry) => entry.rangeStart <= r.total && r.total <= entry.rangeEnd);
-    let tableResult = filteredTable?.length ? `${filteredTable[0].type} ${type} ${game.i18n.localize("SWFFG.Triggered")} ${game.i18n.localize("SWFFG.For")} @Actor[${filteredTable[0].playerId}]{${filteredTable[0].name}}` : `${game.i18n.localize("SWFFG.OptionValueNo")} ${type} ${game.i18n.localize("SWFFG.Triggered")}`;
-    let messageOptions = {
-      user: game.user.id,
-      content: tableResult,
-    };
-    if (game.settings.get("starwarsffg", "privateTriggers")) {
-      messageOptions.whisper = ChatMessage.getWhisperRecipients("GM");
-    }
-    ChatMessage.create(messageOptions);
   }
 
   async _addGroupToCombat(characters, targets, cbt) {
@@ -423,21 +382,29 @@ export class GroupManager extends FormApplication {
 
 // Catch updates to connected players and update the group manager window if necessary.
 Hooks.on("renderPlayerList", (playerList) => {
-  const groupmanager = canvas?.groupmanager?.window;
-  if (groupmanager) {
-    groupmanager.render();
-  }
+  renderGroupManager();
 });
 // Catch updates to actors and update the group manager window if necessary.
 Hooks.on("updateActor", (actor, data, options, id) => {
-  const groupmanager = canvas?.groupmanager?.window;
-  if (groupmanager) {
-    groupmanager.render();
-  }
+  renderGroupManager();
 });
+/** Re-renders the group manager, if it's open */
+export function renderGroupManager() {
+  Object.values(ui.windows).find((app) => app instanceof GroupManager)?.render();
+}
+
+// Table rows and Obligation items feed the Obligation and Duty panels
+for (const hook of [
+  "createTableResult", "updateTableResult", "deleteTableResult", "updateRollTable", "deleteRollTable",
+  "createItem", "updateItem", "deleteItem",
+]) {
+  Hooks.on(hook, (document) => {
+    if (document.documentName === "Item" && document.type !== "obligation") {
+      return;
+    }
+    renderGroupManager();
+  });
+}
 Hooks.on("renderActorSheet", (actor, data, options, id) => {
-  const groupmanager = canvas?.groupmanager?.window;
-  if (groupmanager) {
-    groupmanager.render();
-  }
+  renderGroupManager();
 });
