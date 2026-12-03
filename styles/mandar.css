@@ -37,6 +37,55 @@
   src: url("../fonts/Genesys.ttf") format("truetype");
 }
 
+/* Theme colours, which the native theme in styles/native.css overrides */
+:root {
+  /* Surfaces */
+  --swffg-window-bg: #d8cbc0;
+  --swffg-card-bg: #d8cbc0;
+  --swffg-panel: #eeeeee;
+  --swffg-panel-alt: #ddd;
+  --swffg-panel-description: #c3dce6;
+  /* Item sheet tints */
+  --swffg-tint-weapon: #bffebf;
+  --swffg-tint-armor: #e9c09e;
+  --swffg-tint-gear: #e9c6fd;
+  --swffg-tint-talent: #f2ebde;
+  --swffg-tint-attachment: #dfc68d;
+  --swffg-tint-injury: #da9797;
+  /* Text */
+  --swffg-text: #191813;
+  --swffg-text-strong: black;
+  --swffg-text-soft: #222222;
+  --swffg-text-subtle: #5a4f52;
+  --swffg-text-disabled: #888;
+  --swffg-text-heading: #781428;
+  --swffg-text-label: #415064;
+  --swffg-text-icon: #535d60;
+  --swffg-text-accent: #490c0b;
+  --swffg-text-positive: rgb(27, 106, 24);
+  --swffg-dice-symbol: black;
+  /* Status, used for text and borders */
+  --swffg-good: #0e4400;
+  --swffg-bad: #8b0000;
+  --swffg-roll-success: darkgreen;
+  /* Borders */
+  --swffg-border: #bbb;
+  --swffg-border-table: #aaa;
+  --swffg-border-strong: black;
+  --swffg-card-border: #9f9275;
+  /* Accents, mostly header bars that carry white text */
+  --swffg-accent-red: rgba(73, 12, 11, 0.85);
+  --swffg-accent-red-dark: #490c0b;
+  --swffg-accent-slate: #415064;
+  --swffg-accent-grey: #535d60;
+  --swffg-focus: #7da9c2;
+  /* RGB triples for translucent colours, as in rgba(var(--swffg-shade-rgb), 0.5) */
+  --swffg-shade-rgb: 0, 0, 0;
+  --swffg-ink-rgb: 25, 24, 19;
+  --swffg-wash-rgb: 255, 255, 255;
+  /* --swffg-item-name is left unset, so each item type's name keeps its own colour */
+}
+
 /* Global styles */
 div,
 section {
@@ -52,20 +101,20 @@ section {
   height: 100%;
   font-size: 10pt;
   padding: 0.25rem;
-  background: #d8cbc0 url(../images/bgWindow.jpg) no-repeat;
+  background: var(--swffg-window-bg) url(../images/bgWindow.jpg) no-repeat;
 }
 
 .window-app.sheet.actor .window-content {
-  background: #d8cbc0 url(../images/bgSheet.jpg) no-repeat;
+  background: var(--swffg-window-bg) url(../images/bgSheet.jpg) no-repeat;
 }
 
 .chat-message.message .message-content .updateNotification {
-  background: #d8cbc0;
+  background: var(--swffg-card-bg);
   border-radius: 10px;
 }
 
 .chat-message.message .message-content .emptyCompendiumNotification {
-  background: #d8cbc0;
+  background: var(--swffg-card-bg);
   border-radius: 10px;
 }
 
@@ -87,13 +136,13 @@ section {
 }
 
 .rollable:hover, .rollable:focus {
-  color: #000;
+  color: var(--swffg-text-strong);
   text-shadow: 0 0 10px red;
   cursor: pointer;
 }
 
 #chat-log .message {
-  background: #eeeeee;
+  background: var(--swffg-panel);
 }
 
 #chat-form textarea {
@@ -113,7 +162,7 @@ span.dietype.ability {
 }
 
 span.dietype.advantage {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.boost {
@@ -125,11 +174,11 @@ span.dietype.challenge {
 }
 
 span.dietype.dark {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.despair {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.difficulty {
@@ -137,19 +186,19 @@ span.dietype.difficulty {
 }
 
 span.dietype.forcepoint {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.failure {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.force {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.light {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.proficiency {
@@ -157,19 +206,19 @@ span.dietype.proficiency {
 }
 
 span.dietype.setback {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.success {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.threat {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 span.dietype.triumph {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .clearfix:after {
@@ -292,7 +341,7 @@ img {
 }
 
 .starwarsffg .block-background {
-  background-color: #eeeeee;
+  background-color: var(--swffg-panel);
   padding: 5px;
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
@@ -334,7 +383,7 @@ img {
 }
 
 .starwarsffg.sheet.actor .characteristic-item .characteristic-label {
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
 }
 
 .starwarsffg.sheet.actor .character .header-fields {
@@ -377,8 +426,8 @@ img {
 }
 
 .starwarsffg.sheet.actor .character .header-fields .header-name input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg.sheet.actor .character .header-fields .row {
@@ -392,7 +441,7 @@ img {
 
 .starwarsffg.sheet.actor .character .header-fields .specialization-pill, .starwarsffg.sheet.actor .character .header-fields .species-pill, .starwarsffg.sheet.actor .character .header-fields .career-pill, .starwarsffg.sheet.actor .character .header-fields .signatureability-pill, .starwarsffg.sheet.actor .character .header-fields .forcepower-pill {
   padding: 0.1rem 0.5rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
   cursor: pointer;
@@ -407,13 +456,13 @@ img {
 .starwarsffg.sheet.actor .character .header-fields .row input {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid var(--swffg-border-strong);
   border-radius: 0;
 }
 
 .starwarsffg.sheet.actor .character .header-fields .row input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg.sheet.actor .character .header-fields .profile-block {
@@ -554,7 +603,7 @@ img {
 }
 
 .starwarsffg.sheet.actor .character .sheet-body .effects .resource.full table tr.effect-row:hover {
-  background: #415064;
+  background: var(--swffg-accent-slate);
   color: white;
 }
 
@@ -575,8 +624,8 @@ img {
 .starwarsffg.sheet.actor .character .sheet-body table.force-powers th {
   text-align: left;
   padding: 3px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  background-color: #490c0b;
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.25);
+  background-color: var(--swffg-accent-red-dark);
   color: white;
   font-size: 12px;
   font-weight: normal;
@@ -619,7 +668,7 @@ img {
   font-size: 15px;
   left: 1px;
   top: -1px;
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg.sheet .window-content {
@@ -649,13 +698,13 @@ img {
   white-space: nowrap;
   padding: 0.1rem 0.5rem;
   margin: 0.1rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
 }
 
 .starwarsffg.sheet .item-pill.adjusted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg.sheet .item-pill .rank {
@@ -683,13 +732,13 @@ img {
 }
 
 .starwarsffg .charname input {
-  color: black;
+  color: var(--swffg-item-name, black);
   border: 0;
 }
 
 .starwarsffg .charname input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg.sheet .sheet-body {
@@ -700,7 +749,7 @@ img {
   overflow: auto;
   margin: 0 0.25rem;
   padding: 0.5rem;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(var(--swffg-wash-rgb), 0.25);
   border-top: 1px solid #878787;
   -o-border-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(73, 12, 11, 0.85), rgba(0, 0, 0, 0)) 5%;
   border-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(73, 12, 11, 0.85), rgba(0, 0, 0, 0)) 5%;
@@ -920,7 +969,7 @@ img {
 }
 
 .starwarsffg .item-name .restricted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .item-quantity {
@@ -947,7 +996,7 @@ img {
   font-size: 0.75rem;
   text-transform: uppercase;
   margin: auto auto 0.25rem;
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   line-height: 1rem;
   --notchSize: 0.25rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
@@ -966,8 +1015,8 @@ img {
 }
 
 .starwarsffg .attribute .block-attribute select:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .attribute .block-attribute .block-value.block-single {
@@ -981,8 +1030,8 @@ img {
 }
 
 .starwarsffg .attribute .block-value textarea:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
   outline: none;
 }
 
@@ -996,12 +1045,12 @@ img {
 }
 
 .starwarsffg .attribute .block-value input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .injuries .attribute .block-title {
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
 }
 
 .starwarsffg .block-background-shadow {
@@ -1009,7 +1058,7 @@ img {
   width: 100%;
   bottom: -0.95rem;
   height: 40px;
-  background-color: #7da9c2;
+  background-color: var(--swffg-focus);
   padding: 0.9rem 0 0;
   z-index: -1;
   --notchSize: 9px;
@@ -1027,7 +1076,7 @@ img {
 }
 
 .starwarsffg .shadow-left {
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   width: 50%;
   height: 100%;
   float: left;
@@ -1041,7 +1090,7 @@ img {
 }
 
 .starwarsffg .shadow-right {
-  background-color: #7da9c2;
+  background-color: var(--swffg-focus);
   width: 50%;
   height: 100%;
   float: right;
@@ -1132,7 +1181,7 @@ img {
 }
 
 .starwarsffg .talent-grid .talent-tier-row .talent-body > input {
-  background-color: rgba(0, 0, 0, 0.125);
+  background-color: rgba(var(--swffg-shade-rgb), 0.125);
   font-size: 0.8rem;
   height: 1.1rem;
   margin-bottom: 5px;
@@ -1211,7 +1260,7 @@ img {
 .starwarsffg .talent-background {
   position: relative;
   z-index: 10;
-  background-color: #ddd;
+  background-color: var(--swffg-panel-alt);
   padding: 5px;
   height: 100%;
   --notchSize: 0.25rem;
@@ -1276,7 +1325,7 @@ img {
 }
 
 .starwarsffg .talent-background.talent-active .talent-header {
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
 }
 
 .starwarsffg .talent-background.talent-passive .talent-header {
@@ -1417,7 +1466,7 @@ img {
 .starwarsffg .talent-connector .talent-connector-up i,
 .starwarsffg .talent-connector .talent-connector-side i {
   display: initial;
-  color: black;
+  color: var(--swffg-text-strong);
 }
 
 .starwarsffg .talent-connector .talent-connector-up {
@@ -1479,8 +1528,8 @@ img {
 }
 
 .starwarsffg .dice-pool-dialog .pool-value {
-  border: 1px solid black;
-  background-color: #ddd;
+  border: 1px solid var(--swffg-border-strong);
+  background-color: var(--swffg-panel-alt);
 }
 
 .starwarsffg .dice-pool-dialog .pool-value input {
@@ -1584,11 +1633,11 @@ img {
 }
 
 .starwarsffg .dice-result .roll-success {
-  color: darkgreen;
+  color: var(--swffg-roll-success);
 }
 
 .starwarsffg .dice-result .roll-failure {
-  color: darkred;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .dice-additional-flavor {
@@ -1600,7 +1649,7 @@ img {
   margin: 0.5rem 0 0.8rem 0;
   padding: 0.5rem;
   border: 1px solid #782e22;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(var(--swffg-wash-rgb), 0.75);
 }
 
 .starwarsffg .item-display img {
@@ -1629,14 +1678,14 @@ img {
   text-align: center;
   font-size: 20px;
   font-style: italic;
-  color: darkred;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .item-display .item-pill {
   list-style-type: none;
   padding: 0 5px;
   background-color: #aaa;
-  border: 1px solid black;
+  border: 1px solid var(--swffg-border-strong);
   border-radius: 12px;
   display: inline-block;
   margin: 1px;
@@ -1647,7 +1696,7 @@ img {
 }
 
 .starwarsffg .item-display .item-pill.adjusted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .item-display .item-pill .rank {
@@ -1676,7 +1725,7 @@ img {
 }
 
 .starwarsffg span.dietype.advantage {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.boost {
@@ -1688,11 +1737,11 @@ img {
 }
 
 .starwarsffg span.dietype.dark {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.despair {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.difficulty {
@@ -1700,19 +1749,19 @@ img {
 }
 
 .starwarsffg span.dietype.forcepoint {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.failure {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.force {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.light {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.proficiency {
@@ -1720,7 +1769,7 @@ img {
 }
 
 .starwarsffg span.dietype.remsetback {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.remsetback::after {
@@ -1744,19 +1793,19 @@ img {
 }
 
 .starwarsffg span.dietype.setback {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.success {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.threat {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.triumph {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.adddifficulty {
@@ -1786,7 +1835,7 @@ img {
 }
 
 .starwarsffg span.dietype.cancelthreat {
-  color: black;
+  color: var(--swffg-dice-symbol);
 }
 
 .starwarsffg span.dietype.cancelthreat::after {
@@ -1815,7 +1864,7 @@ img {
   min-height: 2rem;
   position: relative;
   padding: 0.25rem;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(var(--swffg-shade-rgb), 0.05);
   border-radius: 0.25rem;
 }
 
@@ -1868,7 +1917,7 @@ img {
   line-height: 1.5rem;
   height: 2rem;
   width: 100%;
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   color: rgba(255, 255, 255, 0.9);
   text-transform: uppercase;
   text-shadow: black 1px 2px 0;
@@ -1888,7 +1937,7 @@ img {
 .starwarsffg .tabs .item.active {
   height: 2.5rem;
   line-height: 2rem;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   color: white;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% 100%, 0 100%, 0% 0%, 0% 100%);
   clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% 100%, 0 100%, 0% 0%, 0% 100%);
@@ -1923,7 +1972,7 @@ img {
   flex: 0 0 3rem;
   height: 3rem;
   line-height: 2.5rem;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
 }
 
 .starwarsffg.v2.minimized nav.sheet-tabs {
@@ -1978,20 +2027,20 @@ img {
 }
 
 .starwarsffg .header-fields .header-name input:focus, .starwarsffg .header-fields .minion-name input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .header-fields .header-name h2, .starwarsffg .header-fields .minion-name h2 {
   border: 0 none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
   -o-border-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) 1%;
-  border-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) 1%;
+  border-image: linear-gradient(to right, rgba(var(--swffg-shade-rgb), 0.5), rgba(0, 0, 0, 0)) 1%;
 }
 
 .starwarsffg .header-fields .header-name h2 input, .starwarsffg .header-fields .minion-name h2 input {
   font-size: 1.5rem;
-  color: #781428;
+  color: var(--swffg-text-heading);
 }
 
 .starwarsffg .header-fields .header-description-block {
@@ -2001,7 +2050,7 @@ img {
 }
 
 .starwarsffg .header-fields .header-description {
-  background-color: #c3dce6;
+  background-color: var(--swffg-panel-description);
   padding: 0.25rem;
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
@@ -2018,9 +2067,9 @@ img {
   width: 100%;
   padding: 0.2rem 0 0;
   border: 0 none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
   -o-border-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) 1%;
-  border-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) 1%;
+  border-image: linear-gradient(to right, rgba(var(--swffg-shade-rgb), 0.5), rgba(0, 0, 0, 0)) 1%;
 }
 
 .starwarsffg .header-fields .row:last-child {
@@ -2033,7 +2082,7 @@ img {
   line-height: 1rem;
   text-transform: uppercase;
   font-size: 0.8rem;
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(var(--swffg-shade-rgb), 0.5);
 }
 
 .starwarsffg .header-fields .row.card {
@@ -2139,7 +2188,7 @@ img {
   margin-top: 0.25rem;
   width: 100%;
   text-align: center;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   color: white;
   text-transform: uppercase;
   font-size: 0.7rem;
@@ -2154,9 +2203,9 @@ img {
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(var(--swffg-shade-rgb), 0.5);
   margin: auto;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(var(--swffg-wash-rgb), 0.9);
 }
 
 .starwarsffg .characteristic select {
@@ -2174,14 +2223,14 @@ img {
   height: 49px;
   font-size: 2rem;
   text-align: center;
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
   border-radius: 50%;
   margin: 1px 0 0;
 }
 
 .starwarsffg .characteristic .characteristic-value input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-gear .characteristic-item, .starwarsffg .item-sheet-talent .characteristic-item, .starwarsffg .item-sheet-weapon .characteristic-item, .starwarsffg .item-sheet-armor .characteristic-item, .starwarsffg .item-sheet-vehicle-weapon .characteristic-item, .starwarsffg .item-sheet-vehicle-attachment .characteristic-item {
@@ -2208,8 +2257,8 @@ img {
   height: 3rem;
   margin: auto;
   border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.75);
+  border: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 
 .starwarsffg .item-sheet-weapon .resource.single  {
@@ -2324,7 +2373,7 @@ img {
   flex-direction: column;
   margin: 0 0 0.5rem;
   padding: 0;
-  border-color: rgba(0, 0, 0, 0.1);
+  border-color: rgba(var(--swffg-shade-rgb), 0.1);
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% 100%, 0 100%, 0% 0%, 0% 100%);
   clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% 100%, 0 100%, 0% 0%, 0% 100%);
@@ -2332,7 +2381,7 @@ img {
 
 .starwarsffg .skillsGrid .skillTypeGrid.skillColumnGrid {
   border: 1px solid #7a7971;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
   flex: calc(50% - 0.25rem);
 }
 
@@ -2347,8 +2396,8 @@ img {
 .starwarsffg .skillsGrid .skillTable .skillsHeader div {
   text-align: left;
   padding: 0.25rem 0 0.25rem 0.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: #535d60;
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.1);
+  background-color: var(--swffg-accent-grey);
   color: white;
   font-size: 0.7rem;
   font-weight: normal;
@@ -2361,7 +2410,7 @@ img {
 
 .starwarsffg .skillsGrid .skillTable div.skill {
   position: relative;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.1);
 }
 
 .starwarsffg .skillsGrid .skillTable div.skill > div {
@@ -2415,8 +2464,8 @@ img {
 .starwarsffg .items .items-header {
   text-align: center;
   padding: 3px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  background-color: rgba(73, 12, 11, 0.85);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.25);
+  background-color: var(--swffg-accent-red);
   color: white;
   font-size: 12px;
   font-weight: normal;
@@ -2442,8 +2491,8 @@ img {
 .starwarsffg .items .skillsTablesGrid .skillsHeader {
   text-align: left;
   padding: 0.25rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  background-color: rgba(73, 12, 11, 0.85);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.25);
+  background-color: var(--swffg-accent-red);
   color: white;
   font-size: 12px;
   font-weight: normal;
@@ -2472,7 +2521,7 @@ img {
 .starwarsffg .items .items-list .item {
   line-height: 24px;
   padding: 3px 0;
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--swffg-border);
   text-align: center;
 }
 
@@ -2487,7 +2536,7 @@ img {
 }
 
 .starwarsffg .items .items-list .item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
 }
 
 .starwarsffg .items .items-list .item img {
@@ -2501,19 +2550,19 @@ img {
 }
 
 .starwarsffg .items .items-list .item .toggle-equipped {
-  color: #888;
+  color: var(--swffg-text-disabled);
 }
 
 .starwarsffg .items .items-list .item .toggle-equipped.active {
-  color: #191813;
+  color: var(--swffg-text);
 }
 
 .starwarsffg .items .items-list .item .toggle-stowed {
-  color: #888;
+  color: var(--swffg-text-disabled);
 }
 
 .starwarsffg .items .items-list .item .toggle-stowed.active {
-  color: #191813;
+  color: var(--swffg-text);
 }
 
 .starwarsffg .items .items-list .item.stowed .item-name {
@@ -2531,12 +2580,12 @@ img {
 .starwarsffg .items .items-list .force-power {
   line-height: 24px;
   padding: 3px 0;
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--swffg-border);
   text-align: center;
 }
 
 .starwarsffg .items .items-list .force-power:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
 }
 
 .starwarsffg .items .items-list .force-power img {
@@ -2568,8 +2617,8 @@ img {
   text-align: left;
   line-height: 16px;
   padding: 0.25em 0.5em;
-  background: rgba(0, 0, 0, 0.1);
-  border: 1px groove rgba(0, 0, 0, 0.2);
+  background: rgba(var(--swffg-shade-rgb), 0.1);
+  border: 1px groove rgba(var(--swffg-shade-rgb), 0.2);
   grid-area: inherit;
 }
 
@@ -2579,7 +2628,7 @@ img {
   margin: 5px 5px 5px 0;
   padding-right: 5px;
   font-weight: bold;
-  color: rgba(0, 0, 0, 0.75);
+  color: rgba(var(--swffg-shade-rgb), 0.75);
 }
 
 .starwarsffg .item-details .item-properties .tag {
@@ -2588,9 +2637,9 @@ img {
   padding: 0 3px;
   font-size: 10px;
   line-height: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
   border-radius: 3px;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(var(--swffg-shade-rgb), 0.1);
 }
 
 .starwarsffg .item-details .item-properties ul {
@@ -2599,7 +2648,7 @@ img {
 }
 
 .starwarsffg .item-details .restricted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .item-rollable {
@@ -2653,7 +2702,7 @@ img {
   white-space: nowrap;
   padding: 0.1rem 0.5rem;
   margin: 0.1rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
 }
@@ -2665,12 +2714,12 @@ img {
 }
 
 .chat-msg-tooltip {
-  color: rgb(25, 24, 19);
-  background: #d8cbc0 url(../images/bgWindow.jpg) no-repeat;
+  color: var(--swffg-text);
+  background: var(--swffg-card-bg) url(../images/bgWindow.jpg) no-repeat;
 
   border-radius: 5px;
   padding: 6px 8px;
-  border: 1px solid #9f9275;
+  border: 1px solid var(--swffg-card-border);
 }
 
 .chat-msg-tooltip .tooltip-img {
@@ -2680,7 +2729,7 @@ img {
 }
 
 .chat-msg-tooltip .header {
-  color: #781428;
+  color: var(--swffg-text-heading);
   font-size: 1.5rem;
   display: flex;
   align-items: center;
@@ -2695,7 +2744,7 @@ img {
 }
 
 .chat-msg-tooltip .ranks {
-  color: #5a4f52;
+  color: var(--swffg-text-subtle);
   font-size: 0.75rem;
 }
 
@@ -2706,7 +2755,7 @@ img {
 }
 
 .starwarsffg.item-card .item-details .item-properties .item-pill.adjusted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .talents {
@@ -2720,8 +2769,8 @@ img {
 .starwarsffg table.force-powers th {
   text-align: left;
   padding: 3px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  background-color: rgba(73, 12, 11, 0.85);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.25);
+  background-color: var(--swffg-accent-red);
   color: white;
   font-size: 12px;
   font-weight: normal;
@@ -2747,14 +2796,14 @@ img {
 }
 
 .starwarsffg .talent-list .item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
 }
 
 .starwarsffg .talent-list .talents-header {
   text-align: center;
   padding: 3px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  background-color: #490c0b;
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.25);
+  background-color: var(--swffg-accent-red-dark);
   color: white;
   font-size: 12px;
   font-weight: normal;
@@ -2833,17 +2882,17 @@ img {
 }
 
 .starwarsffg .item-sheet-weapon .charname input {
-  color: #134103;
+  color: var(--swffg-item-name, #134103);
   border: 0;
 }
 
 .starwarsffg .item-sheet-weapon .charname input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-weapon .characteristic-item, .starwarsffg .item-sheet-weapon .block-background {
-  background-color: #bffebf;
+  background-color: var(--swffg-tint-weapon);
 }
 
 .starwarsffg .item-sheet-weapon .characteristic-item .characteristic .adjustedvalues-left {
@@ -2897,7 +2946,7 @@ img {
 }
 
 .starwarsffg .item-sheet-armor .charname input {
-  color: #553113;
+  color: var(--swffg-item-name, #553113);
 }
 
 .starwarsffg .item-sheet-armor .characteristic-item .characteristic {
@@ -2920,7 +2969,7 @@ img {
 }
 
 .starwarsffg .item-sheet-armor .characteristic-item, .starwarsffg .item-sheet-armor .block-background {
-  background-color: #e9c09e;
+  background-color: var(--swffg-tint-armor);
 }
 
 .starwarsffg .item-sheet-armor .attribute .block-title {
@@ -2951,11 +3000,11 @@ img {
 }
 
 .starwarsffg .item-sheet-gear .charname input {
-  color: #2c0344;
+  color: var(--swffg-item-name, #2c0344);
 }
 
 .starwarsffg .item-sheet-gear .characteristic-item, .starwarsffg .item-sheet-gear .block-background {
-  background-color: #e9c6fd;
+  background-color: var(--swffg-tint-gear);
 }
 
 .starwarsffg .item-sheet-gear .attribute .block-title {
@@ -2963,7 +3012,7 @@ img {
 }
 
 .starwarsffg .item-sheet-talent .charname input {
-  color: #821517;
+  color: var(--swffg-item-name, #821517);
 }
 
 .starwarsffg .item-sheet-talent .characteristic-item .characteristic-label {
@@ -2976,8 +3025,8 @@ img {
   height: 55px;
   margin: auto;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 2px solid rgba(0, 0, 0, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.75);
+  border: 2px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 
 .starwarsffg .item-sheet-talent .characteristic-item .characteristic .characteristic-value {
@@ -2994,13 +3043,13 @@ img {
 }
 
 .starwarsffg .item-sheet-talent .characteristic-item .characteristic .characteristic-value input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
   border-radius: 5px;
 }
 
 .starwarsffg .item-sheet-talent .block-background {
-  background-color: #f2ebde;
+  background-color: var(--swffg-tint-talent);
 }
 
 .starwarsffg .item-sheet-talent .attribute .block-title {
@@ -3023,7 +3072,7 @@ img {
 
 .starwarsffg .minion .sheet-header .minion-name h1 input {
   margin: 0;
-  color: rgba(73, 12, 11, 0.85);
+  color: var(--swffg-item-name, rgba(73, 12, 11, 0.85));
 }
 
 .starwarsffg .minion .sheet-header .minion-name input {
@@ -3031,8 +3080,8 @@ img {
 }
 
 .starwarsffg .minion .sheet-header .minion-name input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .minion .sheet-header .tab {
@@ -3049,7 +3098,7 @@ img {
 }
 
 .starwarsffg .minion .sheet-header .profile-block .block-background {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
 }
 
 .starwarsffg .minion .minion-stats {
@@ -3130,7 +3179,7 @@ img {
 }
 
 .starwarsffg.sheet.actor .vehicle .header-fields .block-background.defense-group, .starwarsffg.sheet.actor .vehicle .header-fields .block-background.vehicle-img {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
 }
 
 .starwarsffg.sheet.actor .vehicle .header-fields .flex-group-right {
@@ -3209,7 +3258,7 @@ img {
 .starwarsffg.sheet.actor .vehicle .defense-block .defense-value .defense-value-label {
   position: absolute;
   text-transform: uppercase;
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
   width: 100%;
   text-align: center;
   color: white;
@@ -3274,8 +3323,8 @@ img {
 }
 
 .starwarsffg.sheet.actor .vehicle .defense-block .defense-value input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
   border-radius: 5px;
 }
 
@@ -3327,8 +3376,8 @@ img {
 }
 
 .starwarsffg .item-sheet-vehicle-weapon .characteristic-item input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-vehicle-weapon .characteristic-item .characteristic {
@@ -3355,7 +3404,7 @@ img {
 }
 
 .starwarsffg .item-sheet-vehicle-weapon .characteristic-item, .starwarsffg .item-sheet-vehicle-weapon .block-background {
-  background-color: #bffebf;
+  background-color: var(--swffg-tint-weapon);
 }
 
 .starwarsffg .item-sheet-vehicle-weapon .attribute .block-title {
@@ -3426,17 +3475,17 @@ img {
 }
 
 .starwarsffg .item-sheet-vehicle-attachment .charname input {
-  color: #c87b4d;
+  color: var(--swffg-item-name, #c87b4d);
   border: 0;
 }
 
 .starwarsffg .item-sheet-vehicle-attachment .charname input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-vehicle-attachment .characteristic-item, .starwarsffg .item-sheet-vehicle-attachment .block-background {
-  background-color: #dfc68d;
+  background-color: var(--swffg-tint-attachment);
 }
 
 .starwarsffg .item-sheet-vehicle-attachment .attribute .block-title {
@@ -3448,7 +3497,7 @@ img {
   flex-direction: column;
   overflow-y: auto;
   font-family: Roboto, sans-serif;
-  color: #222222;
+  color: var(--swffg-text-soft);
   height: 100%;
   width: auto;
   text-align: center;
@@ -3464,7 +3513,7 @@ img {
 }
 
 .starwarsffg .group-manager .player-character:hover {
-  background: rgba(25, 24, 19, 0.03);
+  background: rgba(var(--swffg-ink-rgb), 0.03);
   margin: +2px;
 }
 
@@ -3513,7 +3562,7 @@ img {
   transition: opacity 0.5s;
   left: 0;
   background: #23221d;
-  border: 1px solid #000;
+  border: 1px solid var(--swffg-border-strong);
   border-radius: 5px;
   color: #EEE;
   z-index: -500;
@@ -3547,8 +3596,8 @@ img {
 .starwarsffg .attributes .attributes-header {
   padding: 5px;
   margin: 0 0 5px 0;
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid #aaa;
+  background: rgba(var(--swffg-shade-rgb), 0.05);
+  border: 1px solid var(--swffg-border-table);
   border-radius: 2px;
   font-weight: bold;
 }
@@ -3574,7 +3623,7 @@ img {
   background: transparent;
   border: none;
   border-radius: 0;
-  border-bottom: 1px solid #aaa;
+  border-bottom: 1px solid var(--swffg-border-table);
   overflow: auto;
 }
 
@@ -3583,7 +3632,7 @@ img {
 }
 
 .starwarsffg .attributes .attributes-list .attribute.item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
   margin: +2px;
 }
 
@@ -3600,17 +3649,17 @@ img {
 }
 
 .starwarsffg .item-sheet-criticalinjury .charname input {
-  color: #830707;
+  color: var(--swffg-item-name, #830707);
   border: 0 none;
 }
 
 .starwarsffg .item-sheet-criticalinjury .charname input:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-criticalinjury .block-background {
-  background-color: #da9797;
+  background-color: var(--swffg-tint-injury);
 }
 
 .starwarsffg .item-sheet-criticalinjury .block-background .block-title {
@@ -3628,8 +3677,8 @@ img {
 }
 
 .starwarsffg .item-sheet-criticalinjury select:focus {
-  box-shadow: 0 0 5px #7da9c2;
-  background-color: #7da9c2;
+  box-shadow: 0 0 5px var(--swffg-focus);
+  background-color: var(--swffg-focus);
 }
 
 .starwarsffg .item-sheet-criticalinjury .editor-wrapper {
@@ -3637,7 +3686,7 @@ img {
 }
 
 .starwarsffg .item-sheet-criticalinjury .block-background.block-editor {
-  background-color: #da9797;
+  background-color: var(--swffg-tint-injury);
   height: 12.5rem;
 }
 
@@ -3657,7 +3706,7 @@ img {
 
 .starwarsffg .injuries div.item {
   cursor: pointer;
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--swffg-border);
 }
 
 .starwarsffg .injuries div.item:nth-last-of-type(1) {
@@ -3665,7 +3714,7 @@ img {
 }
 
 .starwarsffg .injuries div.item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
 }
 
 .starwarsffg .injuries .severity {
@@ -3684,7 +3733,7 @@ img {
 
 .starwarsffg .injuries .block-header > div:first-child {
   line-height: initial;
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   font-size: 0.75rem;
   line-height: 1.25rem;
@@ -3696,7 +3745,7 @@ img {
 }
 
 .starwarsffg .injuries .block-header > div:last-child {
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   margin: 0.25rem 0;
   color: white;
   font-size: 0.75rem;
@@ -3779,8 +3828,8 @@ img {
   height: 0.75rem;
   padding: 0 0.25rem 0 0.5rem;
   font-size: 0.75rem;
-  background: #ddd;
-  color: rgba(0, 0, 0, 0.75);
+  background: var(--swffg-panel-alt);
+  color: rgba(var(--swffg-shade-rgb), 0.75);
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
   clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
@@ -3791,7 +3840,7 @@ img {
   height: 0.75rem;
   border: 0;
   background: rgba(0, 0, 0, 0);
-  color: #0e4400;
+  color: var(--swffg-good);
 }
 
 .starwarsffg .item-sheet-forcepower .sheet-body .talent-background > .talent-cost {
@@ -3867,7 +3916,7 @@ img {
 .starwarsffg .burst-8 {
   z-index: -1;
   left: 0.4rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
   width: 1rem;
   height: 1rem;
   position: absolute;
@@ -3882,7 +3931,7 @@ img {
   left: 0;
   height: 1rem;
   width: 1rem;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
   transform: rotate(135deg);
 }
 
@@ -4001,11 +4050,11 @@ img {
 }
 
 .starwarsffg .item-sheet-species .characteristics .characteristic-item .characteristic-label {
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
 }
 
 .starwarsffg .item-sheet-species .attribute .block-title {
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
 }
 
 .starwarsffg .item-sheet-species .sheet-body {
@@ -4020,8 +4069,8 @@ img {
 .starwarsffg .attributes .attributes-header {
   padding: 5px;
   margin: 0 0 5px 0;
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid #aaa;
+  background: rgba(var(--swffg-shade-rgb), 0.05);
+  border: 1px solid var(--swffg-border-table);
   border-radius: 2px;
   font-weight: bold;
 }
@@ -4047,7 +4096,7 @@ img {
   background: transparent;
   border: none;
   border-radius: 0;
-  border-bottom: 1px solid #aaa;
+  border-bottom: 1px solid var(--swffg-border-table);
   overflow: auto;
 }
 
@@ -4056,7 +4105,7 @@ img {
 }
 
 .starwarsffg .attributes .attributes-list .attribute.item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
   margin: +2px;
 }
 
@@ -4072,8 +4121,8 @@ img {
 .starwarsffg .attributes .attributes-header {
   padding: 5px;
   margin: 0 0 5px 0;
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid #aaa;
+  background: rgba(var(--swffg-shade-rgb), 0.05);
+  border: 1px solid var(--swffg-border-table);
   border-radius: 2px;
   font-weight: bold;
 }
@@ -4099,7 +4148,7 @@ img {
   background: transparent;
   border: none;
   border-radius: 0;
-  border-bottom: 1px solid #aaa;
+  border-bottom: 1px solid var(--swffg-border-table);
   overflow: auto;
 }
 
@@ -4108,7 +4157,7 @@ img {
 }
 
 .starwarsffg .attributes .attributes-list .attribute.item:hover {
-  background: rgba(25, 24, 19, 0.12);
+  background: rgba(var(--swffg-ink-rgb), 0.12);
   margin: +2px;
 }
 
@@ -4164,8 +4213,8 @@ img {
   height: 0.75rem;
   padding: 0 0.25rem 0 0.5rem;
   font-size: 0.75rem;
-  background: #ddd;
-  color: rgba(0, 0, 0, 0.75);
+  background: var(--swffg-panel-alt);
+  color: rgba(var(--swffg-shade-rgb), 0.75);
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
   clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
@@ -4197,7 +4246,7 @@ img {
 }
 
 .starwarsffg .item-sheet-modifiers .charname input {
-  color: #2c0344;
+  color: var(--swffg-item-name, #2c0344);
 }
 
 .starwarsffg .item-sheet-modifiers .characteristic-item .characteristic-label {
@@ -4205,7 +4254,7 @@ img {
 }
 
 .starwarsffg .item-sheet-modifiers .block-background {
-  background-color: #e9c6fd;
+  background-color: var(--swffg-tint-gear);
 }
 
 .starwarsffg .item-sheet-modifiers .attribute .block-title {
@@ -4485,7 +4534,7 @@ img {
 }
 .starwarsffg.sheet.item .item-sheet-career .signatureability-pill.item-pill2, .starwarsffg.sheet.item .item-sheet-career .specialization-pill.item-pill2, .starwarsffg.sheet.item .item-sheet-species .talent-pill.item-pill2 {
   padding: 0.1rem 0.5rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
   cursor: pointer;
@@ -4493,7 +4542,7 @@ img {
 }
 
 .starwarsffg.sheet.item .item-sheet-career .signatureability-pill.item-pill2.link-broken, .starwarsffg.sheet.item .item-sheet-career .specialization-pill.item-pill2.link-broken, .starwarsffg.sheet.item .item-sheet-species .talent-pill.item-pill2.link-broken {
-  color: darkred;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg.sheet.item .item-sheet-career .signatureability-pill.item-pill2 .item-delete, .starwarsffg.sheet.item .item-sheet-career .specialization-pill.item-pill2 .item-delete, .starwarsffg.sheet.item .item-sheet-species .talent-pill.item-pill2 .item-delete {
@@ -4514,26 +4563,26 @@ img {
 }
 
 .starwarsffg.sheet.actor .title-card.rival {
-  background: rgba(73, 12, 11, 0.85);
+  background: var(--swffg-accent-red);
   color:#ffffff
 }
 
 .starwarsffg.dice-roll {
-  border: 1px solid #9f9275;
+  border: 1px solid var(--swffg-card-border);
   border-radius: 3px;
-  background: #d8cbc0;
+  background: var(--swffg-card-bg);
 }
 
 .starwarsffg.item-card .card-header {
   padding: 0.5rem;
-  border: 1px solid #9f9275;
+  border: 1px solid var(--swffg-card-border);
   border-radius: 3px;
-  background: #d8cbc0;
+  background: var(--swffg-card-bg);
   overflow: hidden;
 }
 
 .starwarsffg.item-card .title {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   text-transform: uppercase;
   display: block;
@@ -4586,11 +4635,11 @@ img {
 }
 
 .starwarsffg.item-card .subtitle {
-  color: #781428;
+  color: var(--swffg-text-heading);
 }
 
 .starwarsffg.item-card .stat .restricted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg.item-card .collapse-toggle {
@@ -4614,10 +4663,10 @@ img {
   padding: 0 3px;
   font-size: 10px;
   line-height: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
   border-radius: 3px;
-  background: rgba(0, 0, 0, 0.1);
-  color: rgba(0, 0, 0, 0.75);
+  background: rgba(var(--swffg-shade-rgb), 0.1);
+  color: rgba(var(--swffg-shade-rgb), 0.75);
 }
 
 .starwarsffg.item-card .properties .tag .item-pill2 {
@@ -4626,7 +4675,7 @@ img {
   cursor: pointer;
   padding: 0.1rem 0.5rem;
   margin: 0.1rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
 }
@@ -4634,20 +4683,20 @@ img {
 .starwarsffg .hover-tooltip, .starwarsffg .item-pill-hover {
   display: inline-block;
   margin: 0.1rem;
-  border-bottom: 2px dotted black;
+  border-bottom: 2px dotted var(--swffg-border-strong);
   cursor: help;
 }
 
 .message-content .destiny-flip {
   padding: 0.5rem;
-  border: 1px solid #9f9275;
+  border: 1px solid var(--swffg-card-border);
   border-radius: 3px;
-  background: #d8cbc0;
+  background: var(--swffg-card-bg);
   overflow: hidden;
 }
 
 .message-content .destiny-flip .destiny-title {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   text-transform: uppercase;
   display: block;
@@ -4666,7 +4715,7 @@ img {
 }
 
 .message-content .destiny-flip .destiny-left.true.dark {
-  color: #781428;
+  color: var(--swffg-text-heading);
 }
 
 /* TODO: this is a fixed height scroll, which it should not be. but I couldn't get "calc" to work */
@@ -4698,13 +4747,13 @@ img {
 }
 
 .starwarsffg .xp.purchase {
-  color: #490c0b;
+  color: var(--swffg-text-accent);
 }
 .starwarsffg .xp.refunded {
-  color: rgb(27, 106, 24);
+  color: var(--swffg-text-positive);
 }
 .starwarsffg .xp.grant {
-  color: rgb(27, 106, 24);
+  color: var(--swffg-text-positive);
 }
 .starwarsffg .xp.adjusted, .starwarsffg .xp.undid {
   color: rgb(159, 47, 172);
@@ -4728,10 +4777,10 @@ img {
   text-align: center;
 }
 .starwarsffg .simulation .likely {
-  color: rgb(27, 106, 24);
+  color: var(--swffg-text-positive);
 }
 .starwarsffg .simulation .unlikely {
-  color: #490c0b;
+  color: var(--swffg-text-accent);
 }
 
 .combat-sidebar li.combatant .token-initiative {
@@ -4792,8 +4841,8 @@ img {
   height: 0.75rem;
   padding: 0 0.25rem 0 0.5rem;
   font-size: 0.75rem;
-  background: #ddd;
-  color: rgba(0, 0, 0, 0.75);
+  background: var(--swffg-panel-alt);
+  color: rgba(var(--swffg-shade-rgb), 0.75);
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
   clip-path: polygon(0 0, var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, 0 100%, 0% calc(100% - var(--notchSize)));
@@ -4820,7 +4869,7 @@ img {
 }
 
 .starwarsffg .item-type-highlight {
-  background: rgba(73, 12, 11, 0.85);
+  background: var(--swffg-accent-red);
   color:#ffffff;
   flex-grow: 1;
 }
@@ -4830,10 +4879,10 @@ img {
 }
 
 .starwarsffg .state_good {
-  color: #0e4400;
+  color: var(--swffg-good);
 }
 .starwarsffg .state_bad {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 
 .starwarsffg .morality-controls {
@@ -4850,19 +4899,19 @@ img {
 /* shared styling */
 .ss-main, .ss-search input {
   background: rgba(150, 150, 150, 0.25);
-  color: rgb(25, 24, 19);
+  color: var(--swffg-text);
   border: none;
   border-radius: 8px;
 }
 .ss-option {
   background: rgba(150, 150, 150, 0.25);
-  color: #415064;
+  color: var(--swffg-text-label);
   font-weight: 600;
   border-left: 4px solid #415064;
 
   &:hover {
     color: white;
-    background: rgba(73, 12, 11, 0.85);
+    background: var(--swffg-accent-red);
     transform: translateX(5px);
   }
 }
@@ -4874,7 +4923,7 @@ img {
   white-space: nowrap;
   padding: 0.1rem 0.5rem;
   margin: 0.1rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
   font-size: 0.75rem;
@@ -4897,7 +4946,7 @@ img {
 .starwarsffg.wizard .obligation-spend,
 .starwarsffg.wizard .motivation-spend,
 .starwarsffg.wizard .credit-spend {
-  color: #535d60;
+  color: var(--swffg-text-icon);
   font-size: 1rem;
   transition: color 0.15s;
 }
@@ -4908,14 +4957,14 @@ img {
 .starwarsffg.wizard .obligation-spend:hover,
 .starwarsffg.wizard .motivation-spend:hover,
 .starwarsffg.wizard .credit-spend:hover {
-  color: #7da9c2;
+  color: var(--swffg-focus);
 }
 .starwarsffg.wizard .fa-trash,
 .starwarsffg.wizard .remove-purchase,
 .starwarsffg.wizard .credit-refund,
 .starwarsffg.wizard .motivation-refund,
 .starwarsffg.wizard .obligation-refund {
-  color: #535d60;
+  color: var(--swffg-text-icon);
   font-size: 0.9rem;
   transition: color 0.15s;
 }
@@ -4924,7 +4973,7 @@ img {
 .starwarsffg.wizard .credit-refund:hover,
 .starwarsffg.wizard .motivation-refund:hover,
 .starwarsffg.wizard .obligation-refund:hover {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 .starwarsffg.wizard .fa-plus-square,
 .starwarsffg.wizard .fa-minus-square {
@@ -4932,30 +4981,30 @@ img {
   transition: color 0.15s;
 }
 .starwarsffg.wizard .fa-plus-square:hover {
-  color: #0e4400;
+  color: var(--swffg-good);
 }
 .starwarsffg.wizard .fa-minus-square:hover {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 .starwarsffg.wizard .fa-edit,
 .starwarsffg.wizard .obligation-edit {
-  color: #535d60;
+  color: var(--swffg-text-icon);
   font-size: 0.9rem;
   transition: color 0.15s;
 }
 .starwarsffg.wizard .fa-edit:hover,
 .starwarsffg.wizard .obligation-edit:hover {
-  color: #7da9c2;
+  color: var(--swffg-focus);
 }
 .starwarsffg.wizard .fa-save,
 .starwarsffg.wizard .obligation-save {
-  color: #535d60;
+  color: var(--swffg-text-icon);
   font-size: 0.9rem;
   transition: color 0.15s;
 }
 .starwarsffg.wizard .fa-save:hover,
 .starwarsffg.wizard .obligation-save:hover {
-  color: #0e4400;
+  color: var(--swffg-good);
 }
 .starwarsffg.wizard .fa-circle-check,
 .starwarsffg.wizard .fa-circle-x {
@@ -4978,11 +5027,11 @@ img {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.8rem;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.wizard table.dataTable thead td,
 .starwarsffg.wizard table.dataTable thead th {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   text-transform: uppercase;
   font-size: 0.7rem;
@@ -4993,8 +5042,8 @@ img {
   text-align: left;
 }
 .starwarsffg.wizard table.dataTable tbody tr {
-  background-color: rgba(255, 255, 255, 0.35);
-  border-bottom: 1px solid #bbb;
+  background-color: rgba(var(--swffg-wash-rgb), 0.35);
+  border-bottom: 1px solid var(--swffg-border);
   transition: background-color 0.1s;
 }
 .starwarsffg.wizard table.dataTable tbody td {
@@ -5003,11 +5052,11 @@ img {
   border: none;
 }
 .starwarsffg.wizard table.dataTable tbody tr.odd {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(var(--swffg-wash-rgb), 0.2);
 }
 
 .starwarsffg.wizard table.dataTable tbody tr.even {
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(var(--swffg-wash-rgb), 0.45);
 }
 
 .starwarsffg.wizard table.dataTable tbody tr:hover {
@@ -5016,20 +5065,20 @@ img {
 }
 .starwarsffg.wizard .dt-container label, .starwarsffg.wizard .dt-container .dt-info, .starwarsffg.wizard .dt-container .dt-input {
   font-size: 0.75rem;
-  color: #191813;
+  color: var(--swffg-text);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .starwarsffg.wizard .dt-container input {
-  background-color: #eeeeee;
+  background-color: var(--swffg-panel);
   border: 1px solid #999;
   padding: 0.2rem 0.4rem;
-  color: #191813;
+  color: var(--swffg-text);
   font-size: 0.75rem;
 }
 .starwarsffg.wizard .dt-paging-button {
   padding: 0.15rem 0.5rem;
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   color: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   --notchSize: 0.3rem;
@@ -5042,13 +5091,13 @@ img {
   cursor: default;
 }
 .starwarsffg.wizard .dt-paging-button.current {
-  background-color: rgba(73, 12, 11, 0.85) !important;
+  background-color: var(--swffg-accent-red) !important;
   color: white !important;
 }
 .starwarsffg.wizard .ellipsis {
   margin-left: 3px;
   padding: 0.15rem 0.5rem;
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   color: #ffffff;
 }
 /** labels **/
@@ -5057,17 +5106,17 @@ img {
   font-weight: bold;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #415064;
+  color: var(--swffg-text-label);
   margin-bottom: 0.25rem;
   letter-spacing: 0.04em;
   border: 0 none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 
 /* background for the whole window */
 .starwarsffg.wizard .window-content {
   font-family: "Roboto", sans-serif;
-  background: #d8cbc0 url(../images/bgWindow.jpg);
+  background: var(--swffg-window-bg) url(../images/bgWindow.jpg);
   background-size: cover;
 }
 
@@ -5079,12 +5128,12 @@ img {
   justify-content: space-between;
   flex-wrap: wrap;
   padding: 0.4rem 0.75rem;
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   font-size: 0.85rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid rgba(var(--swffg-shade-rgb), 0.3);
   flex: 0 0 auto;
   --notchSize: 0.25rem;
   clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
@@ -5102,8 +5151,8 @@ img {
   overflow-x: auto;
   scrollbar-width: thin;
   border: 0 none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-  border-image: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)) 1%;
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
+  border-image: linear-gradient(to right, rgba(var(--swffg-shade-rgb), 0.5), rgba(0, 0, 0, 0)) 1%;
 }
 .starwarsffg.wizard .tabs [data-action="tab"] {
   flex: 1 1 0;
@@ -5116,7 +5165,7 @@ img {
   text-overflow: ellipsis;
   height: 2rem;
   line-height: 1.5rem;
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   color: rgba(255, 255, 255, 0.9);
   text-transform: uppercase;
   text-shadow: black 1px 2px 0;
@@ -5135,7 +5184,7 @@ img {
 .starwarsffg.wizard .tabs [data-action="tab"].active {
   height: 2.5rem;
   line-height: 2rem;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   color: white;
   text-shadow: none;
   cursor: default;
@@ -5154,7 +5203,7 @@ img {
   font-weight: bold;
   font-size: 0.85rem;
   text-transform: uppercase;
-  color: #415064;
+  color: var(--swffg-text-label);
   margin-bottom: 0.75rem;
   letter-spacing: 0.04em;
 }
@@ -5168,9 +5217,9 @@ img {
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 0.75rem;
-  background-color: rgba(255, 255, 255, 0.3);
-  border: 1px solid #bbb;
-  color: #222222;
+  background-color: rgba(var(--swffg-wash-rgb), 0.3);
+  border: 1px solid var(--swffg-border);
+  color: var(--swffg-text-soft);
   font-size: 0.9rem;
   text-transform: uppercase;
   --notchSize: 0.35rem;
@@ -5185,23 +5234,23 @@ img {
   font-weight: bold;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: #415064;
+  color: var(--swffg-text-label);
   margin-bottom: 0.25rem;
   letter-spacing: 0.04em;
   border: 0 none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 .starwarsffg.wizard .background-container .description {
   display: block;
   font-size: 0.75rem;
-  color: #000000;
+  color: var(--swffg-text-strong);
 }
 
 /* species tab */
 .starwarsffg.wizard #species tbody td img {
   max-width: 48px;
   max-height: 48px;
-  border: 1px solid #bbb;
+  border: 1px solid var(--swffg-border);
   border-radius: 2px;
   vertical-align: middle;
   margin-right: 0.25rem;
@@ -5209,7 +5258,7 @@ img {
 
 /* career tab */
 .starwarsffg.wizard .career_tab-container {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   text-transform: uppercase;
   font-size: 0.8rem;
@@ -5224,29 +5273,29 @@ img {
   letter-spacing: 0.04em;
 }
 .starwarsffg.wizard .career_tab-container:hover {
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
 }
 .starwarsffg.wizard tr:hover .career-spend, .starwarsffg.wizard tr:hover .specialization-spend {
   color: #ffffff
 }
 .starwarsffg.wizard .careerskill-rank {
-  background-color: rgba(255, 255, 255, 0.6);
-  border: 1px solid #bbb;
+  background-color: rgba(var(--swffg-wash-rgb), 0.6);
+  border: 1px solid var(--swffg-border);
   text-align: center;
-  color: #191813;
+  color: var(--swffg-text);
   font-weight: bold;
   font-size: 0.8rem;
 }
 .starwarsffg.wizard .skillsGrid .skillTable .skillsHeader div {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   font-size: 0.7rem;
   text-transform: uppercase;
   padding: 0.2rem 0.4rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.2);
 }
 .starwarsffg.wizard .skillsGrid .skillTable div.skill {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.1);
   padding: 0.1rem 0;
 }
 .starwarsffg.wizard .skillsGrid .skillTable div.skill:hover {
@@ -5254,11 +5303,11 @@ img {
 }
 .starwarsffg.wizard .skillsGrid .skillTable div.skill .skill-name {
   font-size: 0.75rem;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.wizard .skillsGrid .skillColumnGrid {
   border: 1px solid #7a7971;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
 }
 /** needed to avoid it floating into the button below it **/
 .starwarsffg.wizard .skillsTablesGrid {
@@ -5270,7 +5319,7 @@ img {
 /* xp spend tab */
 .starwarsffg.wizard .actor_summary .characteristic-item .fa-plus-square:hover,
 .starwarsffg.wizard .actor_summary .characteristic-item .fa-minus-square:hover {
-  color: #7da9c2;
+  color: var(--swffg-focus);
 }
 .starwarsffg.wizard .actor_summary .stats {
   display: flex;
@@ -5286,7 +5335,7 @@ img {
   flex: 0 1 80px;
 }
 .starwarsffg.wizard .actor_summary .stats .block-background {
-  background-color: #eeeeee;
+  background-color: var(--swffg-panel);
   padding: 4px;
   --notchSize: 0.5rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
@@ -5298,10 +5347,10 @@ img {
   font-size: 1.5rem;
   background: transparent;
   width: 100%;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.wizard .actor_summary .specialization-container {
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
   padding: 0.3rem 0.6rem;
   font-size: 0.8rem;
@@ -5322,11 +5371,11 @@ img {
 .starwarsffg.wizard .actor_summary .specialization-summary {
   margin-bottom: 0.5rem;
   overflow-x: auto;
-  color: black;
+  color: var(--swffg-text-strong);
 }
 .starwarsffg.wizard .actor_summary .forcePower-container {
   background-color: #0e4400;
-  color: black;
+  color: var(--swffg-text-strong);
   padding: 0.3rem 0.6rem;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -5348,7 +5397,7 @@ img {
 .starwarsffg.wizard .actor_summary .forcePower-summary {
   margin-bottom: 0.5rem;
   overflow-x: auto;
-  color: black;
+  color: var(--swffg-text-strong);
 }
 
 /* gear tab */
@@ -5361,7 +5410,7 @@ img {
 }
 .starwarsffg.wizard .dt-button {
   padding: 0.25rem 0.75rem;
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   color: rgba(255, 255, 255, 0.9);
   text-transform: uppercase;
   font-size: 0.7rem;
@@ -5385,21 +5434,21 @@ img {
 
 /* review tab */
 .starwarsffg.wizard .review-item {
-  background-color: rgba(255, 255, 255, 0.4);
-  border: 1px solid #bbb;
+  background-color: rgba(var(--swffg-wash-rgb), 0.4);
+  border: 1px solid var(--swffg-border);
   border-left: 4px solid #535d60;
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.5rem;
   --notchSize: 0.3rem;
   -webkit-clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
   clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%, 100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%, var(--notchSize) 100%, 0% calc(100% - var(--notchSize)));
-  color: #000000;
+  color: var(--swffg-text-strong);
 }
 .starwarsffg.wizard .review-item:has(.state_good) {
-  border-left-color: #0e4400;
+  border-left-color: var(--swffg-good);
 }
 .starwarsffg.wizard .review-item:has(.state_bad) {
-  border-left-color: #8b0000;
+  border-left-color: var(--swffg-bad);
 }
 .starwarsffg.wizard .review-item .status {
   display: inline-flex;
@@ -5420,12 +5469,12 @@ img {
   max-width: 48px;
   vertical-align: middle;
   margin-right: 0.35rem;
-  border: 1px solid #bbb;
+  border: 1px solid var(--swffg-border);
 }
 .starwarsffg.wizard .review-item .item-pill {
   display: inline-block;
   padding: 0.1rem 0.5rem;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(var(--swffg-wash-rgb), 0.25);
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 1rem;
   font-size: 0.75rem;
@@ -5781,8 +5830,8 @@ img {
   overflow: hidden;
   padding: 0.5rem;
   font-family: "Roboto", sans-serif;
-  color: #191813;
-  background: #d8cbc0 url(../images/bgWindow.jpg);
+  color: var(--swffg-text);
+  background: var(--swffg-window-bg) url(../images/bgWindow.jpg);
   background-size: cover;
 }
 .starwarsffg.npc-generator .npc-generator-layout {
@@ -5826,8 +5875,8 @@ img {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #415064;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  color: var(--swffg-text-label);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 .starwarsffg.npc-generator .npc-generator-options .form-fields {
   display: flex;
@@ -5838,18 +5887,18 @@ img {
 .starwarsffg.npc-generator .npc-generator-options input[type="number"] {
   flex: 1;
   height: 1.75rem;
-  color: #191813;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid #bbb;
+  color: var(--swffg-text);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
+  border: 1px solid var(--swffg-border);
   border-radius: 2px;
 }
 .starwarsffg.npc-generator .npc-generator-options input::placeholder {
-  color: #5a4f52;
+  color: var(--swffg-text-subtle);
 }
 .starwarsffg.npc-generator .npc-generator-options option,
 .starwarsffg.npc-generator .npc-generator-options optgroup {
-  color: #191813;
-  background: #d8cbc0;
+  color: var(--swffg-text);
+  background: var(--swffg-window-bg);
 }
 .starwarsffg.npc-generator .npc-generator-modifiers {
   display: grid;
@@ -5875,7 +5924,7 @@ img {
   gap: 0.25rem;
   margin: 0;
   font-size: 0.8rem;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.npc-generator .npc-generator-modifiers input[type="checkbox"] {
   margin: 0;
@@ -5886,7 +5935,7 @@ img {
   padding: 0 0.3rem;
   font-size: 0.65rem;
   color: white;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   border-radius: 0.5rem;
 }
 
@@ -5917,25 +5966,25 @@ img {
   align-items: baseline;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.5);
 }
 .starwarsffg.npc-generator .npc-generator-title h2 {
   margin: 0;
   border: 0;
   font-family: "Elektra", sans-serif;
   font-size: 1.6rem;
-  color: #781428;
+  color: var(--swffg-text-heading);
 }
 .starwarsffg.npc-generator .npc-generator-title span {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #415064;
+  color: var(--swffg-text-label);
 }
 .starwarsffg.npc-generator .npc-generator-section {
   margin-bottom: 0.5rem;
-  background: rgba(255, 255, 255, 0.4);
-  border: 1px solid #bbb;
+  background: rgba(var(--swffg-wash-rgb), 0.4);
+  border: 1px solid var(--swffg-border);
 }
 .starwarsffg.npc-generator .npc-generator-section > :not(header) {
   margin: 0.3rem 0.5rem;
@@ -5944,7 +5993,7 @@ img {
   align-items: center;
   gap: 0.25rem;
   padding: 0.15rem 0.25rem 0.15rem 0.5rem;
-  background-color: #415064;
+  background-color: var(--swffg-accent-slate);
   color: white;
 }
 .starwarsffg.npc-generator .npc-generator-section-head h3 {
@@ -5979,10 +6028,10 @@ img {
   opacity: 0.35;
 }
 .starwarsffg.npc-generator .npc-generator-section a {
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.npc-generator .npc-generator-section a:hover {
-  color: #781428;
+  color: var(--swffg-text-heading);
   text-shadow: none;
 }
 .starwarsffg.npc-generator .npc-generator-characteristics {
@@ -6011,9 +6060,9 @@ img {
   width: 2.5rem;
   height: 2.5rem;
   font-size: 1.5rem;
-  color: #191813;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid rgba(0, 0, 0, 0.5);
+  color: var(--swffg-text);
+  background: rgba(var(--swffg-wash-rgb), 0.9);
+  border: 2px solid rgba(var(--swffg-shade-rgb), 0.5);
   border-radius: 50%;
 }
 .starwarsffg.npc-generator .npc-generator-characteristics .label {
@@ -6024,7 +6073,7 @@ img {
   text-align: center;
   text-transform: uppercase;
   color: white;
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
   --notchSize: 0.25rem;
   clip-path: polygon(0% var(--notchSize), var(--notchSize) 0%, calc(100% - var(--notchSize)) 0%,
     100% var(--notchSize), 100% calc(100% - var(--notchSize)), calc(100% - var(--notchSize)) 100%,
@@ -6045,7 +6094,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.1);
 }
 .starwarsffg.npc-generator .npc-generator-pool {
   display: flex;
@@ -6063,7 +6112,7 @@ img {
   list-style: none;
 }
 .starwarsffg.npc-generator .npc-generator-gear li {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(var(--swffg-shade-rgb), 0.1);
 }
 .starwarsffg.npc-generator .npc-generator-gear summary {
   display: flex;
@@ -6077,7 +6126,7 @@ img {
   font-family: var(--font-awesome);
   font-weight: 900;
   width: 0.6rem;
-  color: #415064;
+  color: var(--swffg-text-label);
 }
 .starwarsffg.npc-generator .npc-generator-gear details[open] > summary::before {
   content: "\f0d7";
@@ -6094,12 +6143,12 @@ img {
   font-size: 0.7rem;
   font-weight: normal;
   text-transform: uppercase;
-  color: #415064;
+  color: var(--swffg-text-label);
 }
 .starwarsffg.npc-generator .npc-generator-item-details {
   margin: 0.2rem 0 0.4rem 1rem;
   padding: 0.3rem 0.5rem;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(var(--swffg-wash-rgb), 0.4);
   border-left: 3px solid #415064;
 }
 .starwarsffg.npc-generator .npc-generator-item-details dl {
@@ -6113,7 +6162,7 @@ img {
 }
 .starwarsffg.npc-generator .npc-generator-item-details dd {
   margin: 0;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.npc-generator .npc-generator-item-description {
   margin-bottom: 0.3rem;
@@ -6122,10 +6171,10 @@ img {
 .starwarsffg.npc-generator .npc-generator-slot,
 .starwarsffg.npc-generator .npc-generator-none {
   font-style: italic;
-  color: #5a4f52;
+  color: var(--swffg-text-subtle);
 }
 .starwarsffg.npc-generator .npc-generator-section .fa-triangle-exclamation {
-  color: #781428;
+  color: var(--swffg-text-heading);
 }
 .starwarsffg.npc-generator .npc-generator-stats {
   display: grid;
@@ -6137,12 +6186,12 @@ img {
   font-size: 0.75rem;
   font-weight: normal;
   text-transform: uppercase;
-  color: #415064;
+  color: var(--swffg-text-label);
 }
 .starwarsffg.npc-generator .npc-generator-section .npc-generator-stats dd {
   margin: 0;
   font-weight: bold;
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.npc-generator .notification.warning {
   margin: 0 0 0.5rem;
@@ -6152,7 +6201,7 @@ img {
 .starwarsffg.npc-generator .npc-generator-options .form-fields button,
 .starwarsffg.npc-generator .form-footer button {
   color: rgba(255, 255, 255, 0.9);
-  background-color: #535d60;
+  background-color: var(--swffg-accent-grey);
   border: 0;
   text-transform: uppercase;
   text-shadow: black 1px 2px 0;
@@ -6171,10 +6220,10 @@ img {
   background-color: rgba(0, 0, 0, 0.75);
 }
 .starwarsffg.npc-generator .form-footer button[data-action="create"] {
-  background-color: rgba(73, 12, 11, 0.85);
+  background-color: var(--swffg-accent-red);
 }
 .starwarsffg.npc-generator .form-footer button[data-action="create"]:hover {
-  background-color: #490c0b;
+  background-color: var(--swffg-accent-red-dark);
 }
 .starwarsffg.npc-generator .npc-generator-species-current {
   display: flex;
@@ -6183,9 +6232,9 @@ img {
   width: 100%;
   height: 2rem;
   padding: 0 0.4rem;
-  color: #191813;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid #bbb;
+  color: var(--swffg-text);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
+  border: 1px solid var(--swffg-border);
   border-radius: 2px;
   text-transform: none;
   text-shadow: none;
@@ -6215,8 +6264,8 @@ img {
   padding: 0;
   overflow-y: auto;
   list-style: none;
-  background: rgba(255, 255, 255, 0.6);
-  border: 1px solid #bbb;
+  background: rgba(var(--swffg-wash-rgb), 0.6);
+  border: 1px solid var(--swffg-border);
 }
 .starwarsffg.npc-generator .npc-generator-species-list button {
   display: flex;
@@ -6225,7 +6274,7 @@ img {
   width: 100%;
   height: auto;
   padding: 0.15rem 0.4rem;
-  color: #191813;
+  color: var(--swffg-text);
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -6237,7 +6286,7 @@ img {
 }
 .starwarsffg.npc-generator .npc-generator-species-list button.selected {
   color: white;
-  background: rgba(73, 12, 11, 0.85);
+  background: var(--swffg-accent-red);
 }
 .starwarsffg.npc-generator .npc-generator-limits-toggle {
   position: relative;
@@ -6264,7 +6313,7 @@ img {
   gap: 0.4rem 0.75rem;
   padding: 0.4rem 0.5rem;
   background: rgba(65, 80, 100, 0.12);
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--swffg-border);
 }
 .starwarsffg.npc-generator .npc-generator-limits .form-group {
   display: flex;
@@ -6280,27 +6329,27 @@ img {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #415064;
+  color: var(--swffg-text-label);
 }
 .starwarsffg.npc-generator .npc-generator-limits multi-select,
 .starwarsffg.npc-generator .npc-generator-limits input {
-  color: #191813;
+  color: var(--swffg-text);
 }
 .starwarsffg.npc-generator .npc-generator-limits multi-select select,
 .starwarsffg.npc-generator .npc-generator-limits input[type="number"] {
   width: 100%;
   height: 1.75rem;
-  color: #191813;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid #bbb;
+  color: var(--swffg-text);
+  background: rgba(var(--swffg-wash-rgb), 0.5);
+  border: 1px solid var(--swffg-border);
 }
 .starwarsffg.npc-generator .npc-generator-limits option {
-  color: #191813;
-  background: #d8cbc0;
+  color: var(--swffg-text);
+  background: var(--swffg-window-bg);
 }
 .starwarsffg.npc-generator .npc-generator-limits multi-select .tags .tag {
   color: white;
-  background: #415064;
+  background: var(--swffg-accent-slate);
 }
 .starwarsffg.npc-generator .npc-generator-rarity {
   align-items: center;
@@ -6331,7 +6380,7 @@ img {
   padding: 0 0.35rem;
   font-size: 0.75rem;
   color: white;
-  background: #535d60;
+  background: var(--swffg-accent-grey);
   border-radius: 2px;
   cursor: help;
 }
@@ -6348,7 +6397,7 @@ img {
   pointer-events: none;
 }
 .starwarsffg.npc-generator .npc-generator-item-name.restricted {
-  color: #8b0000;
+  color: var(--swffg-bad);
 }
 .starwarsffg.npc-generator .npc-generator-species-chosen {
   display: inline-flex;
@@ -6367,7 +6416,7 @@ img {
   font-family: "Roboto", sans-serif;
   font-size: 0.75rem;
   font-weight: bold;
-  color: #191813;
+  color: var(--swffg-text);
 }
 /* the settings window that links roll tables to the generator's name lists */
 /* the rows scroll, so the buttons below them stay in view */
@@ -6399,17 +6448,17 @@ img {
   gap: 0.3rem;
   margin: 0;
   font-size: 0.8rem;
-  color: #191813;
+  color: var(--swffg-text);
 }
 /* the question marks that hold the hints, so hovering a field doesn't cover it */
 .starwarsffg.npc-generator .npc-generator-hint {
   font-size: 0.7rem;
-  color: #535d60;
+  color: var(--swffg-text-icon);
   cursor: help;
 }
 .starwarsffg.npc-generator .npc-generator-hint:hover,
 .starwarsffg.npc-generator .npc-generator-hint:focus-visible {
-  color: #490c0b;
+  color: var(--swffg-text-accent);
 }
 
 /* Obligation and Duty tables in the group manager (#1590) */
@@ -6428,13 +6477,13 @@ img {
 }
 .starwarsffg.group-manager .motivation-stale {
   font-size: 0.8rem;
-  color: #490c0b;
+  color: var(--swffg-text-accent);
 }
 .application.starwarsffg.motivation-trigger .window-content {
-  background: #d8cbc0 url(../images/bgWindow.jpg) no-repeat;
-  color: #191813;
+  background: var(--swffg-window-bg) url(../images/bgWindow.jpg) no-repeat;
+  color: var(--swffg-text);
 }
 .starwarsffg.motivation-trigger .motivation-trigger-doubled {
   font-weight: bold;
-  color: #490c0b;
+  color: var(--swffg-text-accent);
 }
