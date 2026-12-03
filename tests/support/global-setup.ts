@@ -54,6 +54,10 @@ async function globalSetup(config: FullConfig) {
   // is ready" signal. Assert on the element rather than its text, which changes with the pool.
   await expect(page.locator('#destinyDark')).toBeVisible({ timeout: 30_000 });
 
+  // The import tour starts on a GM's first load, and the saved browser would start it over every test
+  await page.waitForFunction(() => (globalThis as any).game.tours.get('starwarsffg.import-data'));
+  await page.evaluate(() => (globalThis as any).game.tours.get('starwarsffg.import-data').complete());
+
   // storageState now lives in a gitignored directory that may not exist on a fresh clone
   fs.mkdirSync(path.dirname(storageState as string), { recursive: true });
   await page.context().storageState({ path: storageState as string });

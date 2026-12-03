@@ -1,3 +1,5 @@
+import DataImporter from "../importer/data-importer.js";
+
 class CharacterTour extends foundry.nue.Tour {
   #originalDeactivate = null;
 
@@ -158,16 +160,83 @@ class EditModeTour extends foundry.nue.Tour {
   }
 }
 
+class ImportDataTour extends foundry.nue.Tour {
+  #importer = null;
+
+  /** override */
+  async _preStep() {
+    const step = this.currentStep;
+    if (step.sidebarTab) await ui[step.sidebarTab]?.activate();
+
+    if (step.selector?.startsWith("#data-importer")) {
+      await this.openImporter();
+    } else {
+      await this.closeImporter();
+    }
+
+    await super._preStep();
+  }
+
+  /** override */
+  async exit() {
+    await this.closeImporter();
+    await super.exit();
+  }
+
+  async openImporter() {
+    if (foundry.applications.instances.get("data-importer")) return;
+    this.#importer = await new DataImporter().render(true);
+    // the importer repositions itself just after rendering
+    await delay(100);
+  }
+
+  /** Close the importer, but only if this tour opened it */
+  async closeImporter() {
+    await this.#importer?.close();
+    this.#importer = null;
+  }
+}
+
 /**
  * Register our tours for Foundry to see
  * @returns {Promise<void>}
  */
 export async function register_system_tours() {
+  const registered = registerTours();
+  Hooks.once("ready", () => offerImportTour(registered));
+  await registered;
+}
+
+async function registerTours() {
   try {
     game.tours.register("starwarsffg", 'character', await CharacterTour.fromJSON('/systems/starwarsffg/modules/tours/character.json'));
     game.tours.register("starwarsffg", 'edit-mode', await EditModeTour.fromJSON('/systems/starwarsffg/modules/tours/edit-mode.json'));
+    const importTour = await ImportDataTour.fromJSON("/systems/starwarsffg/modules/tours/import-data.json");
+    game.tours.register("starwarsffg", "import-data", importTour);
   } catch (error) {
     console.error("MyTour | Error registering tours: ",error);
+  }
+}
+
+/**
+ * Show the GM the import tour the first time they load a world
+ * @param {Promise<void>} registered resolves once the tours are registered
+ * @returns {Promise<void>}
+ */
+async function offerImportTour(registered) {
+  if (!game.user.isGM) return;
+  // same test core uses to show its welcome tour, which has to finish before ours can start
+  const newWorld = !(game.actors.size + game.scenes.size + game.items.size + game.journal.size);
+  await registered;
+
+  const tour = game.tours.get("starwarsffg.import-data");
+  if (tour?.status !== foundry.nue.Tour.STATUS.UNSTARTED) return;
+  const welcome = game.tours.get("core.welcome");
+  if (newWorld && welcome?.status === foundry.nue.Tour.STATUS.UNSTARTED) {
+    const suggested = welcome.config.suggestedNextTours ?? [];
+    welcome.config.suggestedNextTours = ["starwarsffg.import-data", ...suggested];
+  } else if (!foundry.nue.Tour.tourInProgress) {
+    await tour.start();
   }
 }
 

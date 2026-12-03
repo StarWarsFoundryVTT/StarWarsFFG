@@ -1,0 +1,52 @@
+{
+  "title": "SWFFG.Tours.ImportData.title",
+  "description": "SWFFG.Tours.ImportData.description",
+  "display": true,
+  "restricted": true,
+  "closeWindows": false,
+  "steps": [
+    {
+      "id": "welcome",
+      "title": "SWFFG.Tours.ImportData.welcome.title",
+      "content": "SWFFG.Tours.ImportData.welcome.content"
+    },
+    {
+      "id": "open-importer",
+      "selector": ".og-character-import .og-character",
+      "title": "SWFFG.Tours.ImportData.open-importer.title",
+      "content": "SWFFG.Tours.ImportData.open-importer.content",
+      "sidebarTab": "compendium"
+    },
+    {
+      "id": "choose-file",
+      "selector": "#data-importer .import-file-selector",
+      "title": "SWFFG.Tours.ImportData.choose-file.title",
+      "content": "SWFFG.Tours.ImportData.choose-file.content"
+    },
+    {
+      "id": "load-file",
+      "selector": "#data-importer #load",
+      "title": "SWFFG.Tours.ImportData.load-file.title",
+      "content": "SWFFG.Tours.ImportData.load-file.content"
+    },
+    {
+      "id": "choose-data",
+      "selector": "#data-importer .data-import > div:nth-child(2)",
+      "title": "SWFFG.Tours.ImportData.choose-data.title",
+      "content": "SWFFG.Tours.ImportData.choose-data.content"
+    },
+    {
+      "id": "start-import",
+      "selector": "#data-importer button[type=\"submit\"]",
+      "title": "SWFFG.Tours.ImportData.start-import.title",
+      "content": "SWFFG.Tours.ImportData.start-import.content"
+    },
+    {
+      "id": "adversaries",
+      "selector": ".og-character-import .swa-character",
+      "title": "SWFFG.Tours.ImportData.adversaries.title",
+      "content": "SWFFG.Tours.ImportData.adversaries.content",
+      "sidebarTab": "compendium"
+    }
+  ]
+}

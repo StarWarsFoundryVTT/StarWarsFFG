@@ -28,7 +28,6 @@
     "lang/**",
     "**/*.md",
     ".github/**",
-    "modules/tours/**",
     "modules/external/**",
     "modules/apps/**",
     "modules/swffg-migration.js",
@@ -57,7 +56,8 @@
     "modules/helpers/token.js": ["tests/ui/combat/**", "tests/ui/status/**"],
     "modules/helpers/journal.js": ["tests/ui/rolling/**"],
     "modules/helpers/macros.js": ["tests/ui/rolling/**"],
-    "modules/helpers/tours.js": [],
+    "modules/helpers/tours.js": ["tests/ui/tours/**"],
+    "modules/tours/**": ["tests/ui/tours/**"],
 
     "modules/active-effects/**": [
       "tests/ui/mods/**", "tests/ui/edit-mode/**", "tests/ui/status/**", "tests/ui/embedded/**"
