@@ -1859,7 +1859,8 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
 
       $(li).find(`input[name='data.talents.${talentId}.name']`).val(itemObject.name);
       $(li).find(`input[name='data.talents.${talentId}.activation']`).val(itemObject.system.activation.value);
-      $(li).find(`input[name='data.talents.${talentId}.activationLabel']`).val(itemObject.system.activation.label);
+      // the copy holds source data, so its label is the schema default rather than the one derived from activation
+      $(li).find(`input[name='data.talents.${talentId}.activationLabel']`).val(sourceItem.system.activation.label);
       $(li).find(`input[name='data.talents.${talentId}.isRanked']`).val(itemObject.system.ranked);
       $(li).find(`input[name='data.talents.${talentId}.isForceTalent']`).val(itemObject.system.isForceTalent);
       $(li).find(`input[name='data.talents.${talentId}.isConflictTalent']`).val(itemObject.system.isConflictTalent);
