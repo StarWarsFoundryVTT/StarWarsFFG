@@ -1354,7 +1354,9 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       }
       outCareer = sortDataBy(outCareer, "name");
       universal = sortDataBy(universal, "name");
-      const baseCost = (this.data.purchases.xp.specializations.length + 1) * 10;
+      // the starting specialization counts toward the price of the next one
+      const owned = this.data.purchases.xp.specializations.length + (this.data.selected.specialization ? 1 : 0);
+      const baseCost = (owned + 1) * 10;
       const increasedCost = baseCost + 10;
       if (baseCost > availableXP) {
         return ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));

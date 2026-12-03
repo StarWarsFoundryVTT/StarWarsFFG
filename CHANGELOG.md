@@ -48,6 +48,7 @@
   * Hopefully fixed sheets sometimes rendering incorrectly ([#2418](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2418))
   * The group manager updates as characters, players, the destiny pool, and its settings change, instead of only when reopened ([#1590](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1590))
   * Granting XP to a character from the group manager no longer sometimes fails and leaves its active effects switched off ([#2439](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2439))
+  * Specializations bought in the PC Wizard now count the starting specialization ([#2444](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2444))
 
 `2.0.4`
 * Features:

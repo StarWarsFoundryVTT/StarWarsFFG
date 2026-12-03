@@ -298,6 +298,37 @@ test('removing a specialization refunds what it cost', async ({ world, page }) =
   await creator.close(page);
 });
 
+test('#2444 the starting specialization counts toward the price of the next', async ({ world, page }) => {
+  const species = await world.addCreatorChoice({ item: 'species', itemOverrides: { startingXP: 100 } });
+  const first = await world.addCreatorChoice({ item: 'specialization', label: 'first' });
+  const second = await world.addCreatorChoice({ item: 'specialization', label: 'second' });
+  const career = await world.addCreatorChoice({
+    item: 'career',
+    itemOverrides: {
+      specializations: {
+        qa0: { name: await api.read(page, first, 'name'), source: first },
+        qa1: { name: await api.read(page, second, 'name'), source: second },
+      },
+    },
+  });
+
+  await creator.open(page);
+  await creator.selectSpecies(page, species);
+  await creator.selectCareer(page, career);
+  await creator.selectSpecialization(page, first);
+
+  const before = await creator.budget(page);
+
+  await creator.buySpecialization(page, await api.read(page, second, 'name'));
+
+  expect(
+    before.available - (await creator.budget(page)).available,
+    'a second in-career specialization costs 20 XP'
+  ).toBe(20);
+
+  await creator.close(page);
+});
+
 test('removing a force power refunds its talents too', async ({ world, page }) => {
   const species = await world.addCreatorChoice({ item: 'species' });
   const career = await world.addCreatorChoice({ item: 'career' });
