@@ -1,0 +1,251 @@
+/*
+ * Native UI theme: Mandar's layout with Foundry's own colours. Only used when selected
+ */
+
+/* Both schemes: text follows Foundry's text colours. Set on our own windows only, since Foundry keeps chat
+ * cards light whatever the scheme */
+.starwarsffg.theme-light,
+.starwarsffg-dialog.theme-light,
+.starwarsffg.theme-dark,
+.starwarsffg-dialog.theme-dark {
+  --swffg-text: var(--color-text-primary);
+  --swffg-text-strong: var(--color-text-emphatic);
+  --swffg-text-soft: var(--color-text-primary);
+  --swffg-text-subtle: var(--color-text-secondary);
+  --swffg-text-disabled: var(--color-text-subtle);
+  --swffg-dice-symbol: currentColor;
+  --swffg-accent-grey: color-mix(in srgb, #535d60, black 15%);
+}
+
+/* Light scheme: Mandar's accent colours darkened until they reach 7:1 on its panels */
+.starwarsffg.theme-light,
+.starwarsffg-dialog.theme-light {
+  --swffg-text-heading: color-mix(in srgb, #781428, black 10%);
+  --swffg-text-label: color-mix(in srgb, #415064, black 35%);
+  --swffg-text-positive: color-mix(in srgb, rgb(27, 106, 24), black 15%);
+  --swffg-good: color-mix(in srgb, #0e4400, black 5%);
+  --swffg-bad: color-mix(in srgb, #8b0000, black 20%);
+}
+
+/* Dark scheme: dark surfaces, light lines, and Mandar's accent colours lightened to stay readable */
+.starwarsffg.theme-dark,
+.starwarsffg-dialog.theme-dark {
+  /* Surfaces */
+  --swffg-window-bg: var(--color-cool-5);
+  --swffg-card-bg: var(--color-cool-4);
+  --swffg-panel: var(--color-cool-4);
+  --swffg-panel-alt: var(--color-cool-4);
+  --swffg-panel-description: var(--color-cool-4);
+  /* Item sheet tints */
+  --swffg-tint-weapon: color-mix(in srgb, #bffebf 18%, var(--color-cool-5));
+  --swffg-tint-armor: color-mix(in srgb, #e9c09e 18%, var(--color-cool-5));
+  --swffg-tint-gear: color-mix(in srgb, #e9c6fd 18%, var(--color-cool-5));
+  --swffg-tint-talent: color-mix(in srgb, #f2ebde 18%, var(--color-cool-5));
+  --swffg-tint-attachment: color-mix(in srgb, #dfc68d 18%, var(--color-cool-5));
+  --swffg-tint-injury: color-mix(in srgb, #da9797 18%, var(--color-cool-5));
+  /* Text */
+  --swffg-item-name: var(--color-text-emphatic);
+  --swffg-text-heading: color-mix(in srgb, #781428, white 75%);
+  --swffg-text-label: color-mix(in srgb, #415064, white 70%);
+  --swffg-text-icon: color-mix(in srgb, #535d60, white 70%);
+  --swffg-text-accent: color-mix(in srgb, #490c0b, white 80%);
+  --swffg-text-positive: color-mix(in srgb, rgb(27, 106, 24), white 70%);
+  /* Status */
+  --swffg-good: color-mix(in srgb, #0e4400, white 75%);
+  --swffg-bad: color-mix(in srgb, #8b0000, white 75%);
+  --swffg-roll-success: color-mix(in srgb, darkgreen, white 70%);
+  /* Borders */
+  --swffg-border: var(--color-light-6);
+  --swffg-border-table: var(--color-light-6);
+  --swffg-border-strong: var(--color-light-5);
+  --swffg-card-border: var(--color-cool-3);
+  /* Accents */
+  --swffg-focus: color-mix(in srgb, #7da9c2 35%, var(--color-cool-5));
+  /* Translucent colours flip, so dark tints become light and light washes become dark */
+  --swffg-shade-rgb: 255, 255, 255;
+  --swffg-ink-rgb: 255, 255, 255;
+  --swffg-wash-rgb: 0, 0, 0;
+}
+
+/* AppV1 windows: Foundry's parchment when light, a plain dark surface when dark */
+.window-app.theme-light .window-content,
+.window-app.sheet.actor.theme-light .window-content {
+  background: url("../../../ui/parchment.jpg") repeat;
+}
+
+.window-app.theme-dark .window-content,
+.window-app.sheet.actor.theme-dark .window-content {
+  background: var(--swffg-window-bg);
+}
+
+/* Core's legacy secondary text is too faint for its panels in either scheme */
+.window-app.themed {
+  --color-text-dark-secondary: var(--color-text-dark-primary);
+}
+
+/* Core's legacy AppV1 styles are light-only, so point their colours at the dark palette */
+.window-app.theme-dark {
+  --color-text-dark-primary: var(--color-light-2);
+  --color-text-dark-header: var(--color-light-1);
+  --color-text-dark-inactive: var(--color-light-5);
+  --color-select-option-bg: var(--color-cool-4);
+}
+
+.window-app.theme-dark input[type="text"],
+.window-app.theme-dark input[type="number"],
+.window-app.theme-dark select,
+.window-app.theme-dark textarea {
+  background: var(--input-background-color);
+}
+
+.window-app.theme-dark table {
+  background: var(--table-background-color);
+}
+
+.window-app.theme-dark table tr:nth-child(even) {
+  background-color: var(--table-row-color-even);
+}
+
+.window-app.theme-dark button {
+  background: var(--button-background-color);
+  color: var(--button-text-color);
+}
+
+/* Inputs whose Mandar text colour is fixed for a light field */
+.theme-dark .item-sheet-vehicle-weapon .characteristic-item input,
+.theme-dark .item-sheet-signatureability .talent-cost input {
+  color: var(--swffg-text);
+}
+
+/* Mandar's black labels sit on a bar that turns dark slate in the dark scheme */
+.starwarsffg.theme-dark .shadow-right .shadow-text {
+  color: white;
+}
+
+/* Core's legacy content links are a fixed light grey, so use Foundry's themed link colours */
+.window-app.theme-dark a.content-link,
+.window-app.theme-dark a.inline-roll {
+  background: var(--content-link-background);
+  color: var(--content-link-text-color);
+}
+
+/* Both schemes: coloured bars that carry white text, darkened until the text reads */
+.starwarsffg.themed .item-sheet-forcepower .talent-background .talent-header div input[type="text"],
+.starwarsffg.wizard.themed .forcePower-summary .talent-background .talent-header div input[type="text"] {
+  background-color: color-mix(in srgb, #1a8200, black 25%);
+}
+
+.starwarsffg.themed .item-sheet-signatureability .talent-background .talent-header div input[type="text"] {
+  background-color: color-mix(in srgb, #fcadad 30%, #630000);
+  color: white;
+}
+
+.starwarsffg.themed .item-sheet-vehicle-attachment .attribute .block-title,
+.starwarsffg.themed .item-sheet-vehicle-attachment .characteristic-item .characteristic-label {
+  background-color: color-mix(in srgb, #c87b4d, black 40%);
+}
+
+.starwarsffg.sheet.actor.themed .vehicle .characteristic-item .characteristic-label {
+  background-color: color-mix(in srgb, #226cc5, black 20%);
+}
+
+.starwarsffg.themed .item-sheet-weapon .characteristic-item .characteristic .adjustedvalues-left,
+.starwarsffg.themed .item-sheet-vehicle-weapon .characteristic-item .characteristic .adjustedvalues-left {
+  background: color-mix(in srgb, red, black 30%);
+}
+
+.starwarsffg.themed .item-sheet-weapon .characteristic-item .characteristic .adjustedvalues-left.positive {
+  background: color-mix(in srgb, green, black 20%);
+}
+
+.starwarsffg.sheet.actor.themed .character .sheet-body .resource.full table thead {
+  background: color-mix(in srgb, #919191, black 45%);
+}
+
+.starwarsffg.theme-dark .header-fields .header-name,
+.starwarsffg.theme-dark .header-fields .minion-name {
+  background: rgba(150, 150, 150, 0.1);
+}
+
+/* Light scheme: item names whose Mandar colour falls short of 7:1 on parchment */
+.starwarsffg.theme-light .item-sheet-talent .charname input {
+  color: color-mix(in srgb, #821517, black 10%);
+}
+
+.starwarsffg.theme-light .minion .sheet-header .minion-name h1 input {
+  color: #490c0b;
+}
+
+.starwarsffg.theme-light .item-sheet-vehicle-attachment .charname input {
+  color: color-mix(in srgb, #c87b4d, black 60%);
+}
+
+/* XP log entries whose colour Mandar fixes, moved toward the scheme's text colour until they read */
+.starwarsffg.theme-light .xp.adjusted,
+.starwarsffg.theme-light .xp.undid {
+  color: color-mix(in srgb, rgb(159, 47, 172), black 20%);
+}
+
+.starwarsffg.theme-dark .xp.adjusted,
+.starwarsffg.theme-dark .xp.undid {
+  color: color-mix(in srgb, rgb(159, 47, 172), white 70%);
+}
+
+/* Light dice symbols in our own windows, darkened to 3:1, the contrast WCAG asks of graphics */
+.theme-light .window-content span.dietype.boost {
+  color: color-mix(in srgb, lightskyblue, black 50%);
+}
+
+.theme-light .window-content span.dietype.proficiency {
+  color: color-mix(in srgb, yellow, black 55%);
+}
+
+.theme-light .window-content span.dietype.challenge {
+  color: color-mix(in srgb, red, black 10%);
+}
+
+/* Dark scheme: the dice pool's black symbol pictures, flipped to white */
+.theme-dark .window-content img:is([src$="/success.png"], [src$="/advantage.png"], [src$="/failure.png"],
+  [src$="/threat.png"], [src$="/triumph.png"], [src$="/despair.png"], [src$="/lightpip.png"],
+  [src$="/darkpip.png"]) {
+  filter: invert(1);
+}
+
+/* Dark dice symbols in our own windows only, since Foundry keeps chat cards light */
+.theme-dark .window-content span.dietype.ability {
+  color: color-mix(in srgb, green, white 65%);
+}
+
+.theme-dark .window-content span.dietype.challenge {
+  color: color-mix(in srgb, red, white 75%);
+}
+
+.theme-dark .window-content span.dietype.difficulty,
+.theme-dark .window-content span.dietype.adddifficulty,
+.theme-dark .window-content span.dietype.updifficulty {
+  color: color-mix(in srgb, purple, white 75%);
+}
+
+.theme-dark .window-content span.dietype.restricted {
+  color: var(--swffg-bad);
+}
+
+/* AppV2 windows: let Foundry's own window background show through */
+.starwarsffg.wizard .window-content,
+.starwarsffg.npc-generator .window-content,
+.application.starwarsffg.motivation-trigger .window-content {
+  background: transparent;
+}
+
+/* Windows high contrast and other forced colour modes: drop background pictures so system colours show */
+@media (forced-colors: active) {
+  .window-app .window-content,
+  .window-app.sheet.actor .window-content,
+  .starwarsffg.wizard .window-content,
+  .starwarsffg.npc-generator .window-content,
+  .application.starwarsffg.motivation-trigger .window-content,
+  .chat-msg-tooltip {
+    /* outranks the more specific parchment rules above */
+    background-image: none !important;
+  }
+}

@@ -252,6 +252,7 @@ export default class SettingsHelpers {
       choices: {
         default: "Default (retired; expect issues)",
         mandar: "Mandar",
+        native: "Foundry native (better accessibility)",
       },
     });
 

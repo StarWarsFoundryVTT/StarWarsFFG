@@ -62,6 +62,7 @@ import {NpcGenerator} from "./helpers/npc-generator.js";
 import {seedNameTables} from "./helpers/npc-generator-names.js";
 import {createActor, generate} from "./helpers/npc-generator-engine.js";
 import {listPresets, resolvePreset} from "./helpers/npc-generator-presets.js";
+import {registerNativeTheme} from "./helpers/native-theme.js";
 
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
@@ -286,6 +287,14 @@ Hooks.once("init", async function () {
     case "mandar": {
       $('link[href*="styles/starwarsffg.css"]').prop("disabled", true);
       $("head").append('<link href="systems/starwarsffg/styles/mandar.css" rel="stylesheet" type="text/css" media="all">');
+      break;
+    }
+    case "native": {
+      $('link[href*="styles/starwarsffg.css"]').prop("disabled", true);
+      for (const sheet of ["mandar", "native"]) {
+        $("head").append(`<link href="systems/starwarsffg/styles/${sheet}.css" rel="stylesheet" type="text/css">`);
+      }
+      registerNativeTheme();
       break;
     }
     default: {

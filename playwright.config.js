@@ -49,6 +49,7 @@ const NON_DEFAULT_SETTINGS = [
   '**/rolling/remove-setback.spec.js',
   '**/status/custom-statuses.spec.js',
   '**/vehicles/pilot-theme.spec.js',
+  '**/sheets/native-theme.spec.js',
 ];
 
 /**
