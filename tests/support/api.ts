@@ -1850,15 +1850,21 @@ export async function addToken(
   { disposition = 1, hidden = false, actorLink = true }:
     { disposition?: number; hidden?: boolean; actorLink?: boolean } = {},
 ): Promise<string> {
-  const id = await page.evaluate(async ({ sceneUuid, actorUuid, disposition, hidden, actorLink }) => {
+  // awaited later
+  const started = await page.evaluate(async ({ sceneUuid, actorUuid, disposition, hidden, actorLink }) => {
     const scene = await fromUuid(sceneUuid);
     const actor = await fromUuid(actorUuid);
-    if (!scene || !actor) return null;
-    // Laid out in a grid rather than stacked. Tokens sharing a position are indistinguishable to
+    if (!scene || !actor) return { id: null, problem: 'no such scene or actor' };
+    // Laid out in a grid. Tokens sharing a position are indistinguishable to
     // anything that works through the canvas - a right-click for the HUD reaches whichever happens
     // to be on top, not the one the test meant.
     const placed = scene.tokens.size;
-    const [token] = await scene.createEmbeddedDocuments('Token', [{
+    // Chosen up front so the token can be looked for by id
+    const id = foundry.utils.randomID();
+    const w = window as any;
+    w.__qaTokenErrors ??= {};
+    scene.createEmbeddedDocuments('Token', [{
+      _id: id,
       name: actor.name,
       actorId: actor.id,
       actorLink,
@@ -1866,12 +1872,36 @@ export async function addToken(
       hidden,
       x: 100 + (placed % 4) * 200,
       y: 100 + Math.floor(placed / 4) * 200,
-    }]);
-    return token?.id ?? null;
+    }], { keepId: true }).catch((err: any) => {
+      w.__qaTokenErrors[id] = String(err?.message ?? err);
+    });
+    return { id, problem: null };
   }, { sceneUuid, actorUuid, disposition, hidden, actorLink });
 
-  if (!id) throw new Error(`Could not put a token for ${actorUuid} on ${sceneUuid}`);
-  return id;
+  const { id, problem } = started;
+  if (!id) throw new Error(`Could not put a token for ${actorUuid} on ${sceneUuid}: ${problem}`);
+
+  const deadline = Date.now() + (process.env.CI ? 30_000 : 10_000);
+  for (;;) {
+    const state = await page.evaluate(async ({ sceneUuid, id }) => {
+      const scene = await fromUuid(sceneUuid);
+      return {
+        placed: Boolean(scene?.tokens.has(id)),
+        error: (window as any).__qaTokenErrors?.[id] ?? null,
+        connected: Boolean(game.socket?.connected),
+      };
+    }, { sceneUuid, id });
+    if (state.placed) return id;
+    if (state.error) {
+      throw new Error(`Could not put a token for ${actorUuid} on ${sceneUuid}: ${state.error}`);
+    }
+    if (Date.now() > deadline) {
+      throw new Error(
+        `Token ${id} for ${actorUuid} never reached ${sceneUuid} (socket connected: ${state.connected})`,
+      );
+    }
+    await page.waitForTimeout(50);
+  }
 }
 
 /**
