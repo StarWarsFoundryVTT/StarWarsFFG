@@ -1,23 +1,15 @@
 export default class EffectHelpers {
 
-  static DURATION_UNITS = {
-    seconds: "SWFFG.Effect.Duration.Seconds",
-    rounds: "SWFFG.Effect.Duration.Rounds",
-    turns: "SWFFG.Effect.Duration.Turns",
+  // Our custom durations live in system.duration; core's duration is ignored
+  static DURATION_LABELS = {
+    once: "SWFFG.Effect.Duration.NextCheck",
+    combat: "SWFFG.Effect.Duration.CombatEnd",
   };
 
   // Map an ActiveEffect to what the effects tab displays
   static transformEffects(effect) {
-    let duration;
-    const { value, units } = effect.duration;
-    if (effect.start?.combat) {
-      duration = game.i18n.localize("SWFFG.Effect.Duration.CurrentCombat");
-    } else if (value) {
-      const unitKey = EffectHelpers.DURATION_UNITS[units];
-      duration = `${value} ${unitKey ? game.i18n.localize(unitKey) : units}`;
-    } else {
-      duration = game.i18n.localize("SWFFG.Effect.Duration.Permanent");
-    }
+    const durationKey = EffectHelpers.DURATION_LABELS[effect.system?.duration] ?? "SWFFG.Effect.Duration.Permanent";
+    const duration = game.i18n.localize(durationKey);
 
     const changes = effect.system.changes.map((change) => ({
       // LStrip 'system.' for shorter keys
