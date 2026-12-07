@@ -16,7 +16,7 @@
     "@types/node": "^24.0.0",
     "eslint": "^9.10.0",
     "eslint-plugin-import-x": "^4.2.1",
-    "gulp": "^4.0.2",
+    "gulp": "^5.0.1",
     "gulp-autoprefixer": "^8.0.0",
     "gulp-sass": "^5.1.0",
     "gulp-sourcemaps": "^3.0.0",
