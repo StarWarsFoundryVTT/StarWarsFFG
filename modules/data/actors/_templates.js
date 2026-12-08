@@ -157,8 +157,9 @@ export function characterStats({ strain = true, medical = true } = {}) {
     forcePool: new fields.SchemaField({ value: num(), max: num(), adjusted: num() }),
     credits: numberStat({ label: "Credits" }),
     silhouette: numberStat({ initial: 1, label: "Silhouette", adjusted: false }),
-    // mount current speed
-    speed: new fields.SchemaField({ value: num() }),
+    // a mount's speed and handling; a null max or handling is derived from characteristics
+    speed: new fields.SchemaField({ value: num(), max: new fields.NumberField({ initial: null }) }),
+    handling: new fields.NumberField({ initial: null }),
   };
   if (strain) schema.strain = threshold();
   if (medical) schema.medical = new fields.SchemaField({ uses: num() });

@@ -89,12 +89,12 @@
           {{!-- Mount Speed and Handling --}}
             {{> "systems/starwarsffg/templates/parts/shared/ffg-block.html"
               (object blocktype="split" title="SWFFG.VehicleSpeed" fields=(array
-                (object name="data.stats.speed.max" value=data.stats.speed.max type="Number" label="SWFFG.Threshold" disabled=true)
+                (object name="data.stats.speed.max" value=data.stats.speed.max type="Number" label="SWFFG.Threshold" disabled=disabled)
                 (object name="data.stats.speed.value" value=data.stats.speed.value type="Number" label="SWFFG.Current")
               ))
             }}
             {{> "systems/starwarsffg/templates/parts/shared/ffg-block.html"
-              (object blocktype="single" title="SWFFG.VehicleHandling" type="Number" name="data.stats.handling" value=data.stats.handling disabled=true)
+              (object blocktype="single" title="SWFFG.VehicleHandling" type="Number" name="data.stats.handling" value=data.stats.handling disabled=disabled)
             }}
           {{/if}}
         </div>

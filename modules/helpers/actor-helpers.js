@@ -58,6 +58,13 @@ export default class ActorHelpers {
     // as of v12, "data" is no longer shimmed into "system" for you, so we must do it ourselves
     formData = migrateDataToSystem(formData);
 
+    // an untouched mount speed or handling stays derived, rather than saving the value shown
+    if (["character", "nemesis", "rival", "minion"].includes(this.object.type)) {
+      const stats = formData.system?.stats ?? {};
+      if (stats.speed?.max === this.object.system.stats.speed.max) delete stats.speed.max;
+      if (stats.handling === this.object.system.stats.handling) delete stats.handling;
+    }
+
     const curXP = this.object?.system?.experience?.available ? this.object.system.experience.available : 0;
     const newXP = formData?.system?.experience?.available ? formData.system.experience.available : 0;
     if (curXP !== newXP && curXP !== 0 && newXP !== 0) {
