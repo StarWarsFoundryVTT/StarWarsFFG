@@ -28,6 +28,21 @@ export class ItemFFG extends ItemBaseFFG {
         this.updateSource({img: "icons/svg/item-bag.svg"});
       }
     }
+    if (data.type === "species") {
+      // the inherent effect is built from these, so a species made in the sidebar needs them before it is created
+      const intrinsics = {};
+      for (const key of Object.keys(CONFIG.FFG.characteristics)) {
+        if (!this.system.attributes?.[key]) {
+          intrinsics[key] = {modtype: "Characteristic", mod: key, value: 0, exclude: true};
+        }
+      }
+      for (const key of ["Wounds", "Strain"]) {
+        if (!this.system.attributes?.[key]) {
+          intrinsics[key] = {modtype: "Stat", mod: key, value: 0, exclude: true};
+        }
+      }
+      this.updateSource({"system.attributes": intrinsics});
+    }
     return {data, operation, user};
   }
 
