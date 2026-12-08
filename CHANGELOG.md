@@ -27,6 +27,7 @@
   * Deleting from a sheet or modifier editor asks for confirmation first; hold Shift while clicking delete to skip it ([#1277](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1277))
   * Attachments can be carried loose in a character's inventory; their mods apply only once attached to an item ([#1897](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1897))
   * A tour walks GMs through importing data, and starts the first time they load a world ([#2222](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2222))
+  * Modified armor stats are highlighted green or red on the armor sheet, like weapons ([#2456](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2456))
 * Fixes:
   * Talents dropped onto a specialization keep their activation ([#2438](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2438))
   * Importing a species with unsupported modifiers no longer leaves a dummy mod ([#1722](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1722))

@@ -2956,12 +2956,16 @@ img {
 .starwarsffg .item-sheet-armor .characteristic-item .characteristic .adjustedvalues-left {
   position: absolute;
   top: 0;
-  right: 2px;
-  color: red;
+  right: 0;
+  background: red;
+  color: white;
+  width: 1rem;
+  border-radius: 0 0.5rem;
+  border: 1px solid transparent;
 }
 
 .starwarsffg .item-sheet-armor .characteristic-item .characteristic .adjustedvalues-left.positive {
-  color: green;
+  background: green;
 }
 
 .starwarsffg .item-sheet-armor .adjustedvalue {
