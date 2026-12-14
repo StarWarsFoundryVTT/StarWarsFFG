@@ -9,11 +9,13 @@ export class TokenFFG extends foundry.canvas.placeables.Token {
     // custom logic
     const isClaimed = game.combat?.combatant?.claimed;
     const claimant = game.combat?.combatants.find(i => i.id === isClaimed);
+    // match the token - unlinked tokens of one actor share its actor ID
+    const isClaimant = claimant?.tokenId === this.document.id && claimant?.sceneId === this.document.parent?.id;
     // end custom logic
 
     CONFIG.logger.debug(`Slot claimed: ${isClaimed}`);
     // Activate a Turn Marker
-    if (markersEnabled && wantMarkerActive || (markersEnabled && isClaimed && claimant && claimant.actorId === this.actor.id)) {
+    if (markersEnabled && wantMarkerActive || (markersEnabled && isClaimed && isClaimant)) {
       if (!this.turnMarker) this.turnMarker = this.addChildAt(new foundry.canvas.placeables.tokens.TokenTurnMarker(this), 0);
       canvas.tokens.turnMarkers.add(this);
       this.turnMarker.draw();
