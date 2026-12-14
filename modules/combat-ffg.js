@@ -286,11 +286,11 @@ export class CombatFFG extends Combat {
                   pool.threat += +addPool.threat;
                   pool.boost += +addPool.boost;
                   pool.setback += +addPool.setback;
-                  pool.force = +addPool.force;
+                  pool.force += +addPool.force;
                   pool.upgrade(addPool.upgrades)
 
                   const rollData = c.actor ? c.actor.getRollData() : {};
-                  let roll = await new RollFFG(pool.renderDiceExpression(), rollData, { success: pool.success, advantage: pool.advantage, failure: pool.failure, threat: pool.threat }).roll();
+                  let roll = await new RollFFG(pool.renderDiceExpression(), rollData, pool).roll();
                   const total = roll.ffg.success + roll.ffg.advantage * 0.01;
                   roll._result = total;
                   roll._total = total;
@@ -1053,13 +1053,26 @@ function _findActorForInitiative(c) {
 }
 
 function _buildInitiativePool(data, skill) {
+  const skillData = data.skills[skill];
+  const characteristic = data.characteristics[skillData.characteristic].value;
+  // same skill modifiers as a roll from the skills tab
   const pool = new DicePoolFFG({
-    ability: Math.max(data.characteristics[data.skills[skill].characteristic].value, data.skills[skill].rank),
-    boost: data.skills[skill].boost,
-    advantage: data.skills[skill].advantage,
-    success: data.skills[skill].success,
+    ability: Math.max(characteristic, skillData.rank),
+    boost: skillData.boost ?? 0,
+    setback: skillData.setback ?? 0,
+    force: skillData.force ?? 0,
+    advantage: skillData.advantage ?? 0,
+    dark: skillData.dark ?? 0,
+    light: skillData.light ?? 0,
+    failure: skillData.failure ?? 0,
+    threat: skillData.threat ?? 0,
+    success: skillData.success ?? 0,
+    triumph: skillData.triumph ?? 0,
+    despair: skillData.despair ?? 0,
+    upgrades: skillData.upgrades ?? 0,
+    remsetback: skillData.remsetback ?? 0,
   });
-  pool.upgrade(Math.min(data.characteristics[data.skills[skill].characteristic].value, data.skills[skill].rank));
+  pool.upgrade(Math.min(characteristic, skillData.rank) + pool.upgrades);
 
   return pool;
 }

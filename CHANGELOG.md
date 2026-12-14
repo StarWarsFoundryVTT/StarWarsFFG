@@ -54,6 +54,7 @@
   * Granting XP to a character from the group manager no longer sometimes fails and leaves its active effects switched off ([#2439](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2439))
   * Specializations bought in the PC Wizard now count the starting specialization ([#2444](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2444))
   * Species created from the sidebar save their edits ([#2454](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2454))
+  * Initiative rolls include the skill's other modifiers ([#2474](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2474))
 
 `2.0.4`
 * Features:

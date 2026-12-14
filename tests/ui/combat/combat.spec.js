@@ -1176,3 +1176,37 @@ test('rolling NPC initiative with nobody left to roll for says so', async ({ wor
   );
   expect(await api.openDialogs(page), 'and no pool dialog is raised').toEqual([]);
 });
+
+test('#2474 initiative rolls the skill modifiers a skill-tab roll would', async ({ world, page }) => {
+  const encounter = await world.encounter({
+    combatants: [
+      { actor: 'character' },
+    ],
+  });
+  const ctx = { actor: encounter.actors[0], actorName: '', spec: { actor: 'character' } };
+  await world.addItem(ctx, {
+    item: 'forcepower',
+    attributes: [
+      { modtype: 'Stat', mod: 'ForcePool', value: 1 },
+      { modtype: 'Force Boost', mod: 'Vigilance', value: 1 },
+    ],
+  });
+  await world.addItem(ctx, {
+    item: 'gear',
+    attributes: [
+      { modtype: 'Skill Boost', mod: 'Vigilance', value: 1 },
+      { modtype: 'Skill Add Upgrade', mod: 'Vigilance', value: 1 },
+      { modtype: 'Skill Setback', mod: 'Vigilance', value: 1 },
+    ],
+  });
+
+  await api.rollInitiative(page, encounter.combat, { skill: 'Vigilance' });
+
+  // Willpower 3 and Vigilance 2, plus the upgrade
+  expect(await api.readLastRollDice(page), 'every die the modifiers add was rolled').toEqual({
+    ability: 0, proficiency: 3,
+    difficulty: 0, challenge: 0,
+    boost: 1, setback: 1,
+    force: 1,
+  });
+});
