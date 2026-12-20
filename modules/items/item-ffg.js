@@ -701,7 +701,8 @@ export class ItemFFG extends ItemBaseFFG {
    * Prepare and return details of the item for display in inventory or chat.
    */
   async getItemDetails() {
-    const data = foundry.utils.duplicate(this.system);
+    // get the prepared values, such as Brawn on damage, rather than the stored ones
+    const data = foundry.utils.duplicate(this.system.toObject(false));
 
     // Item type specific properties
     const props = [];

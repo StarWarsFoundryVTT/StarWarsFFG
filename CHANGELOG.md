@@ -55,6 +55,7 @@
   * Specializations bought in the PC Wizard now count the starting specialization ([#2444](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2444))
   * Species created from the sidebar save their edits ([#2454](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2454))
   * Initiative rolls include the skill's other modifiers ([#2474](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2474))
+  * Rolling a weapon keeps Brawn on its damage and the roll card counts it ([#2482](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2482))
 
 `2.0.4`
 * Features:
