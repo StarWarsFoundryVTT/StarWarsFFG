@@ -263,15 +263,15 @@ export class RollFFG extends Roll {
       if (this.data.flags?.starwarsffg?.uuid) {
         const item = await fromUuid(this.data.flags.starwarsffg.uuid);
         if (item) {
-          this.data = item;
-          this.data.system = await item.getItemDetails();
+          // copy it, so the card doesn't overwrite the live item's prepared data (such as Brawn on damage)
+          this.data = { ...item.toObject(false), system: await item.getItemDetails() };
         }
       }
       else if (this.data.flags?.starwarsffg?.ffgUuid) {
         const item = await fromUuid(this.data.flags.starwarsffg.ffgUuid);
         if (item) {
-          this.data = item;
-          this.data.system = await item.getItemDetails();
+          // copy it, so the card doesn't overwrite the live item's prepared data (such as Brawn on damage)
+          this.data = { ...item.toObject(false), system: await item.getItemDetails() };
         }
       }
       this.data.additionalFlavorText = this.flavorText;

@@ -126,3 +126,30 @@ test('force dice report light and dark pips separately', async ({ page }) => {
   expect(rolled.light, 'and two light, neither taken off the other').toBe(2);
   expect(rolled.success, 'and no successes come of any of it').toBe(0);
 });
+
+test('#2482 rolling a Brawn weapon keeps Brawn on its damage, on the sheet and the card',
+  async ({ world, consumers, page }) => {
+    const ctx = await world.build({
+      actor: 'character',
+      item: 'weapon',
+      equipped: true,
+      itemOverrides: {
+        characteristic: { value: 'Brawn' },
+        skill: { value: 'Melee' },
+        damage: { value: 2 },
+      },
+    });
+    const brawn = Number(await api.read(page, ctx.actor, 'system.characteristics.Brawn.value'));
+
+    expect(await consumers.itemAdjusted(ctx, 'Damage'), 'Brawn is added before the roll').toBe(2 + brawn);
+
+    await api.rollWeapon(page, ctx.actor, ctx.item, {
+      faces: { proficiency: 4, difficulty: 1 },
+    });
+
+    const printed = await api.readCardDamage(page);
+
+    expect(await consumers.itemAdjusted(ctx, 'Damage'), 'and still there after it').toBe(2 + brawn);
+    expect(await consumers.gearSources(ctx, 'Damage'), 'as is its breakdown').toEqual([`Brawn: +${brawn}`]);
+    expect(printed.split(' + ')[0], `the card counts it too, printing "${printed}"`).toBe(String(2 + brawn));
+  });
