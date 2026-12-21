@@ -57,6 +57,7 @@
   * Initiative rolls include the skill's other modifiers ([#2474](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2474))
   * Rolling a weapon keeps Brawn on its damage and the roll card counts it ([#2482](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2482))
   * Homestead price and consumables no longer cover the description ([#2481](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2481))
+  * Weapons can be rolled with a vehicle targeted ([#2484](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2484))
 
 `2.0.4`
 * Features:
