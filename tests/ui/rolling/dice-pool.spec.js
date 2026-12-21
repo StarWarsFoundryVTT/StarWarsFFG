@@ -444,11 +444,12 @@ test('#2484 a weapon aimed at a vehicle builds its pool', async ({ world, page }
     const item = await fromUuid(itemUuid);
     const ship = await fromUuid(shipUuid);
     // stands in for a targeted token, so no scene is needed
-    Object.defineProperty(game.user, 'targets', { value: new Set([{ actor: ship }]), configurable: true });
+    const targets = game.user.targets;
+    game.user.targets = new Set([{ actor: ship }]);
     try {
       return game.ffg.DiceHelpers.getDefenseDice({ value: 'Ranged: Light' }, item);
     } finally {
-      delete game.user.targets;
+      game.user.targets = targets;
     }
   }, { itemUuid: gunner.item, shipUuid: ship.actor });
 
