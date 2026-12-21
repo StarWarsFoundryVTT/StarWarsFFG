@@ -129,10 +129,15 @@ export default class DiceHelpers {
       if (itemData?.type === "weapon" || itemData?.metaData?.tags?.includes("weapon")) {
         if (game.user.targets.size > 0) {
           for (const target of game.user.targets) {
+            // vehicles have no defense stat
+            const defence = target.actor?.system?.stats?.defence;
+            if (!defence) {
+              continue;
+            }
             if (isRanged) {
-              defenseDice = Math.max(defenseDice, target.actor.system.stats.defence.ranged);
+              defenseDice = Math.max(defenseDice, defence.ranged);
             } else if (isMelee) {
-              defenseDice = Math.max(defenseDice, target.actor.system.stats.defence.melee);
+              defenseDice = Math.max(defenseDice, defence.melee);
             }
           }
         }

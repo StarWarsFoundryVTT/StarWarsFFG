@@ -435,3 +435,22 @@ test('#2372 Skill Add Downgrade turns a proficiency die back into ability', asyn
     'Agility 2 and one rank, downgraded once',
   ).toEqual([2, 0]);
 });
+
+test('#2484 a weapon aimed at a vehicle builds its pool', async ({ world, page }) => {
+  const gunner = await world.build(weaponFor('Ranged: Light'));
+  const ship = await world.build({ actor: 'vehicle' });
+
+  const defenseDice = await page.evaluate(async ({ itemUuid, shipUuid }) => {
+    const item = await fromUuid(itemUuid);
+    const ship = await fromUuid(shipUuid);
+    // stands in for a targeted token, so no scene is needed
+    Object.defineProperty(game.user, 'targets', { value: new Set([{ actor: ship }]), configurable: true });
+    try {
+      return game.ffg.DiceHelpers.getDefenseDice({ value: 'Ranged: Light' }, item);
+    } finally {
+      delete game.user.targets;
+    }
+  }, { itemUuid: gunner.item, shipUuid: ship.actor });
+
+  expect(defenseDice, 'a vehicle has no defence to add').toBe(0);
+});
