@@ -2869,6 +2869,39 @@ img {
   flex-direction: initial;
 }
 
+/* Homestead price and consumables sit below the description instead of covering it */
+.starwarsffg.sheet.actor form.homestead {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The header image scales with the screen, so the body takes whatever height is left */
+.starwarsffg.sheet.actor form.homestead > .sheet-header {
+  flex: none;
+}
+
+.starwarsffg.sheet.actor .homestead .sheet-body {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.starwarsffg.sheet.actor .homestead .tab.biography.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.starwarsffg.sheet.actor .homestead .tab.biography .biography-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.starwarsffg.actor .homestead .tab .container.biography-values {
+  position: static;
+  flex-direction: row;
+  flex: none;
+}
+
 .starwarsffg.actor .vehicle .tab .container.biography-values .block-title {
   font-size: 0.6rem;
 }
