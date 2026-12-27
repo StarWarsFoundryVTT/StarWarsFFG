@@ -816,6 +816,12 @@ export class CombatFFG extends Combat {
       return;
     }
 
+    // the turn marker reads the claim from the active slot, so every slot has to be up to date (including the ones
+    // which lost their claim, e.g. because a new round started) before any token is refreshed
+    for (const turn of this.turns) {
+      turn.claimed = this.started ? this.getSlotClaims(this.round, turn.id) : undefined;
+    }
+
     const turns = await Promise.all(this.turns.map(async (turn, index) => {
       CONFIG.logger.debug(`Processing turn for ${turn?.name}`);
       turn.owner = turn?.isOwner || false;
@@ -883,7 +889,6 @@ export class CombatFFG extends Combat {
 
         turn.hidden = hidden;
         // trigger the turnActive marker to be refreshed
-        turn.claimed = claimantId;
         claimant?.token?.object?._refreshTurnMarker();
       } else {
         CONFIG.logger.debug(`slot ${index} is unclaimed`);
@@ -902,10 +907,10 @@ export class CombatFFG extends Combat {
             hasRolled = false;
           }
         }
-
-        // trigger the turnActive marker to be refreshed
-        turn.token?.object?._refreshTurnMarker();
       }
+
+      // the slot's own token may still carry the marker from an earlier claim, so refresh it for claimed slots as well
+      turn.token?.object?._refreshTurnMarker();
 
       if (combatant.css === undefined || combatant.css === null) {
         combatant.css = "";

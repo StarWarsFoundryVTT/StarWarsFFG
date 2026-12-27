@@ -58,6 +58,7 @@
   * Rolling a weapon keeps Brawn on its damage and the roll card counts it ([#2482](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2482))
   * Homestead price and consumables no longer cover the description ([#2481](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2481))
   * Weapons can be rolled with a vehicle targeted ([#2484](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2484))
+  * The turn marker no longer stays on a token which claimed a slot in the previous round ([#2495](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2495))
 
 `2.0.4`
 * Features:
