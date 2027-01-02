@@ -93,8 +93,7 @@ class EditModeTour extends foundry.nue.Tour {
     const currentStep = this.currentStep;
 
     if (currentStep.id === "enable-edit-mode") {
-      $(".ffg-sheet-options").trigger("click");
-      await delay(100);
+      this.optionsDialog = await this.tempActor.sheet.sheetoptions.handler();
     } else if (currentStep.id === "stat-changes") {
       await this.enableEditMode();
     }
@@ -154,8 +153,9 @@ class EditModeTour extends foundry.nue.Tour {
    * @returns {Promise<void>}
    */
   async enableEditMode() {
-    $("[name=\"config.enableEditMode\"]").trigger("click");
-    $("[data-button=\"one\"]").trigger("click");
+    const control = this.optionsDialog.element.querySelector('[name="config.enableEditMode"]');
+    if (!control.checked) control.click();
+    control.form.querySelector('button[data-action="one"]').click();
     await delay(300);
   }
 }

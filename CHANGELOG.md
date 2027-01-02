@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Use DialogV2 for actor and item sheet options and save only changed settings.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
