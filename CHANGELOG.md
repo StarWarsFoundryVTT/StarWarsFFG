@@ -2,6 +2,7 @@
 * Enhancements:
   * Save XP adjustments and grants with their log entries.
   * Save direct XP purchases and their log entries together.
+  * Use DialogV2 for item modifiers, sources, tags and purchases.
 
 `2.1.0`
 * Features:
