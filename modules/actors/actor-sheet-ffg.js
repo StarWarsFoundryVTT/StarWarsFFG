@@ -24,6 +24,10 @@ import {DicePoolFFG} from "../dice/pool.js";
 import {get_dice_pool} from "../helpers/dice-helpers.js";
 import {itemPillHover} from "../swffg-main.js";
 
+const { DialogV2 } = foundry.applications.api;
+const { renderTemplate } = foundry.applications.handlebars;
+const { mergeObject } = foundry.utils;
+
 export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
   constructor(...args) {
     super(...args);
@@ -1117,7 +1121,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const crewMemberRoles = vehicleRoles.filter(role => role.actor_id === crew_member_id);
       const rolesInUse = crewMemberRoles.map(role => role.role);
 
-      const content = await foundry.applications.handlebars.renderTemplate(
+      const content = await renderTemplate(
         "systems/starwarsffg/templates/dialogs/ffg-crew-change.html",
         {
           actor: crew_member,
@@ -1126,24 +1130,25 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       );
 
-      new Dialog(
-        {
-          title: game.i18n.localize("SWFFG.Crew.Title"),
-          content: content,
-          buttons: {
-            confirm: {
-              label: game.i18n.localize("SWFFG.Crew.Role.Update"),
-              callback: async (html) => {
-                if(!this.actor.verifyEditModeIsNotEnabled()) {
-                  return;
-                }
-                const newRoles = html.find('[name="select-many-things"]').val();
-                await updateRoles(actor, crew_member_id, newRoles);
+      new DialogV2({
+        position: { width: 400 },
+        window: { title: "SWFFG.Crew.Title" },
+        classes: ["starwarsffg-dialog", "themed", "theme-light"],
+        content,
+        buttons: [
+          {
+            action: "confirm",
+            label: "SWFFG.Crew.Role.Update",
+            callback: async (event, button) => {
+              if(!this.actor.verifyEditModeIsNotEnabled()) {
+                return;
               }
+              const newRoles = button.form.querySelector("multi-select").value;
+              await updateRoles(actor, crew_member_id, newRoles);
             }
           }
-        },
-      ).render(true);
+        ]
+      }).render({ force: true });
     });
 
     html.find(".item-info").click((ev) => {
@@ -1302,7 +1307,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       // look up the sheet for passing to the roller
       const crew_member = game.actors.get(crew_id);
       if (crew_member === undefined) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Actor.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Actor.Removed", { localize: true });
         deregister_crew(ship, crew_id, crew_role);
         return;
       }
@@ -1314,12 +1319,12 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const role_info = registeredRoles.filter(i => i.role_name === crew_role);
       // validate the role still exists in our settings
       if (role_info.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Role.Removed", { localize: true });
         return;
       }
       // validate that it's a valid role
       if (role_info[0].role_skill === undefined) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Invalid"));
+        ui.notifications.warn("SWFFG.Crew.Role.Invalid", { localize: true });
         return;
       }
       // check if the pool uses handling
@@ -1345,14 +1350,14 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       let pool = new DicePoolFFG(starting_pool);
       if (role_info[0].use_weapons) {
         // build the dialog to select which weapon to use
-        const weapons = {};
+        const weapons = [];
         const raw_weapons = this.actor.items.filter(i => i.type === 'shipweapon');
 
         for (let i = 0; i < raw_weapons.length; i++) {
-          weapons['weapon ' + i] = {
-            icon: `<img src="${raw_weapons[i].img}" style="max-width: 24px; max-height: 24px">`,
+          weapons.push({
+            action: "weapon " + i,
             label: raw_weapons[i].name,
-            callback: async (html) => {
+            callback: async () => {
               const ammoEnabled = raw_weapons[i].getFlag("starwarsffg", "config.enableAmmo");
               if (ammoEnabled && raw_weapons[i].system.ammo.value <= 0) {
                 return ui.notifications.warn("Not enough ammo!");
@@ -1364,22 +1369,31 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
               await DiceHelpers.displayRollDialog(
                 crewSheet,
                 pool,
-                `${game.i18n.localize("SWFFG.Rolling")} ${skill}`,
+                `${_loc("SWFFG.Rolling")} ${skill}`,
                 skill,
-                foundry.utils.mergeObject(raw_weapons[i], card_data)
+                mergeObject(raw_weapons[i], card_data)
               );
             }
-          }
+          });
         }
 
         // actually show the dialog
-        await new Dialog(
-          {
-            title: game.i18n.localize("SWFFG.Crew.Roles.Gunner.Title"),
-            content: `<p>${game.i18n.localize("SWFFG.Crew.Roles.Gunner.Description")}</p>`,
-            buttons: weapons,
+        if (!weapons.length) weapons.push({ action: "cancel", label: "SWFFG.Cancel" });
+        DialogV2.wait({
+          position: { width: 400 },
+          window: { title: "SWFFG.Crew.Roles.Gunner.Title" },
+          classes: ["starwarsffg-dialog", "themed", "theme-light"],
+          content: `<p>${_loc("SWFFG.Crew.Roles.Gunner.Description")}</p>`,
+          buttons: weapons,
+          render: (event, dialog) => {
+            raw_weapons.forEach((weapon, i) => {
+              const image = new Image();
+              image.src = weapon.img;
+              image.style.cssText = "max-width: 24px; max-height: 24px";
+              dialog.element.querySelector(`button[data-action="weapon ${i}"]`).prepend(image);
+            });
           },
-        ).render(true);
+        });
       } else {
         // update the pool with actor information
         pool = get_dice_pool(crew_id, role_info[0].role_skill, pool);
@@ -1387,7 +1401,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         await DiceHelpers.displayRollDialog(
           crewSheet,
           pool,
-          `${game.i18n.localize("SWFFG.Rolling")} ${role_info[0].role_skill}`,
+          `${_loc("SWFFG.Rolling")} ${role_info[0].role_skill}`,
           `${role_info[0].role_skill}`,
           card_data
         );
@@ -1403,7 +1417,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const weapon = ship.items.get(weaponId);
       // validate the weapon still exists
       if (!weapon) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Weapon.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Weapon.Removed", { localize: true });
         return;
       }
       const weaponSkill = weapon.system.skill.value;
@@ -1421,26 +1435,32 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       } else if (crewGunners.length > 1) {
         // create a dialog to ask the user which crew member should use the weapon
         // build the dialog to select which gunner to use
-        const crewMembers = {};
+        const crewMembers = [];
         for (let i = 0; i < crewGunners.length; i++) {
-          const actor = game.actors.get(crewGunners[i].actor_id);
-          const img = actor?.img ? actor.img : "icons/svg/mystery-man.svg";
-          crewMembers['crew ' + i] = {
-            icon: `<img src="${img}" style="max-width: 24px; max-height: 24px">`,
+          crewMembers.push({
+            action: "crew " + i,
             label: crewGunners[i].actor_name,
-            callback: async (html) => {
+            callback: async () => {
               await this.vehicleCrewGunneryRoll(weapon, weaponSkill, crewGunners[i]);
             }
-          }
+          });
         }
         // actually show the dialog
-        await new Dialog(
-          {
-            title: game.i18n.localize("SWFFG.Crew.Roles.Weapon.Title"),
-            content: `<p>${game.i18n.localize("SWFFG.Crew.Roles.Weapon.Description")}</p>`,
-            buttons: crewMembers,
+        DialogV2.wait({
+          position: { width: 400 },
+          window: { title: "SWFFG.Crew.Roles.Weapon.Title" },
+          classes: ["starwarsffg-dialog", "themed", "theme-light"],
+          content: `<p>${_loc("SWFFG.Crew.Roles.Weapon.Description")}</p>`,
+          buttons: crewMembers,
+          render: (event, dialog) => {
+            crewGunners.forEach((crew, i) => {
+              const image = new Image();
+              image.src = game.actors.get(crew.actor_id)?.img ?? "icons/svg/mystery-man.svg";
+              image.style.cssText = "max-width: 24px; max-height: 24px";
+              dialog.element.querySelector(`button[data-action="crew ${i}"]`).prepend(image);
+            });
           },
-        ).render(true);
+        });
       } else {
         await this.vehicleCrewGunneryRoll(weapon, weaponSkill, crewGunners[0]);
       }

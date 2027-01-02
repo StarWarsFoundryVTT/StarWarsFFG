@@ -85,7 +85,7 @@ export async function setSlotInitiative(
   page: Page, slot: Locator, initiative: number,
 ): Promise<void> {
   await chooseSlotMenuEntry(page, slot, SLOT_MENU.updateInitiative);
-  const dialog = page.locator('.window-app.dialog').last();
+  const dialog = page.locator('dialog.dialog').last();
   await dialog.locator('#initiative').fill(String(initiative));
   await answerDialog(page, 'submit');
 }
@@ -109,7 +109,7 @@ export async function addSlot(
   await addSlotControl(page).click();
 
   // Scoped to the dialog: it names its fields by id, and nothing keeps those unique on the page.
-  const dialog = page.locator('.window-app.dialog').last();
+  const dialog = page.locator('dialog.dialog').last();
   await dialog.locator('#initiative').fill(String(initiative));
   await dialog.locator(`#${radio}`).check();
   await answerDialog(page, 'submit');

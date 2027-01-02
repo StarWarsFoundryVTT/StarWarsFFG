@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Use DialogV2 for combat and crew choices.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped

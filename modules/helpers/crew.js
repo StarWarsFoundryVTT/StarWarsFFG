@@ -2,6 +2,9 @@ import {get_dice_pool} from "./dice-helpers.js";
 import {DicePoolFFG} from "../dice/pool.js";
 import DiceHelpers from "../helpers/dice-helpers.js";
 
+const { DialogV2 } = foundry.applications.api;
+const { renderTemplate } = foundry.applications.handlebars;
+
 /**
  * Capture a drag-and-drop event (used to capture adding crew members via a flag)
  * @param args - actor receiving the event, actor being dropped onto the recipient, ID of the actor being dropped on
@@ -87,7 +90,7 @@ export async function change_role(vehicle_actor, crew_member, old_crew_role, new
 
     if (flag_data.filter(i => i.actor_id === crew_member && i.role === new_crew_role).length > 0) {
       CONFIG.logger.debug("Crew member already has same role, aborting");
-      ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Duplicate"));
+      ui.notifications.warn("SWFFG.Crew.Role.Duplicate", { localize: true });
       return;
     }
 
@@ -155,7 +158,7 @@ export function build_crew_roll(vehicle, crew_id, crew_role) {
   const crew_member = game.actors.get(crew_id);
   const vehicle_actor = game.actors.get(vehicle);
   if (crew_member === undefined) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Actor.Removed"));
+    ui.notifications.warn("SWFFG.Crew.Actor.Removed", { localize: true });
     deregister_crew(vehicle_actor, crew_id, crew_role);
     return false;
   }
@@ -170,12 +173,12 @@ export function build_crew_roll(vehicle, crew_id, crew_role) {
   const role_info = registeredRoles.filter(i => i.role_name === crew_role);
   // validate the role still exists in our settings
   if (role_info.length === 0) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Removed"));
+    ui.notifications.warn("SWFFG.Crew.Role.Removed", { localize: true });
     return false;
   }
   // validate that it's a valid role
   if (role_info[0].role_skill === undefined) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Invalid"));
+    ui.notifications.warn("SWFFG.Crew.Role.Invalid", { localize: true });
     return false;
   }
   // check if the pool uses handling
@@ -258,7 +261,7 @@ export async function handlePilotCheck(vehicle, pilot_id) {
   await DiceHelpers.displayRollDialog(
     crewSheet,
     pool,
-    `${game.i18n.localize("SWFFG.Rolling")} ${skill}`,
+    `${_loc("SWFFG.Rolling")} ${skill}`,
     skill,
     card_data
   );
@@ -272,7 +275,7 @@ export async function selectRoles(vehicle, crew_member_id) {
   const crewMemberRoles = vehicleRoles.filter(role => role.actor_id === crew_member_id);
   const rolesInUse = crewMemberRoles.map(role => role.role);
 
-  const content = await foundry.applications.handlebars.renderTemplate(
+  const content = await renderTemplate(
     "systems/starwarsffg/templates/dialogs/ffg-crew-change.html",
     {
       actor: crew_member,
@@ -281,19 +284,20 @@ export async function selectRoles(vehicle, crew_member_id) {
     }
   );
 
-  new Dialog(
-    {
-      title: game.i18n.localize("SWFFG.Crew.Title"),
-      content: content,
-      buttons: {
-        confirm: {
-          label: 'Update Roles',
-          callback: async (html) => {
-            const newRoles = html.find('[name="select-many-things"]').val();
-            await updateRoles(vehicle, crew_member_id, newRoles);
-          }
+  new DialogV2({
+    position: { width: 400 },
+    window: { title: "SWFFG.Crew.Title" },
+    classes: ["starwarsffg-dialog", "themed", "theme-light"],
+    content,
+    buttons: [
+      {
+        action: "confirm",
+        label: "SWFFG.Crew.Role.Update",
+        callback: async (event, button) => {
+          const newRoles = button.form.querySelector("multi-select").value;
+          await updateRoles(vehicle, crew_member_id, newRoles);
         }
       }
-    },
-  ).render(true);
+    ]
+  }).render({ force: true });
 }
