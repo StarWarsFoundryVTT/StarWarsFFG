@@ -18,9 +18,9 @@
         {{#each data.selected.obligations as |obligation|}}
           <tr>
             <td>
-              <i class="fas fa-trash obligation-control obligation-refund" data-name="{{ obligation.name }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tables.buttons.obligation.deselect" }}" data-action="deselect" data-index="{{@index}}"></i>
-              <i class="fas fa-edit obligation-control obligation-edit control-active" data-name="{{ obligation.name }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tables.buttons.obligation.modify" }}" data-action="edit" data-index="{{@index}}"></i>
-              <i class="fas fa-save obligation-control obligation-save control-inactive" data-name="{{ obligation.name }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tables.buttons.obligation.save" }}" data-action="save" data-index="{{@index}}"></i>
+              <i class="fas fa-trash obligation-control obligation-refund" data-name="{{ obligation.name }}" data-tooltip="SWFFG.CharacterCreator.tables.buttons.obligation.deselect" data-action="deselect" data-index="{{@index}}"></i>
+              <i class="fas fa-edit obligation-control obligation-edit control-active" data-name="{{ obligation.name }}" data-tooltip="SWFFG.CharacterCreator.tables.buttons.obligation.modify" data-action="edit" data-index="{{@index}}"></i>
+              <i class="fas fa-save obligation-control obligation-save control-inactive" data-name="{{ obligation.name }}" data-tooltip="SWFFG.CharacterCreator.tables.buttons.obligation.save" data-action="save" data-index="{{@index}}"></i>
             </td>
             <td>{{ obligation.system.type }}</td>
             <td>{{ obligation.name }}</td>
@@ -42,7 +42,7 @@
         <tbody>
         {{#each availableObligations as |obligation|}}
           <tr>
-            <td><i class="fa-solid fa-cart-shopping obligation-spend" data-source="{{ obligation.uuid }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tables.buttons.obligation.select" }}"></i></td>
+            <td><i class="fa-solid fa-cart-shopping obligation-spend" data-source="{{ obligation.uuid }}" data-tooltip="SWFFG.CharacterCreator.tables.buttons.obligation.select"></i></td>
             <td>
               {{ obligation.system.type }}
             </td>

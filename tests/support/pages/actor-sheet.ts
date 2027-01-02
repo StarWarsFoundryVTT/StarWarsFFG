@@ -7,7 +7,7 @@ import { expect, type Page } from '@playwright/test';
 /** Open an actor's sheet and switch to the tab holding the skill table. */
 async function showSkills(page: Page, actorName: string) {
   const sheet = page.locator('.sheet', { has: page.locator(`text=${actorName}`) }).last();
-  const tab = sheet.getByTitle('Characteristics');
+  const tab = sheet.locator('.sheet-tabs [data-tab="characteristics"]');
   if (await tab.isVisible().catch(() => false)) await tab.click();
   return sheet;
 }
@@ -56,8 +56,8 @@ const STAT_INPUT: Record<string, string> = {
 
 /** Stats that only render once a particular tab is showing. */
 const STAT_TAB: Record<string, string> = {
-  'Encumbrance': 'Gear & Equipment',
-  'EncumbranceMax': 'Gear & Equipment',
+  'Encumbrance': 'items',
+  'EncumbranceMax': 'items',
 };
 
 /**
@@ -75,9 +75,9 @@ export async function sheetStat(
 
   const sheet = page.locator('.sheet', { has: page.locator(`text=${actorName}`) }).last();
 
-  const tabTitle = STAT_TAB[stat];
-  if (tabTitle) {
-    const tab = sheet.getByTitle(tabTitle);
+  const tabId = STAT_TAB[stat];
+  if (tabId) {
+    const tab = sheet.locator(`.sheet-tabs [data-tab="${tabId}"]`);
     if (await tab.isVisible().catch(() => false)) await tab.click();
   }
 

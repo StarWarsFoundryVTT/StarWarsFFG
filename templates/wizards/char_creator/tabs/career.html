@@ -29,7 +29,7 @@
       <tbody>
       {{#each availableCareers as |career|}}
         <tr>
-          <td><i class="fa-solid fa-cart-shopping career-spend" data-source="{{ career.uuid }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.buttons.career.select" }}"></i></td>
+          <td><i class="fa-solid fa-cart-shopping career-spend" data-source="{{ career.uuid }}" data-tooltip="SWFFG.CharacterCreator.buttons.career.select"></i></td>
           <td>
             {{#if career.pill}}
               {{{ career.pill }}}
@@ -84,7 +84,7 @@
       <tbody>
       {{#each filteredSpecializations as |specialization|}}
         <tr>
-          <td><i class="fa-solid fa-cart-shopping specialization-spend" data-source="{{ specialization.uuid }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.buttons.specialization.select" }}"></i></td>
+          <td><i class="fa-solid fa-cart-shopping specialization-spend" data-source="{{ specialization.uuid }}" data-tooltip="SWFFG.CharacterCreator.buttons.specialization.select"></i></td>
           <td>
             {{#if specialization.pill}}
               {{{ specialization.pill }}}

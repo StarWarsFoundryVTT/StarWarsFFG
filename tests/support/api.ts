@@ -2374,7 +2374,7 @@ export async function readCardStats(page: Page): Promise<{ title: string; value:
     const holder = document.createElement('div');
     holder.innerHTML = content;
     return [...holder.querySelectorAll('.basic-stats .stat')].map((stat) => ({
-      title: String(stat.getAttribute('title') ?? ''),
+      title: game.i18n.localize(stat.getAttribute('data-tooltip') ?? ''),
       value: String(stat.textContent ?? '').trim(),
     }));
   }, content);

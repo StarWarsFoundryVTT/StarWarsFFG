@@ -14,7 +14,7 @@
       <tbody>
       {{#each data.purchases.credits as |purchase| }}
       <tr>
-        <td><i class="fas fa-trash credit-refund" data-name="{{ purchase.item.name }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tooltips.purchases.cancel" }}"></i></td>
+        <td><i class="fas fa-trash credit-refund" data-name="{{ purchase.item.name }}" data-tooltip="SWFFG.CharacterCreator.tooltips.purchases.cancel"></i></td>
         <td>
           <img src="{{ item.img }}"/>
           {{#if purchase.item.pill}}
@@ -53,7 +53,7 @@
         {{#each items as |item| }}
         <tr>
           <td>{{ item.type }}</td>
-          <td><i class="fa-solid fa-cart-shopping credit-spend" data-source="{{ item.uuid }}" data-type="{{ item.type }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tables.buttons.purchase" }}"></i></td>
+          <td><i class="fa-solid fa-cart-shopping credit-spend" data-source="{{ item.uuid }}" data-type="{{ item.type }}" data-tooltip="SWFFG.CharacterCreator.tables.buttons.purchase"></i></td>
           <td>
             <img src="{{ item.img }}"/>
             {{#if item.pill}}

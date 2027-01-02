@@ -10,7 +10,7 @@
       <tr>
         <td class="skilltheme">{{theme.name}}</td>
         <td class="skillactive">{{#if theme.isactive}}<i class="fas fa-check-circle"></i>{{else}}<i class="fas fa-times-circle"></i>{{/if}}</td>
-        <td><i class="fas fa-download" title="{{localize 'SWFFG.SkillDownload'}}" data-id="{{theme.name}}"></i></td>
+        <td><i class="fas fa-download" data-tooltip="SWFFG.SkillDownload" data-id="{{theme.name}}"></i></td>
       </tr>
       {{/each}}
     </table>

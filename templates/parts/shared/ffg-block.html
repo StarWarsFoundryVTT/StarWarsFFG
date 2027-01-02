@@ -6,7 +6,7 @@
         <a class="{{headerclass}}" {{{headerattributes}}}>{{localize title}}</a>
         {{else}} {{localize title}}{{/if}}
         {{#if tooltip}}
-        <i class="fa-regular fa-circle-question block-title-tooltip" data-tooltip="{{localize tooltip}}" data-tooltip-direction="DOWN"></i>
+        <i class="fa-regular fa-circle-question block-title-tooltip" data-tooltip="{{tooltip}}" data-tooltip-direction="DOWN"></i>
         {{/if}}
       </div>
       <div class="block-attribute">
@@ -50,7 +50,7 @@
               {{/if}}
                 {{ entry.date }}: {{ entry.action }} <b>{{ entry.description }}</b> for {{ entry.xp.cost }} xp ({{ entry.xp.available }} available, {{ entry.xp.total }} total)
                 {{#if (eq entry.id undefined) }}{{ else }}{{#if (or (eq entry.action "purchased") (eq entry.action "adjusted")) }}
-                  <a class="xp refund" title="Refund Purchase" data-id="{{ entry.id }}">
+                  <a class="xp refund" data-tooltip="Refund Purchase" data-id="{{ entry.id }}">
                     <i class="fa-solid fa-rotate-left"></i>
                   </a>
                 {{/if}}{{/if}}

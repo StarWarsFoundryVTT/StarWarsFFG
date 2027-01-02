@@ -1,11 +1,11 @@
 <form autocomplete="off" onsubmit="event.preventDefault();">
   <div class="swffg-destiny-container">
-    <div class="swffg-destiny {{#if isGM}}swffg-groupmanager{{/if}}" title="{{localize 'SWFFG.DestinyTrackerHint'}}">
+    <div class="swffg-destiny {{#if isGM}}swffg-groupmanager{{/if}}" data-tooltip="SWFFG.DestinyTrackerHint">
       {{#if isGM}}
       <section id="destinyMenu" class="group-manager">
         <div class="dropdown-content">
           {{#each menu as |item id|}}
-          <a href="#" data-value="{{id}}" title="{{item.name}}">{{{item.icon}}}</a>
+          <a href="#" data-value="{{id}}" data-tooltip="{{item.name}}">{{{item.icon}}}</a>
           {{/each}}
         </div>
       </section>
