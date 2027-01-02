@@ -4,6 +4,7 @@ import {
   setTable, staleness, triggeredActor,
 } from "./helpers/motivation-triggers.js";
 
+const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
 const { expandObject, mergeObject, randomID } = foundry.utils;
 
@@ -309,63 +310,70 @@ export class GroupManager extends FormApplication {
       id,
     });
 
-    new Dialog({
-      title: description,
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: description },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
       content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: _loc("SWFFG.GrantXP"),
-          callback: async () => {
-            const container = document.getElementById(id);
-            const amount = container.querySelector('input[name="amount"]');
-            const note = container.querySelector('input[name="note"]').value;
-            await ActorHelpers.adjustXP(character, Number(amount.value), note, "both", "GM");
-            ui.notifications.info(`Granted ${amount.value} XP to ${character.name}.`);
+      buttons: [
+        {
+          action: "one",
+          icon: "fas fa-check",
+          label: "SWFFG.GrantXP",
+          callback: async (event, button) => {
+
+            const amount = button.form.elements.amount.value;
+            const note = button.form.elements.note.value;
+            await ActorHelpers.adjustXP(character, Number(amount), note, "both", "GM");
+            ui.notifications.info(`Granted ${amount} XP to ${character.name}.`);
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: _loc("SWFFG.Cancel"),
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-    }).render(true);
+      ],
+    }).render({ force: true });
   }
 
   async _bulkXP(characters) {
     const id = randomID();
-    const description = _loc("SWFFG.GrantXPToAllCharacters");
+    const description = "SWFFG.GrantXPToAllCharacters";
     const content = await renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
       id,
     });
 
-    new Dialog({
-      title: description,
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: description },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
       content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: _loc("SWFFG.GrantXP"),
-          callback: async () => {
-            const container = document.getElementById(id);
-            const amount = container.querySelector('input[name="amount"]');
-            const note = container.querySelector('input[name="note"]').value;
+      buttons: [
+        {
+          action: "one",
+          icon: "fas fa-check",
+          label: "SWFFG.GrantXP",
+          callback: async (event, button) => {
+            const amount = button.form.elements.amount.value;
+            const note = button.form.elements.note.value;
             for (const c of characters) {
               const character = game.actors.get(c);
               if (character?.type !== "character") {
                 continue;
               }
-              await ActorHelpers.adjustXP(character, Number(amount.value), note, "both", "GM");
-              ui.notifications.info(`Granted ${amount.value} XP to ${character.name}.`);
+              await ActorHelpers.adjustXP(character, Number(amount), note, "both", "GM");
+              ui.notifications.info(`Granted ${amount} XP to ${character.name}.`);
             }
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: _loc("SWFFG.Cancel"),
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-    }).render(true);
+      ],
+    }).render({ force: true });
   }
 }
 

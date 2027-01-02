@@ -109,10 +109,11 @@ test('#2176 adjusting only available XP leaves total XP alone', async ({ world, 
 
   await sheet.getByTitle('XP log').click();
   await sheet.locator('.xp-adjustment').click();
-  const dialog = page.locator('.window-app.dialog').last();
-  await dialog.locator('#adjustAmount').fill('-20');
-  await dialog.locator('#adjustTarget').selectOption('available');
-  await api.answerDialog(page, 'one');
+  const dialog = page.locator('dialog.dialog').last();
+  await dialog.locator('[name="adjustAmount"]').fill('-20');
+  await dialog.locator('[name="adjustTarget"]').selectOption('available');
+  await dialog.locator('[data-action="one"]').click();
+  await dialog.waitFor({ state: 'hidden' });
 
   const xp = await consumers.xp(ctx);
   expect(xp?.available, 'available XP drops by the adjustment').toBe(100 - 20);

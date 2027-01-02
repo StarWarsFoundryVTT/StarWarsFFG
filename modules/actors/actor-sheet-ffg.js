@@ -24,6 +24,7 @@ import {DicePoolFFG} from "../dice/pool.js";
 import {get_dice_pool} from "../helpers/dice-helpers.js";
 import {itemPillHover} from "../swffg-main.js";
 
+const { DialogV2 } = foundry.applications.api;
 const { renderTemplate } = foundry.applications.handlebars;
 const { debounce, deepClone, mergeObject, performIntegerSort, randomID } = foundry.utils;
 
@@ -118,41 +119,40 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       if (this.actor.type === "character" && ["talent", "specialization", "signatureability", "forcepower"].includes(itemData.type)) {
         const cost = await this.calcPurchasePrice(itemData);
         const availableXP = this.actor.system.experience.available;
-          new Dialog(
-            {
-              title: game.i18n.format("SWFFG.DragDrop.Title", {cost: cost, talent: itemData.name}),
-              buttons: {
-                purchase: {
-                  icon: '<i class="fas fa-hourglass"></i>',
-                  label: (cost <= availableXP) ? game.i18n.localize("SWFFG.DragDrop.PurchaseItem") : game.i18n.localize("SWFFG.DragDrop.UnableToPurchase"),
-                  disabled: (cost <= availableXP) ? false : true,
-                  callback: async (that) => {
-                    if (!this.actor.verifyEditModeIsNotEnabled()) return false;
-                    const description = `${_loc("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`;
-                    return ActorHelpers.purchase(this.actor, cost, description, () => this._onDropItemCreate(itemData));
-                  },
-                },
-                grant: {
-                  icon: '<i class="fas fa-recycle"></i>',
-                  label: game.i18n.localize("SWFFG.DragDrop.GrantItem"),
-                  callback: async (that) => {
-                    const messageData = {
-                      speaker: `${this.actor.name}`,
-                      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-                      content: `${this.actor.name} granted ${itemData.type} ${itemData.name} for free`,
-                      whisper: ChatMessage.getWhisperRecipients("GM"),
-                    }
-
-                    ChatMessage.create(messageData);
-                    return this._onDropItemCreate(itemData);
-                  }
+          new DialogV2({
+            position: { width: 400 },
+            window: { title: _loc("SWFFG.DragDrop.Title", {cost: cost, talent: itemData.name}) },
+            classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+            buttons: [
+              {
+                action: "purchase",
+                icon: "fas fa-hourglass",
+                label: cost <= availableXP ? "SWFFG.DragDrop.PurchaseItem" : "SWFFG.DragDrop.UnableToPurchase",
+                disabled: (cost <= availableXP) ? false : true,
+                callback: async () => {
+                  if (!this.actor.verifyEditModeIsNotEnabled()) return false;
+                  const description = `${_loc("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`;
+                  return ActorHelpers.purchase(this.actor, cost, description, () => this._onDropItemCreate(itemData));
                 },
               },
-            },
-          {
-            classes: ["dialog", "starwarsffg"],
-          }
-        ).render(true);
+              {
+                action: "grant",
+                icon: "fas fa-recycle",
+                label: "SWFFG.DragDrop.GrantItem",
+                callback: async () => {
+                  const messageData = {
+                    speaker: `${this.actor.name}`,
+                    style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+                    content: `${this.actor.name} granted ${itemData.type} ${itemData.name} for free`,
+                    whisper: ChatMessage.getWhisperRecipients("GM"),
+                  }
+
+                  ChatMessage.create(messageData);
+                  return this._onDropItemCreate(itemData);
+                }
+              },
+            ],
+          }).render({ force: true });
         return false;
       }
 
@@ -1890,31 +1890,30 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
-    const dialog = new Dialog(
-      {
-        title: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle"),
-        content: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
-        buttons: {
-          done: {
-            icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
-            callback: async (that) => {
-              if(!this.actor.verifyEditModeIsNotEnabled()) return;
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: "SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle" },
+      classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+      content: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
+      buttons: [
+        {
+          action: "done",
+          icon: "fa-regular fa-circle-up",
+          label: "SWFFG.Actors.Sheets.Purchase.ConfirmPurchase",
+          callback: async () => {
+            if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
-              const id = await this._spendXp(`system.skills.${skill}.rank`, 1, cost);
-              await xpLogSpend(game.actors.get(this.object.id), `skill rank ${skill} ${curRank} --> ${curRank + 1}`, cost, availableXP - cost, totalXP, id);
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-cancel"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            const id = await this._spendXp(`system.skills.${skill}.rank`, 1, cost);
+            await xpLogSpend(game.actors.get(this.object.id), `skill rank ${skill} ${curRank} --> ${curRank + 1}`, cost, availableXP - cost, totalXP, id);
           },
         },
-      },
-      {
-        classes: ["dialog", "starwarsffg"],
-      }
-    ).render(true);
+        {
+          action: "cancel",
+          icon: "fas fa-cancel",
+          label: "SWFFG.Actors.Sheets.Purchase.CancelPurchase",
+        },
+      ],
+    }).render({ force: true });
   }
 
   /**
@@ -1966,55 +1965,54 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     CONFIG.logger.debug(`refunding ${mode} for ${purchaseId}`);
     const purchasedEffect = this.object.getEmbeddedCollection("ActiveEffect").find(ae => ae.name.includes(purchaseId));
     if (purchasedEffect) {
-      const dialog = new Dialog(
-        {
-          title: game.i18n.localize("SWFFG.Actors.Sheets.Refund.DialogTitle"),
-          content: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Text"),
-          buttons: {
-            done: {
-              icon: '<i class="fa-solid fa-check"></i>',
-              label: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Confirm"),
-              callback: async (that) => {
-                if(!this.actor.verifyEditModeIsNotEnabled()) return;
+      new DialogV2({
+        position: { width: 400 },
+        window: { title: "SWFFG.Actors.Sheets.Refund.DialogTitle" },
+        classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+        content: _loc("SWFFG.Actors.Sheets.Refund.Text"),
+        buttons: [
+          {
+            action: "done",
+            icon: "fa-solid fa-check",
+            label: "SWFFG.Actors.Sheets.Refund.Confirm",
+            callback: async () => {
+              if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
-                await this.object.deleteEmbeddedDocuments("ActiveEffect", [purchasedEffect.id]);
-                CONFIG.logger.debug("deleted AE, updating log");
-                let logEntries = this.object.getFlag("starwarsffg", "xpLog") || [];
-                let cost = 0;
-                let description = 'unknown';
-                for (const entry of logEntries) {
-                  if (entry.id === purchaseId) {
-                    cost = entry.xp.cost;
-                    description = entry.description;
-                    entry.id = undefined;  // denotes that there is no an AE for the purchase
-                  }
+              await this.object.deleteEmbeddedDocuments("ActiveEffect", [purchasedEffect.id]);
+              CONFIG.logger.debug("deleted AE, updating log");
+              const logEntries = this.object.getFlag("starwarsffg", "xpLog") || [];
+              let cost = 0;
+              let description = 'unknown';
+              for (const entry of logEntries) {
+                if (entry.id === purchaseId) {
+                  cost = entry.xp.cost;
+                  description = entry.description;
+                  entry.id = undefined;  // denotes that there is no an AE for the purchase
                 }
-                const date = new Date().toISOString().slice(0, 10);
-                logEntries.unshift({
-                  action: 'refunded',
-                  id: undefined,
-                  xp: {
-                    cost: cost,
-                    available: this.object.system.experience.available,
-                    total: this.object.system.experience.total,
-                  },
-                  date: date,
-                  description: description,
-                });
-                await this.object.setFlag("starwarsffg", "xpLog", logEntries);
-                CONFIG.logger.debug(`completed refund for ${purchaseId}!`);
-              },
-            },
-            cancel: {
-              icon: '<i class="fas fa-cancel"></i>',
-              label: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Cancel"),
+              }
+              const date = new Date().toISOString().slice(0, 10);
+              logEntries.unshift({
+                action: 'refunded',
+                id: undefined,
+                xp: {
+                  cost: cost,
+                  available: this.object.system.experience.available,
+                  total: this.object.system.experience.total,
+                },
+                date: date,
+                description: description,
+              });
+              await this.object.setFlag("starwarsffg", "xpLog", logEntries);
+              CONFIG.logger.debug(`completed refund for ${purchaseId}!`);
             },
           },
-        },
-        {
-          classes: ["dialog", "starwarsffg"],
-        }
-      ).render(true);
+          {
+            action: "cancel",
+            icon: "fas fa-cancel",
+            label: "SWFFG.Actors.Sheets.Refund.Cancel",
+          },
+        ],
+      }).render({ force: true });
     } else {
       CONFIG.logger.warn(`Could not locate purchase with ID ${purchaseId}`);
     }
@@ -2535,62 +2533,64 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       return;
     }
 
-    const dialog = new Dialog(
-    {
-        title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
-        content: content,
-        buttons: {
-          done: {
-            icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
-            callback: async (that) => {
-              if(!this.actor.verifyEditModeIsNotEnabled()) return;
+    DialogV2.wait({
+      position: { width: 400 },
+      window: { title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}) },
+      classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+      content,
+      buttons: [
+        {
+          action: "done",
+          icon: "fa-regular fa-circle-up",
+          label: "SWFFG.Actors.Sheets.Purchase.ConfirmPurchase",
+          callback: async (event, button) => {
+            if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
-              const cost = $("#ffgPurchase option:selected", that).data("cost");
-              const selected_id = $("#ffgPurchase option:selected", that).data("id");
-              const selected_source = $("#ffgPurchase option:selected", that).data("source");
-              if (!Number.isFinite(cost)) return;
-              let purchasedItem = game.items.get(selected_id);
-              if (!purchasedItem) {
-                purchasedItem = await fromUuid(selected_source);
+            const selected = button.form.elements.purchase.selectedOptions[0];
+            if (!selected?.dataset.source && !selected?.dataset.id) return;
+            const cost = Number(selected.dataset.cost);
+            const selected_id = selected.dataset.id;
+            const selected_source = selected.dataset.source;
+            if (!Number.isFinite(cost)) return;
+            let purchasedItem = game.items.get(selected_id);
+            if (!purchasedItem) {
+              purchasedItem = await fromUuid(selected_source);
+            }
+            if (purchasedItem.type === "forcepower") {
+              const currentForceRating = parseInt(this.actor.system.stats.forcePool.max);
+              const requiredForceRating = parseInt(purchasedItem.system.required_force_rating);
+              if (currentForceRating < requiredForceRating) {
+                ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", { format: {forceRating: currentForceRating, requiredForceRating: requiredForceRating} });
+                return;
               }
-              if (purchasedItem.type === "forcepower") {
-                const currentForceRating = parseInt(this.actor.system.stats.forcePool.max);
-                const requiredForceRating = parseInt(purchasedItem.system.required_force_rating);
-                if (currentForceRating < requiredForceRating) {
-                  ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", { format: {forceRating: currentForceRating, requiredForceRating: requiredForceRating} });
-                  return;
-                }
-              }
-              await ActorHelpers.purchase(this.actor, cost, `new ${action} ${purchasedItem.name}`, () =>
-                this.object.createEmbeddedDocuments("Item", [purchasedItem])
-              );
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-cancel"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            }
+            await ActorHelpers.purchase(this.actor, cost, `new ${action} ${purchasedItem.name}`, () =>
+              this.object.createEmbeddedDocuments("Item", [purchasedItem])
+            );
           },
         },
-        render: (html) => {
-          // hide options (and emptied groups) that don't match the search text
-          $("#ffgPurchaseSearch", html).on("input", (event) => {
-            const search = event.target.value.toLowerCase();
-            const select = $("#ffgPurchase", html)[0];
-            $("optgroup option", select).each((i, option) => {
-              option.hidden = !option.text.toLowerCase().includes(search);
-            });
-            $("optgroup", select).each((i, group) => {
-              group.hidden = !$("option:not([hidden])", group).length;
-            });
-            if (select.selectedOptions[0]?.hidden) select.selectedIndex = 0;
+        {
+          action: "cancel",
+          icon: "fas fa-cancel",
+          label: "SWFFG.Actors.Sheets.Purchase.CancelPurchase",
+        },
+      ],
+      render: (event, dialog) => {
+        const html = dialog.element;
+        // hide options (and emptied groups) that don't match the search text
+        $("#ffgPurchaseSearch", html).on("input", (event) => {
+          const search = event.target.value.toLowerCase();
+          const select = $("#ffgPurchase", html)[0];
+          $("optgroup option", select).each((i, option) => {
+            option.hidden = !option.text.toLowerCase().includes(search);
           });
-        },
+          $("optgroup", select).each((i, group) => {
+            group.hidden = !$("option:not([hidden])", group).length;
+          });
+          if (select.selectedOptions[0]?.hidden) select.selectedIndex = 0;
+        });
       },
-      {
-        classes: ["dialog", "starwarsffg"],
-      }
-    ).render(true);
+    });
   }
 
   async _buyCharacteristicRank(characteristic) {
@@ -2610,32 +2610,31 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
-    const dialog = new Dialog(
-      {
-        title: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}),
-        content: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
-        buttons: {
-          done: {
-            icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
-            callback: async (that) => {
-              if(!this.actor.verifyEditModeIsNotEnabled()) return;
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}) },
+      classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+      content: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
+      buttons: [
+        {
+          action: "done",
+          icon: "fa-regular fa-circle-up",
+          label: "SWFFG.Actors.Sheets.Purchase.ConfirmPurchase",
+          callback: async () => {
+            if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
-              const statusId = await this._spendXp(`system.characteristics.${characteristic}.value`, 1, cost);
-              await xpLogSpend(game.actors.get(this.object.id), `characteristic ${characteristic} level ${characteristicValue} --> ${characteristicValue + 1}`, cost, availableXP - cost, totalXP, statusId);
-              await this.render(true);
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-cancel"></i>',
-            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            const statusId = await this._spendXp(`system.characteristics.${characteristic}.value`, 1, cost);
+            await xpLogSpend(game.actors.get(this.object.id), `characteristic ${characteristic} level ${characteristicValue} --> ${characteristicValue + 1}`, cost, availableXP - cost, totalXP, statusId);
+            await this.render(true);
           },
         },
-      },
-      {
-        classes: ["dialog", "starwarsffg"],
-      }
-    ).render(true);
+        {
+          action: "cancel",
+          icon: "fas fa-cancel",
+          label: "SWFFG.Actors.Sheets.Purchase.CancelPurchase",
+        },
+      ],
+    }).render({ force: true });
   }
 
   /**
@@ -2661,41 +2660,45 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     event.preventDefault();
     event.stopPropagation();
 
+    const dialogId = randomID();
     const content = `
-    <label for="adjustAmount">${_loc("SWFFG.XP.Adjust.Window.Amount")}</label>
-    <input type="number" id="adjustAmount" name="adjustAmount" value="0" />
-    <label for="adjustReason">${_loc("SWFFG.XP.Adjust.Window.Reason")}</label>
-    <input type="text" id="adjustReason" name="adjustReason" value="${_loc("SWFFG.XP.Adjust.Window.Default")}" />
-    <label for="adjustTarget">${_loc("SWFFG.XP.Adjust.Window.ApplyTo")}</label>
-    <select id="adjustTarget" name="adjustTarget">
+    <label for="adjustAmount-${dialogId}">${_loc("SWFFG.XP.Adjust.Window.Amount")}</label>
+    <input type="number" id="adjustAmount-${dialogId}" name="adjustAmount" value="0" />
+    <label for="adjustReason-${dialogId}">${_loc("SWFFG.XP.Adjust.Window.Reason")}</label>
+    <input type="text" id="adjustReason-${dialogId}" name="adjustReason" value="${_loc("SWFFG.XP.Adjust.Window.Default")}" />
+    <label for="adjustTarget-${dialogId}">${_loc("SWFFG.XP.Adjust.Window.ApplyTo")}</label>
+    <select id="adjustTarget-${dialogId}" name="adjustTarget">
       <option value="both">${_loc("SWFFG.XP.Adjust.Window.ApplyBoth")}</option>
       <option value="available">${_loc("SWFFG.XP.Adjust.Window.ApplyAvailable")}</option>
       <option value="total">${_loc("SWFFG.XP.Adjust.Window.ApplyTotal")}</option>
     </select>
     `;
 
-    let d = new Dialog({
-      title: _loc("SWFFG.XP.Adjust.Window.Title"),
-      content: content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: _loc("SWFFG.XP.Adjust.Confirm"),
-          callback: async () => {
-            const adjustAmount = parseInt($("#adjustAmount").val());
-            const adjustReason = deepClone($("#adjustReason").val());
-            const adjustTarget = $("#adjustTarget").val();
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: "SWFFG.XP.Adjust.Window.Title" },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
+      content,
+      buttons: [
+        {
+          action: "one",
+          default: true,
+          icon: "fas fa-check",
+          label: "SWFFG.XP.Adjust.Confirm",
+          callback: async (event, button) => {
+            const adjustAmount = parseInt(button.form.elements.adjustAmount.value);
+            const adjustReason = button.form.elements.adjustReason.value;
+            const adjustTarget = button.form.elements.adjustTarget.value;
             await ActorHelpers.adjustXP(this.actor, adjustAmount, adjustReason, adjustTarget);
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: "Cancel",
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-      default: "one",
-    });
-    d.render(true);
+      ],
+    }).render({ force: true });
   }
 
   async _xpExport(event) {
@@ -2723,22 +2726,27 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     event.stopPropagation();
 
     const content = `
-    <label for="adjustAmount">${game.i18n.localize("SWFFG.XP.Import.Title")}</label>
+    <label for="xpLogFile">${_loc("SWFFG.XP.Import.Title")}</label>
     <div>
       <input type="file" name="xpLogFile" id="xpLogFile" accept=".txt" />
     </div>
     `;
 
-    let d = new Dialog({
-      title: game.i18n.localize("SWFFG.XP.Import.Title"),
-      content: content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.XP.Import.Title"),
-          callback: async () => {
-            const fileElement = $("#xpLogFile");
-            const file = fileElement[0].files?.[0];
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: "SWFFG.XP.Import.Title" },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
+      content,
+      buttons: [
+        {
+          action: "one",
+          default: true,
+          icon: "fas fa-check",
+          label: "SWFFG.XP.Import.Title",
+          callback: async (event, button) => {
+            const fileElement = button.form.elements.xpLogFile;
+            const file = fileElement.files?.[0];
+            if (!file) return;
             const reader = new FileReader();
             reader.readAsText(file, 'UTF-8');
             reader.onload = async ({ target }) => {
@@ -2751,14 +2759,13 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
             }
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: "Cancel",
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-      default: "one",
-    });
-    d.render(true);
+      ],
+    }).render({ force: true });
   }
 
   debounceRender = debounce(
