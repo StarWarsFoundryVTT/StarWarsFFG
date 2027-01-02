@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Save item options in one update.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
