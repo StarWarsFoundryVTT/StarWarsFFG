@@ -128,30 +128,8 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                   disabled: (cost <= availableXP) ? false : true,
                   callback: async (that) => {
                     if (!this.actor.verifyEditModeIsNotEnabled()) return false;
-                    if (cost >= 0 && cost <= availableXP) {
-                      if (cost >= 0) {
-                        const AEState = await ActorHelpers.beginEditMode(this.actor, true);
-                        const updatedAvailableXP = this.actor.system.experience.available;
-                        await this.object.update({
-                          system: {
-                            experience: {
-                              available: updatedAvailableXP - cost,
-                            }
-                          }
-                        });
-                        await xpLogSpend(
-                          this.actor, `${game.i18n.localize("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`,
-                          cost,
-                          this.actor.system.experience.available,
-                          this.actor.system.experience.total
-                        );
-                        await ActorHelpers.endEditMode(this.actor, AEState, true);
-                        return this._onDropItemCreate(itemData);
-                      }
-                    } else {
-                      ui.notifications.warn(game.i18n.localize("SWFFG.DragDrop.NotEnoughXP"));
-                      return false;
-                    }
+                    const description = `${_loc("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`;
+                    return ActorHelpers.purchase(this.actor, cost, description, () => this._onDropItemCreate(itemData));
                   },
                 },
                 grant: {
@@ -577,7 +555,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     if (this.actor.type === "character") {
       contextMenuOptions.push(
         {
-          name: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SkillRank.ContextMenuText"),
+          name: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.ContextMenuText"),
           icon: '<i class="fa-regular fa-circle-up"></i>',
           callback: (li) => {
             if(!this.actor.verifyEditModeIsNotEnabled()) return false;
@@ -1909,17 +1887,17 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const cost = careerSkill ? (curRank + 1) * 5 : (curRank + 1) * 5 + 5;
 
     if (cost > availableXP) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -1929,7 +1907,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -2332,7 +2310,6 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const template = "systems/starwarsffg/templates/dialogs/ffg-confirm-purchase.html";
     let content;
     const availableXP = this.object.system.experience.available;
-    const totalXP = this.object.system.experience.total;
     let itemType;
     const groups = [];
     if (action === "specialization") {
@@ -2372,7 +2349,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const baseCost = (this.object.items.filter(i => i.type === "specialization").length + 1) * 10;
       const increasedCost = baseCost + 10;
       if (baseCost > availableXP) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
         return;
       } else if (increasedCost > availableXP) {
         outCareer = [];
@@ -2386,7 +2363,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const sources = game.settings.get("starwarsffg", "signatureAbilityCompendiums").split(",");
       const career = this.object.items.find(i => i.type === "career");
       if (!career) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CareerNotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.CareerNotSet", { localize: true });
         return;
       }
       const rawSelectableItems = career.system.signatureabilities;
@@ -2424,7 +2401,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       if (selectableItems.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SA.NotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.SA.NotSet", { localize: true });
         return;
       }
       // filter purchasable signature abilities to those where the required specialization upgrades have been purchased
@@ -2432,11 +2409,11 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const permittedSpecializations = Object.values(career.system.specializations).map(i => i.name);
       const matchingSpecializations = this.object.items.filter(i => i.type === "specialization" && permittedSpecializations.includes(i.name));
       if (matchingSpecializations.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Career.Specializations.NotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.Career.Specializations.NotSet", { localize: true });
         return;
       }
       // loop through signature abilities and build a map of required upgrades
-      let newSelectableItems = [];
+      const newSelectableItems = [];
       for (const selectableItem of selectableItems) {
         const fullItem = fromUuidSync(selectableItem.source);
         // check if any specializations match the required upgrades, discarding them if they do not
@@ -2458,7 +2435,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       if (newSelectableItems.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SA.NoMatch"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.SA.NoMatch", { localize: true });
         return;
       }
 
@@ -2521,7 +2498,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       worldItemsPack = sortDataBy(worldItemsPack, "name");
-      selectableItems.push({pack: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Talent.WorldItemsGroup"), items: worldItemsPack});
+      selectableItems.push({pack: _loc("SWFFG.Actors.Sheets.Purchase.Talent.WorldItemsGroup"), items: worldItemsPack});
 
       for (const source of sources) {
         const pack = game.packs.get(source);
@@ -2560,22 +2537,19 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     const dialog = new Dialog(
     {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
         content: content,
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
               const cost = $("#ffgPurchase option:selected", that).data("cost");
               const selected_id = $("#ffgPurchase option:selected", that).data("id");
               const selected_source = $("#ffgPurchase option:selected", that).data("source");
-              if (cost > availableXP) {
-                ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
-                return;
-              }
+              if (!Number.isFinite(cost)) return;
               let purchasedItem = game.items.get(selected_id);
               if (!purchasedItem) {
                 purchasedItem = await fromUuid(selected_source);
@@ -2584,28 +2558,18 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                 const currentForceRating = parseInt(this.actor.system.stats.forcePool.max);
                 const requiredForceRating = parseInt(purchasedItem.system.required_force_rating);
                 if (currentForceRating < requiredForceRating) {
-                  ui.notifications.warn(game.i18n.format("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", {forceRating: currentForceRating, requiredForceRating: requiredForceRating}));
+                  ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", { format: {forceRating: currentForceRating, requiredForceRating: requiredForceRating} });
                   return;
                 }
               }
-              await this.object.createEmbeddedDocuments("Item", [purchasedItem]);
-              const AEState = await ActorHelpers.beginEditMode(this.actor, true);
-              const updatedAvailableXP = this.actor.system.experience.available;
-              // this does not use _spendXp as it's granting items, which AEs cannot reasonably do
-              await this.object.update({
-                system: {
-                  experience: {
-                    available: updatedAvailableXP - cost,
-                  },
-                },
-              });
-              await xpLogSpend(game.actors.get(this.object.id), `new ${action} ${purchasedItem.name}`, cost, availableXP - cost, totalXP, undefined);
-              await ActorHelpers.endEditMode(this.actor, AEState, true);
+              await ActorHelpers.purchase(this.actor, cost, `new ${action} ${purchasedItem.name}`, () =>
+                this.object.createEmbeddedDocuments("Item", [purchasedItem])
+              );
             },
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
         render: (html) => {
@@ -2636,24 +2600,24 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const characteristicWithoutAEs =  this.object.toObject().system.characteristics[characteristic].value;
 
     if (characteristicValue >= game.settings.get("starwarsffg", "maxAttribute")) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Characteristic.Max"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.Characteristic.Max", { localize: true });
       return;
     }
     const availableXP = this.actor.system.experience.available;
     const totalXP = this.actor.system.experience.total;
     const cost = (characteristicValue + 1) * 10;
     if (cost > availableXP) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
     const dialog = new Dialog(
       {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -2664,7 +2628,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
