@@ -3,7 +3,9 @@ import ItemHelpers from "./item-helpers.js";
 import DiceHelpers from "./dice-helpers.js";
 import {sortDataBy, addIfNotExist} from "../actors/actor-sheet-ffg.js";
 
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api
+const { ApplicationV2, DialogV2, HandlebarsApplicationMixin } = foundry.applications.api
+const { renderTemplate } = foundry.applications.handlebars;
+const { deepClone, randomID } = foundry.utils;
 
 export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) {
   // https://foundryvtt.wiki/en/development/api/applicationv2
@@ -310,7 +312,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     });
 
     $(".starwarsffg.wizard").find(".skill").each(async (_, elem) => {
-      const skillData = foundry.utils.deepClone(
+      const skillData = deepClone(
         this.tempActor.system
       );
       await DiceHelpers.addSkillDicePool({data: skillData}, elem);
@@ -546,7 +548,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     context.availableMotivations = this.compendiumData['availableMotivations'];
     context.tempActor = this.tempActor;
     if (this.tempActor) {
-      const skillData = foundry.utils.deepClone(
+      const skillData = deepClone(
         this.tempActor.system
       );
       context.skillsList = this.tempActor.sheet._createSkillColumns({data: skillData});
@@ -1198,7 +1200,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       return;
     }
     for (const skillPurchase of skills) {
-      const nk = `attr${foundry.utils.randomID()}`;
+      const nk = `attr${randomID()}`;
       await item.update({
         "system.attributes": {
           [nk]: {
@@ -1367,7 +1369,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       groups.push("Universal");
       groups.push("In Career");
       groups.push("Out of Career");
-      const content = await foundry.applications.handlebars.renderTemplate(template, { inCareer, outCareer, universal, baseCost, increasedCost, itemType: itemType, itemCategory: "specialization", groups: groups });
+      const content = await renderTemplate(template, { inCareer, outCareer, universal, baseCost, increasedCost, itemType: itemType, itemCategory: "specialization", groups: groups });
       // actually show the purchase menu
       await this.showPurchaseConfirmation("specializations", content)
   }
@@ -1408,7 +1410,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       selectableItems = sortDataBy(selectableItems, "name");
       const itemType = game.i18n.localize("TYPES.Item.forcepower");
       groups.sort();
-      const content = await foundry.applications.handlebars.renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "forcepower", groups: groups });
+      const content = await renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "forcepower", groups: groups });
       // actually show the purchase menu
       await this.showPurchaseConfirmation("forcePowers", content)
   }
@@ -1527,44 +1529,44 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
   }
 
   async showPurchaseConfirmation(itemType, content) {
-    const dialog = new Dialog(
-      {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
-        content: content,
-        buttons: {
-          done: {
-            icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
-            callback: async (purchaseWindow) => {
-              CONFIG.logger.debug(purchaseWindow);
-              const cost = $("#ffgPurchase option:selected", purchaseWindow).data("cost");
-              const selectedUuid = $("#ffgPurchase option:selected", purchaseWindow).data("source");
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}) },
+      classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+      content,
+      buttons: [
+        {
+          action: "done",
+          icon: "fa-regular fa-circle-up",
+          label: "SWFFG.Actors.Sheets.Purchase.ConfirmPurchase",
+          callback: async (event, button) => {
+            const selected = button.form.elements.purchase.selectedOptions[0];
+            if (!selected?.dataset.source) return;
+            const cost = Number(selected.dataset.cost);
+            const selectedUuid = selected.dataset.source;
 
-              CONFIG.logger.debug(cost, selectedUuid);
+            CONFIG.logger.debug(cost, selectedUuid);
 
-              const selectedItem = await fromUuid(selectedUuid);
-              if (!selectedItem) {
-                ui.notifications.warn("Unable to locate purchased specialization, sorry!");
-                return;
-              }
-              this.data.purchases.xp[itemType].push({
-                item: selectedItem,
-                cost: cost,
-              });
-              // rebuild the actor to apply the changes
-              await this.showCharacterStatusShim();
-            },
-          },
-          cancel: {
-            icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            const selectedItem = await fromUuid(selectedUuid);
+            if (!selectedItem) {
+              ui.notifications.warn("Unable to locate purchased specialization, sorry!");
+              return;
+            }
+            this.data.purchases.xp[itemType].push({
+              item: selectedItem,
+              cost: cost,
+            });
+            // rebuild the actor to apply the changes
+            await this.showCharacterStatusShim();
           },
         },
-      },
-      {
-        classes: ["dialog", "starwarsffg"],
-      }
-    ).render(true);
+        {
+          action: "cancel",
+          icon: "fas fa-cancel",
+          label: "SWFFG.Actors.Sheets.Purchase.CancelPurchase",
+        },
+      ],
+    }).render({ force: true });
   }
 
   calcXp() {

@@ -1,9 +1,12 @@
-import {xpLogEarn} from "./helpers/actor-helpers.js";
 import ActorHelpers from "./helpers/actor-helpers.js";
 import {
   MOTIVATION_KINDS, buildFromParty, clearTriggers, createTable, getParty, getTable, openApplyDialog, rollTable,
   setTable, staleness, triggeredActor,
 } from "./helpers/motivation-triggers.js";
+
+const { DialogV2 } = foundry.applications.api;
+const { renderTemplate } = foundry.applications.handlebars;
+const { expandObject, mergeObject, randomID } = foundry.utils;
 
 const CanvasLayerClass = foundry?.canvas?.layers?.CanvasLayer || CanvasLayer;
 export class GroupManagerLayer extends CanvasLayerClass {
@@ -12,7 +15,7 @@ export class GroupManagerLayer extends CanvasLayerClass {
   }
 
   static get layerOptions() {
-    return foundry.utils.mergeObject(super.layerOptions, {
+    return mergeObject(super.layerOptions, {
       canDragCreate: false,
     });
   }
@@ -41,7 +44,7 @@ export class GroupManager extends FormApplication {
   }
 
   static get defaultOptions() {
-    return foundry.utils.mergeObject(super.defaultOptions, {
+    return mergeObject(super.defaultOptions, {
       classes: ["starwarsffg", "form", "group-manager"],
       closeOnSubmit: false,
       submitOnChange: true,
@@ -247,7 +250,7 @@ export class GroupManager extends FormApplication {
    * @private
    */
   _updateObject(event, formData) {
-    const formDPool = foundry.utils.expandObject(formData).dPool || {};
+    const formDPool = expandObject(formData).dPool || {};
     game.settings.set("starwarsffg", "dPoolLight", formDPool.light);
     game.settings.set("starwarsffg", "dPoolDark", formDPool.dark);
     return formData;
@@ -301,82 +304,76 @@ export class GroupManager extends FormApplication {
     if (character?.type !== "character") {
       return;
     }
-    const id = foundry.utils.randomID();
-    const description = game.i18n.localize("SWFFG.GrantXPTo") + ` ${character.name}...`;
-    const content = await foundry.applications.handlebars.renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
+    const id = randomID();
+    const description = _loc("SWFFG.GrantXPTo") + ` ${character.name}...`;
+    const content = await renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
       id,
     });
 
-    new Dialog({
-      title: description,
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: description },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
       content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.GrantXP"),
-          callback: async () => {
-            // read the inputs first since the dialog closes while effects are being suspended
-            const container = document.getElementById(id);
-            const amount = container.querySelector('input[name="amount"]');
-            const note = container.querySelector('input[name="note"]').value;
-            const state = await ActorHelpers.beginEditMode(character, true);
-            const available = +character.system.experience.available + +amount.value;
-            const total = +character.system.experience.total + +amount.value;
-            character.update({ ["system.experience.total"]: +character.system.experience.total + +amount.value });
-            character.update({ ["system.experience.available"]: +character.system.experience.available + +amount.value });
-            await xpLogEarn(character, amount.value, available, total, note);
-            await ActorHelpers.endEditMode(character, state, true);
-            ui.notifications.info(`Granted ${amount.value} XP to ${character.name}.`);
+      buttons: [
+        {
+          action: "one",
+          icon: "fas fa-check",
+          label: "SWFFG.GrantXP",
+          callback: async (event, button) => {
+
+            const amount = button.form.elements.amount.value;
+            const note = button.form.elements.note.value;
+            await ActorHelpers.adjustXP(character, Number(amount), note, "both", "GM");
+            ui.notifications.info(`Granted ${amount} XP to ${character.name}.`);
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("SWFFG.Cancel"),
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-    }).render(true);
+      ],
+    }).render({ force: true });
   }
 
   async _bulkXP(characters) {
-    const id = foundry.utils.randomID();
-    const description = game.i18n.localize("SWFFG.GrantXPToAllCharacters");
-    const content = await foundry.applications.handlebars.renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
+    const id = randomID();
+    const description = "SWFFG.GrantXPToAllCharacters";
+    const content = await renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
       id,
     });
 
-    new Dialog({
-      title: description,
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: description },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
       content,
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.GrantXP"),
-          callback: async () => {
-            const container = document.getElementById(id);
-            const amount = container.querySelector('input[name="amount"]');
-            const note = container.querySelector('input[name="note"]').value;
+      buttons: [
+        {
+          action: "one",
+          icon: "fas fa-check",
+          label: "SWFFG.GrantXP",
+          callback: async (event, button) => {
+            const amount = button.form.elements.amount.value;
+            const note = button.form.elements.note.value;
             for (const c of characters) {
               const character = game.actors.get(c);
               if (character?.type !== "character") {
                 continue;
               }
-              const state = await ActorHelpers.beginEditMode(character, true);
-              const available = +character.system.experience.available + +amount.value;
-              const total = +character.system.experience.total + +amount.value;
-              character.update({ ["system.experience.total"]: +character.system.experience.total + +amount.value });
-              character.update({ ["system.experience.available"]: +character.system.experience.available + +amount.value });
-              await xpLogEarn(character, amount.value, available, total, note);
-              await ActorHelpers.endEditMode(character, state, true);
-              ui.notifications.info(`Granted ${amount.value} XP to ${character.name}.`);
+              await ActorHelpers.adjustXP(character, Number(amount), note, "both", "GM");
+              ui.notifications.info(`Granted ${amount} XP to ${character.name}.`);
             }
           },
         },
-        two: {
-          icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("SWFFG.Cancel"),
+        {
+          action: "two",
+          icon: "fas fa-times",
+          label: "SWFFG.Cancel",
         },
-      },
-    }).render(true);
+      ],
+    }).render({ force: true });
   }
 }
 

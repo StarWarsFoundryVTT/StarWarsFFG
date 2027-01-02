@@ -1,3 +1,9 @@
+`Unreleased`
+* Enhancements:
+  * Save XP adjustments and grants with their log entries.
+  * Save direct XP purchases and their log entries together.
+  * Move XP, purchase and Group Manager dialogs to DialogV2.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped

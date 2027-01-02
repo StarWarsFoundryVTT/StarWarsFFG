@@ -1,9 +1,53 @@
 import ModifierHelpers from "./modifiers.js";
 import {migrateDataToSystem} from "./migration.js";
+const { Semaphore, expandObject, setProperty } = foundry.utils;
 
 export default class ActorHelpers {
+  static #xpQueues = new WeakMap();
+
+  // Serialize XP changes on this client so each action reads the saved balance.
+  static #queueXP(actor, save) {
+    if (!this.#xpQueues.has(actor)) this.#xpQueues.set(actor, new Semaphore(1));
+    return this.#xpQueues.get(actor).add(save);
+  }
+
+  // Purchases paid directly from XP. Skill and characteristic ranks use effects instead.
+  static purchase(actor, cost, description, apply) {
+    return this.#queueXP(actor, async () => {
+      const { available, total } = actor.system.experience;
+      if (!Number.isFinite(cost) || cost < 0 || cost > available) {
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
+        return false;
+      }
+      const result = await apply();
+      if (result === false || (Array.isArray(result) && !result.length)) return false;
+      await actor.update({
+        "system.experience.available": actor.system._source.experience.available - cost,
+        "flags.starwarsffg.xpLog": buildSpendLog(actor, description, cost, available - cost, total),
+      });
+      await notifyXpSpend(actor, description);
+      return result;
+    });
+  }
+
+  static adjustXP(actor, amount, note, target = "both", granter = "Self") {
+    if (!Number.isFinite(amount)) return;
+    return this.#queueXP(actor, async () => {
+      // Purchases modify the displayed balance. Only apply the delta to stored XP (#1948).
+      const base = actor.system._source.experience;
+      const shown = actor.system.experience;
+      const available = target === "total" ? 0 : amount;
+      const total = target === "available" ? 0 : amount;
+      const log = buildXPLog(actor, amount, shown.available + available, shown.total + total, note, granter);
+      const changes = { "flags.starwarsffg.xpLog": log };
+      if (available) changes["system.experience.available"] = base.available + available;
+      if (total) changes["system.experience.total"] = base.total + total;
+      return actor.update(changes);
+    });
+  }
+
   static async updateActor(event, formData) {
-    formData = foundry.utils.expandObject(formData);
+    formData = expandObject(formData);
     const ownedItems = this.actor.items;
 
     // as of Foundry v10, saving an editor only submits the single entry for that editor
@@ -34,9 +78,9 @@ export default class ActorHelpers {
       }
     }
     // Handle the free-form attributes list
-    const formAttrs = foundry.utils.expandObject(formData)?.data?.attributes || {};
+    const formAttrs = expandObject(formData)?.data?.attributes || {};
     const attributes = Object.values(formAttrs).reduce((obj, v) => {
-      let k = v["key"].trim();
+      const k = v["key"].trim();
       delete v["key"];
       obj[k] = v;
       return obj;
@@ -53,7 +97,7 @@ export default class ActorHelpers {
     formData.data.attributes = attributes;
 
     // Update the Actor
-    foundry.utils.setProperty(formData, `flags.starwarsffg.loaded`, false);
+    setProperty(formData, `flags.starwarsffg.loaded`, false);
 
     // as of v12, "data" is no longer shimmed into "system" for you, so we must do it ourselves
     formData = migrateDataToSystem(formData);
@@ -204,6 +248,11 @@ export default class ActorHelpers {
  * @returns {Promise<void>}
  */
 export async function xpLogSpend(actor, action, cost, available, total, statusId=undefined) {
+  await actor.setFlag("starwarsffg", "xpLog", buildSpendLog(actor, action, cost, available, total, statusId));
+  await notifyXpSpend(actor, action);
+}
+
+function buildSpendLog(actor, action, cost, available, total, statusId) {
   const xpLog = actor.getFlag("starwarsffg", "xpLog") || [];
   const date = new Date().toISOString().slice(0, 10);
   const newEntry = {
@@ -217,8 +266,7 @@ export async function xpLogSpend(actor, action, cost, available, total, statusId
     date: date,
     description: action,
   };
-  await actor.setFlag("starwarsffg", "xpLog", [newEntry, ...xpLog]);
-  await notifyXpSpend(actor, action);
+  return [newEntry, ...xpLog];
 }
 
 /**
@@ -251,6 +299,11 @@ async function notifyXpSpend(actor, action) {
  * @returns {Promise<void>}
  */
 export async function xpLogEarn(actor, grant, available, total, note, granter="GM", statusId=undefined) {
+  const log = buildXPLog(actor, grant, available, total, note, granter, statusId);
+  await actor.setFlag("starwarsffg", "xpLog", log);
+}
+
+function buildXPLog(actor, grant, available, total, note, granter, statusId) {
   const xpLog = actor.getFlag("starwarsffg", "xpLog") || [];
   const date = new Date().toISOString().slice(0, 10);
   let action;
@@ -270,7 +323,7 @@ export async function xpLogEarn(actor, grant, available, total, note, granter="G
     date: date,
     description: note,
   };
-  await actor.setFlag("starwarsffg", "xpLog", [newEntry, ...xpLog]);
+  return [newEntry, ...xpLog];
 }
 
 /**
