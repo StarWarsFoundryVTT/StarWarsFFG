@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Roll initiative for the selected combatant when multiple combatants share a token.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
