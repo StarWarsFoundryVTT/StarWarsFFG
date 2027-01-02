@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Pass the active effect phase through to Foundry during actor preparation.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
