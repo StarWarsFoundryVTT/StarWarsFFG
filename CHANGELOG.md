@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Let Foundry localize static titles in existing DialogV2 prompts.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped

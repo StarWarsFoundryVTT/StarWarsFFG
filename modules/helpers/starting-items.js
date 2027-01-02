@@ -1,3 +1,6 @@
+const { DialogV2 } = foundry.applications.api;
+const { setProperty } = foundry.utils;
+
 /**
  * Starting gear on a species or career: links to weapons, armor, and gear
  */
@@ -36,12 +39,12 @@ export async function grantStartingItems(parent) {
     }
     const data = linked.toObject();
     delete data._id;
-    foundry.utils.setProperty(data, "flags.starwarsffg.grantedBy", parent.id);
+    setProperty(data, "flags.starwarsffg.grantedBy", parent.id);
     toCreate.push(data);
   }
   if (missing.length > 0) {
     const names = { parent: parent.name, items: missing.join(", ") };
-    ui.notifications.warn(game.i18n.format("SWFFG.StartingItems.Missing", names));
+    ui.notifications.warn("SWFFG.StartingItems.Missing", { format: names });
   }
   if (toCreate.length > 0) await parent.actor.createEmbeddedDocuments("Item", toCreate);
 }
@@ -53,13 +56,13 @@ export async function offerStartingItemRemoval(parent) {
   const actor = parent.actor;
   const granted = actor.items.filter((i) => i.getFlag("starwarsffg", "grantedBy") === parent.id);
   if (granted.length === 0) return;
-  const body = game.i18n.format("SWFFG.StartingItems.RemovePrompt.Body", {
+  const body = _loc("SWFFG.StartingItems.RemovePrompt.Body", {
     parent: Handlebars.escapeExpression(parent.name),
     actor: Handlebars.escapeExpression(actor.name),
   });
   const list = granted.map((i) => `<li>${Handlebars.escapeExpression(i.name)}</li>`).join("");
-  const confirmed = await foundry.applications.api.DialogV2.confirm({
-    window: { title: game.i18n.localize("SWFFG.StartingItems.RemovePrompt.Title") },
+  const confirmed = await DialogV2.confirm({
+    window: { title: "SWFFG.StartingItems.RemovePrompt.Title" },
     content: `<p>${body}</p><ul>${list}</ul>`,
   });
   if (!confirmed) return;

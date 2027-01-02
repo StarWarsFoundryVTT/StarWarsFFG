@@ -1,5 +1,8 @@
 import ModifierHelpers from "./modifiers.js";
 
+const { DialogV2 } = foundry.applications.api;
+const { renderTemplate } = foundry.applications.handlebars;
+
 /**
  * Triggering Obligation or Duty from the group manager (#1590). The tables are the GM's own: the system
  * fills them from the party on request, and only suggests the threshold changes a trigger brings
@@ -74,7 +77,7 @@ export async function setTable(kind, uuid) {
 /** Creates a d100 table for a kind, fills it from the party, and selects it */
 export async function createTable(kind, party) {
   const table = await RollTable.implementation.create({
-    name: game.i18n.format("SWFFG.MotivationTrigger.TableName", { kind: game.i18n.localize(KINDS[kind].label) }),
+    name: _loc("SWFFG.MotivationTrigger.TableName", { kind: _loc(KINDS[kind].label) }),
     formula: "1d100",
     replacement: true,
     displayRoll: true,
@@ -109,9 +112,9 @@ export function partyRows(kind, party) {
 /** Replaces a table's rows with the party's, asking first if it has any */
 export async function buildFromParty(kind, table, party) {
   if (table.results.size > 0) {
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: game.i18n.localize("SWFFG.MotivationTrigger.Build.Title") },
-      content: `<p>${game.i18n.format("SWFFG.MotivationTrigger.Build.Confirm", {
+    const confirmed = await DialogV2.confirm({
+      window: { title: "SWFFG.MotivationTrigger.Build.Title" },
+      content: `<p>${_loc("SWFFG.MotivationTrigger.Build.Confirm", {
         table: Handlebars.escapeExpression(table.name),
       })}</p>`,
     });
@@ -122,10 +125,9 @@ export async function buildFromParty(kind, table, party) {
   }
   const rows = partyRows(kind, party);
   await table.createEmbeddedDocuments("TableResult", rows);
-  ui.notifications.info(game.i18n.format("SWFFG.MotivationTrigger.Build.Done", {
-    table: table.name,
-    count: rows.length,
-  }));
+  ui.notifications.info("SWFFG.MotivationTrigger.Build.Done", {
+    format: { table: table.name, count: rows.length },
+  });
   return true;
 }
 
@@ -187,13 +189,13 @@ export async function rollTable(kind, table) {
     // marks the row drawn, for tables without replacement
     await table.draw({ roll, results, displayChat: false });
   }
-  const label = game.i18n.localize(KINDS[kind].label);
+  const label = _loc(KINDS[kind].label);
   if (!results.length) {
     await ChatMessage.implementation.create({
       author: game.user.id,
       speaker: ChatMessage.implementation.getSpeaker(),
-      flavor: `${game.i18n.localize("SWFFG.Rolling")} ${label}...`,
-      content: `<p>${game.i18n.format("SWFFG.MotivationTrigger.Nothing", { kind: label })}</p>`,
+      flavor: `${_loc("SWFFG.Rolling")} ${label}...`,
+      content: `<p>${_loc("SWFFG.MotivationTrigger.Nothing", { kind: label })}</p>`,
       rolls: [roll],
       sound: CONFIG.sounds.dice,
     });
@@ -222,8 +224,8 @@ export function suggestedChange(kind, triggered, doubled) {
 export async function openApplyDialog(kind, party, { actorUuid = null, doubled = false } = {}) {
   const triggered = actorUuid ? await fromUuid(actorUuid) : null;
   const members = triggered && !party.includes(triggered) ? [...party, triggered] : party;
-  const label = game.i18n.localize(KINDS[kind].label);
-  const content = await foundry.applications.handlebars.renderTemplate(
+  const label = _loc(KINDS[kind].label);
+  const content = await renderTemplate(
     "systems/starwarsffg/templates/dialogs/ffg-motivation-trigger.html",
     {
       triggered: triggered?.uuid ?? null,
@@ -231,8 +233,8 @@ export async function openApplyDialog(kind, party, { actorUuid = null, doubled =
       members: members.map((actor) => ({ uuid: actor.uuid, name: actor.name })),
     }
   );
-  const result = await foundry.applications.api.DialogV2.wait({
-    window: { title: game.i18n.format("SWFFG.MotivationTrigger.Apply.Title", { kind: label }) },
+  const result = await DialogV2.wait({
+    window: { title: _loc("SWFFG.MotivationTrigger.Apply.Title", { kind: label }) },
     classes: ["starwarsffg", "themed", "theme-light", "motivation-trigger"],
     position: { width: 420 },
     content: content,
@@ -285,7 +287,7 @@ function triggerEffects(actor, kind) {
  */
 export async function applyTrigger(kind, changes, replace = true) {
   const key = ModifierHelpers.getModKeyPath("Threshold", KINDS[kind].threshold);
-  const name = game.i18n.format("SWFFG.MotivationTrigger.EffectName", { kind: game.i18n.localize(KINDS[kind].label) });
+  const name = _loc("SWFFG.MotivationTrigger.EffectName", { kind: _loc(KINDS[kind].label) });
   for (const { actor, value } of changes) {
     if (replace) {
       const old = triggerEffects(actor, kind).map((effect) => effect.id);
@@ -309,12 +311,12 @@ export async function applyTrigger(kind, changes, replace = true) {
 export async function clearTriggers() {
   const actors = game.actors.filter((actor) => triggerEffects(actor).length);
   if (!actors.length) {
-    ui.notifications.info(game.i18n.localize("SWFFG.MotivationTrigger.Clear.None"));
+    ui.notifications.info("SWFFG.MotivationTrigger.Clear.None", { localize: true });
     return false;
   }
-  const confirmed = await foundry.applications.api.DialogV2.confirm({
-    window: { title: game.i18n.localize("SWFFG.MotivationTrigger.Clear.Title") },
-    content: `<p>${game.i18n.localize("SWFFG.MotivationTrigger.Clear.Confirm")}</p>`,
+  const confirmed = await DialogV2.confirm({
+    window: { title: "SWFFG.MotivationTrigger.Clear.Title" },
+    content: `<p>${_loc("SWFFG.MotivationTrigger.Clear.Confirm")}</p>`,
   });
   if (!confirmed) {
     return false;
@@ -334,7 +336,7 @@ export function addApplyButton(message, html) {
   const button = document.createElement("button");
   button.type = "button";
   button.classList.add("motivation-trigger-apply");
-  button.innerHTML = `<i class="fas fa-bolt"></i> ${game.i18n.localize("SWFFG.MotivationTrigger.Apply.Button")}`;
+  button.innerHTML = `<i class="fas fa-bolt"></i> ${_loc("SWFFG.MotivationTrigger.Apply.Button")}`;
   button.addEventListener("click", () => openApplyDialog(trigger.kind, getParty(), trigger));
   html.querySelector(".message-content")?.append(button);
 }
