@@ -6,6 +6,7 @@
   * System-level support for Obligation and Duty triggering ([#1590](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1590))
   * Add Foundry-native theme for higher contrast (accessibility) ([#1718](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/1718))
 * Enhancements:
+  * Use Foundry DialogV2 for the alpha release and unsupported world warnings.
   * The compendium browser can filter by stats such as rarity, damage, speed, or characteristics (exactly or with >, ≥, <, ≤), and by source book, without needing them added as tags ([#2379](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2379))
   * Added Skill Downgrade mods and Characteristic mods (defaults to off) ([#2372](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2372))
   * Vehicle weapons can track ammo ([#2337](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2337))

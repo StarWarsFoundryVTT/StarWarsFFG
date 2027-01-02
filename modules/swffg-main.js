@@ -64,6 +64,9 @@ import {createActor, generate} from "./helpers/npc-generator-engine.js";
 import {listPresets, resolvePreset} from "./helpers/npc-generator-presets.js";
 import {registerNativeTheme} from "./helpers/native-theme.js";
 
+const { DialogV2 } = foundry.applications.api;
+const { duplicate, getProperty, isEmpty } = foundry.utils;
+
 /* -------------------------------------------- */
 /*  Foundry VTT Initialization                  */
 /* -------------------------------------------- */
@@ -660,14 +663,14 @@ Hooks.once("init", async function () {
           return x < y ? -1 : x > y ? 1 : 0;
         });
 
-        let ordered = {};
+        const ordered = {};
         sorted.forEach((skill) => {
           ordered[skill] = skills[skill];
         });
 
         CONFIG.FFG.skills = ordered;
         skillModifierTypes.forEach((modType) => {
-          CONFIG.FFG.allowableModifierChoices[modType] = foundry.utils.duplicate(ordered);
+          CONFIG.FFG.allowableModifierChoices[modType] = duplicate(ordered);
         });
       }
     } catch (err) {
@@ -1221,19 +1224,21 @@ Hooks.once("ready", async () => {
   const isAlpha = game.system.version.includes("alpha");
 
   if (isAlpha && game.user.isGM) {
-    let d = new Dialog({
-      title: "Warning",
+    new DialogV2({
+      position: { width: 400 },
+      window: { title: "Warning" },
+      classes: ["starwarsffg-dialog", "themed", "theme-light"],
       content: "<p>This is an alpha release of the system.  It is not recommended for regular gameplay. <b>There will be bugs.</b> <br><br>Check Discord or the GitHub repo for the latest stable version.</p>",
-      buttons: {
-        one: {
-          icon: '<i class="fas fa-check"></i>',
+      buttons: [
+        {
+          action: "one",
+          default: true,
+          icon: "fas fa-check",
           label: "I understand",
           callback: () => console.log("Chose One") // leaving in case I get feedback to update a game setting to not show this on every load
         }
-      },
-      default: "one",
-    });
-    d.render(true);
+      ],
+    }).render({ force: true });
   }
 
   if ((isAlpha || isCurrentVersionNullOrBlank(currentVersion) || parseFloat(currentVersion) < parseFloat(game.system.version)) && game.user.isGM) {
@@ -1325,7 +1330,7 @@ Hooks.once("ready", async () => {
             return x < y ? -1 : x > y ? 1 : 0;
           });
 
-          let ordered = {};
+          const ordered = {};
           sorted.forEach((skill) => {
             ordered[skill] = skills[skill];
           });
@@ -1365,7 +1370,7 @@ Hooks.once("ready", async () => {
             update_data.push(updated_item);
           }
         });
-        if (!foundry.utils.isEmpty(update_data)) {
+        if (!isEmpty(update_data)) {
           // persist the changes for items owned by this actor to the DB
           actor.update({items: update_data});
         }
@@ -1392,7 +1397,7 @@ Hooks.once("ready", async () => {
             }
           });
         }
-        if (updated && !foundry.utils.isEmpty(updated_item)) {
+        if (updated && !isEmpty(updated_item)) {
           // persist the changes to the DB
           item.update(updated_item);
         }
@@ -1631,7 +1636,7 @@ Hooks.once("ready", async () => {
   const counterApi = game.modules.get("statuscounter")?.active;
   if (counterApi) {
     Hooks.on("updateActiveEffect", function(effect, changes) {
-        const counterValue = foundry.utils.getProperty(changes, "flags.statuscounter.counter.value");
+        const counterValue = getProperty(changes, "flags.statuscounter.counter.value");
         if (counterValue) {
           for (const change of effect.changes) {
             change['value'] = counterValue;
