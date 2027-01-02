@@ -781,7 +781,10 @@ export async function readProgressionNode(
 /** The labels on the buttons of the dialog currently up. */
 export async function readDialogButtons(page: Page): Promise<string[]> {
   return page.evaluate(() => {
-    const dialog = (Object.values(ui.windows ?? {}) as any[]).find((app) => app?.data?.buttons);
+    const dialog = ([...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()] as any[]).find((app) => (app?.data?.buttons || app instanceof foundry.applications.api.DialogV2));
+    if (dialog instanceof foundry.applications.api.DialogV2) {
+      return Array.from(dialog.element.querySelectorAll('.form-footer button'), (el: any) => el.textContent.trim());
+    }
     return Object.values(dialog?.data?.buttons ?? {}).map((button: any) => String(button.label ?? ''));
   });
 }
@@ -791,8 +794,8 @@ export async function readDialogButtons(page: Page): Promise<string[]> {
  */
 export async function openDialogs(page: Page): Promise<string[]> {
   return page.evaluate(() =>
-    Object.values(ui.windows ?? {})
-      .filter((app: any) => app?.data?.buttons)
+    [...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()]
+      .filter((app: any) => (app?.data?.buttons || app instanceof foundry.applications.api.DialogV2))
       .map((app: any) => String(app.title ?? '')));
 }
 
@@ -807,8 +810,8 @@ export async function waitForDialog(
   const found = await page.evaluate(async ({ pattern, timeout }) => {
     const deadline = Date.now() + timeout;
     for (;;) {
-      const dialog = (Object.values(ui.windows ?? {}) as any[]).find(
-        (app) => app?.data?.buttons && (!pattern || new RegExp(pattern).test(String(app.title ?? ''))));
+      const dialog = ([...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()] as any[]).find(
+        (app) => (app?.data?.buttons || app instanceof foundry.applications.api.DialogV2) && (!pattern || new RegExp(pattern).test(String(app.title ?? ''))));
       if (dialog) return String(dialog.title ?? '');
       if (Date.now() > deadline) return null;
       await new Promise((r) => setTimeout(r, 25));
@@ -826,8 +829,8 @@ export async function waitForDialog(
  */
 export async function closeDialogs(page: Page): Promise<void> {
   await page.evaluate(async () => {
-    for (const app of Object.values(ui.windows ?? {}) as any[]) {
-      if (app?.data?.buttons) await app.close();
+    for (const app of [...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()] as any[]) {
+      if ((app?.data?.buttons || app instanceof foundry.applications.api.DialogV2)) await app.close();
     }
   });
 }
@@ -844,23 +847,24 @@ export async function answerDialog(
   const problem = await page.evaluate(async ({ button, pattern, timeout }) => {
     const deadline = Date.now() + timeout;
     const matches = (app: any) =>
-      app?.data?.buttons && (!pattern || new RegExp(pattern).test(String(app.title ?? '')));
+      (app?.data?.buttons || app instanceof foundry.applications.api.DialogV2) && (!pattern || new RegExp(pattern).test(String(app.title ?? '')));
 
     let dialog: any = null;
     for (;;) {
-      dialog = Object.values(ui.windows ?? {}).find(matches);
+      dialog = [...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()].find(matches);
       if (dialog) break;
       if (Date.now() > deadline) {
-        const open = Object.values(ui.windows ?? {})
+        const open = [...Object.values(ui.windows ?? {}), ...foundry.applications.instances.values()]
           .map((app: any) => String(app.title ?? '')).join(', ') || 'none';
         return `no dialog${pattern ? ` titled /${pattern}/` : ''} opened. Open windows: ${open}`;
       }
       await new Promise((r) => setTimeout(r, 25));
     }
 
-    const spec = dialog.data.buttons[button];
+    const buttons = dialog.data?.buttons ?? dialog.options.buttons;
+    const spec = buttons[button];
     if (!spec) {
-      return `the dialog has no "${button}" button; it offers ${Object.keys(dialog.data.buttons).join(', ')}`;
+      return `the dialog has no "${button}" button; it offers ${Object.keys(buttons).join(', ')}`;
     }
     // A disabled button is how the drop dialog says the actor cannot afford the item, so it is a
     // refusal to report rather than a failure to click through.
@@ -872,7 +876,7 @@ export async function answerDialog(
     const original = spec.callback;
     spec.callback = async (...args: unknown[]) => {
       try {
-        if (original) await original(...args);
+        if (original) return await original(...args);
       } catch (err: any) {
         state.failure = err?.message ?? String(err);
       } finally {
@@ -883,11 +887,11 @@ export async function answerDialog(
     let control: HTMLElement | null = null;
     while (!control) {
       const root = dialog.element?.[0] ?? dialog.element;
-      control = root?.querySelector?.(`button[data-button="${button}"]`) ?? null;
+      control = root?.querySelector?.(`button[data-button="${button}"], button[data-action="${button}"]`) ?? null;
       if (control) break;
       if (Date.now() > deadline) {
-        const offered = [...(root?.querySelectorAll?.('button[data-button]') ?? [])]
-          .map((el: any) => el.dataset.button).join(', ') || 'none';
+        const offered = [...(root?.querySelectorAll?.('button[data-button], .form-footer button[data-action]') ?? [])]
+          .map((el: any) => el.dataset.button ?? el.dataset.action).join(', ') || 'none';
         return `the dialog rendered no "${button}" button. It offers: ${offered}`;
       }
       await new Promise((r) => setTimeout(r, 25));
@@ -900,12 +904,8 @@ export async function answerDialog(
     }
     if (state.failure) return `the "${button}" callback threw: ${state.failure}`;
 
-    // Foundry closes the dialog only after the callback resolves, so returning the moment the
-    // callback settles leaves it in ui.windows for a tick or two. The next answerDialog matches on
-    // "any window with buttons", so it would find this one still standing and press its button a
-    // second time - running the previous purchase again, at the cost its closure captured, and
-    // never touching the one the test asked for.
-    while ((ui.windows ?? {})[dialog.appId]) {
+    // Wait for the previous dialog to disappear before answering another one.
+    while (dialog.rendered || dialog.element?.isConnected) {
       if (Date.now() > deadline) return `the dialog did not close after the "${button}" callback`;
       await new Promise((r) => setTimeout(r, 25));
     }
