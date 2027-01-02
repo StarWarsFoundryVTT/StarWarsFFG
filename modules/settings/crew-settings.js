@@ -4,7 +4,7 @@ export default class CrewSettings extends FormApplication {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "data-importer",
       classes: ["starwarsffg", "data-import"],
-      title: `${game.i18n.localize("SWFFG.UISettingsLabel")}`,
+      title: "SWFFG.UISettingsLabel",
       height: 265,
       resizable: true,
       template: "systems/starwarsffg/templates/dialogs/crew-settings.html"
@@ -26,8 +26,8 @@ export default class CrewSettings extends FormApplication {
 
       // Update setting data
       const s = foundry.utils.duplicate(setting);
-      s.name = game.i18n.localize(s.name);
-      s.hint = game.i18n.localize(s.hint);
+      s.name = _loc(s.name);
+      s.hint = _loc(s.hint);
       s.value = game.settings.get(s.namespace, s.key);
       s.type = setting.type instanceof Function ? setting.type.name : "String";
       s.isCheckbox = setting.type === Boolean;

@@ -127,7 +127,7 @@ export default class PopoutModifiers extends FormApplication {
       }
       let test_item = await game.items.get(this.object.parent.system.talents[this.object.keyname]?.itemId);
       if (this.object.parent.system.talents[this.object.keyname].pack || test_item) {
-        ui.notifications.error(game.i18n.localize("SWFFG.Notifications.TalentEditGlobally"));
+        ui.notifications.error("SWFFG.Notifications.TalentEditGlobally", { localize: true });
         return;
       }
 

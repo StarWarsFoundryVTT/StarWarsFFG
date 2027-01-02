@@ -107,10 +107,10 @@ export default class DestinyTracker extends FormApplication {
       var actionType = null;
       if (pointType == "dPoolLight") {
         flipType = "dPoolDark";
-        typeName = game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-light"));
+        typeName = _loc(game.settings.get("starwarsffg", "destiny-pool-light"));
       } else {
         flipType = "dPoolLight";
-        typeName = game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-dark"));
+        typeName = _loc(game.settings.get("starwarsffg", "destiny-pool-dark"));
       }
       var messageText;
 
@@ -136,9 +136,9 @@ export default class DestinyTracker extends FormApplication {
           }
 
           messageText = `<div class="destiny-flip ${flipType}">
-          <div class="destiny-title">${game.i18n.localize("SWFFG.DestinyFlipMessage")}: <span class="${typeName}">${typeName}</span></div>
-          <div class="destiny-left ${flipType !== "dPoolDark"} dark">${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-dark"))} ${game.i18n.localize("SWFFG.DestinyFlipRemaining")}: ${pool.dark}</div>
-          <div class="destiny-left ${flipType !== "dPoolLight"} light">${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-light"))} ${game.i18n.localize("SWFFG.DestinyFlipRemaining")}: ${pool.light}</div>
+          <div class="destiny-title">${_loc("SWFFG.DestinyFlipMessage")}: <span class="${typeName}">${typeName}</span></div>
+          <div class="destiny-left ${flipType !== "dPoolDark"} dark">${_loc(game.settings.get("starwarsffg", "destiny-pool-dark"))} ${_loc("SWFFG.DestinyFlipRemaining")}: ${pool.dark}</div>
+          <div class="destiny-left ${flipType !== "dPoolLight"} light">${_loc(game.settings.get("starwarsffg", "destiny-pool-light"))} ${_loc("SWFFG.DestinyFlipRemaining")}: ${pool.light}</div>
           </div>`;
         }
       } else if (add) {
@@ -180,7 +180,7 @@ export default class DestinyTracker extends FormApplication {
           const roll = await this._rollDestiny();
           await game.socket.emit("system.starwarsffg", { destiny: game.user.id, light: roll.ffg.light, dark: roll.ffg.dark });
         } else {
-          ui.notifications.error(`${game.i18n.localize("SWFFG.DestinyAlreadyRolled")}`);
+          ui.notifications.error("SWFFG.DestinyAlreadyRolled", { localize: true });
         }
       }
     });
@@ -308,7 +308,7 @@ export default class DestinyTracker extends FormApplication {
     const roll = new game.ffg.RollFFG(pool.renderDiceExpression());
     await roll.toMessage({
       user: game.user.id,
-      flavor: `${game.i18n.localize("SWFFG.Rolling")} ${game.i18n.localize("SWFFG.DestinyPool")}...`,
+      flavor: `${_loc("SWFFG.Rolling")} ${_loc("SWFFG.DestinyPool")}...`,
     });
 
     return roll;

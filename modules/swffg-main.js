@@ -157,8 +157,8 @@ Hooks.once("init", async function () {
 
   // Enable debug messages in console
   game.settings.register("starwarsffg", "enableDebug", {
-    name: game.i18n.localize("SWFFG.EnableDebug"),
-    hint: game.i18n.localize("SWFFG.EnableDebugHint"),
+    name: _loc("SWFFG.EnableDebug"),
+    hint: "SWFFG.EnableDebugHint",
     scope: "world",
     config: true,
     default: false,
@@ -170,8 +170,8 @@ Hooks.once("init", async function () {
    * Register statuses to add
    */
   game.settings.register("starwarsffg", "additionalStatuses", {
-    name: game.i18n.localize("SWFFG.Settings.AdditionalStatuses.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.AdditionalStatuses.Hint"),
+    name: _loc("SWFFG.Settings.AdditionalStatuses.Name"),
+    hint: "SWFFG.Settings.AdditionalStatuses.Hint",
     scope: "world",
     config: false,
     default: "[]",
@@ -306,24 +306,24 @@ Hooks.once("init", async function () {
    * Register default XP spend notification
    */
   game.settings.register("starwarsffg", "notifyOnXpSpend", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Notify.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Notify.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Notify.Name"),
+    hint: "SWFFG.Settings.Purchase.Notify.Hint",
     scope: "world",
     config: false,
     default: true,
     type: Boolean,
   });
   game.settings.register("starwarsffg", "defaultObligation", {
-    name: game.i18n.localize("SWFFG.Settings.Obligation.Default.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Obligation.Default.Hint"),
+    name: _loc("SWFFG.Settings.Obligation.Default.Name"),
+    hint: "SWFFG.Settings.Obligation.Default.Hint",
     scope: "world",
     config: false,
     default: 20,
     type: Number,
   });
   game.settings.register("starwarsffg", "defaultDuty", {
-    name: game.i18n.localize("SWFFG.Settings.Duty.Default.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Duty.Default.Hint"),
+    name: _loc("SWFFG.Settings.Duty.Default.Name"),
+    hint: "SWFFG.Settings.Duty.Default.Hint",
     scope: "world",
     config: false,
     default: 20,
@@ -331,32 +331,32 @@ Hooks.once("init", async function () {
   });
   registerMotivationSettings();
   game.settings.register("starwarsffg", "defaultMorality", {
-    name: game.i18n.localize("SWFFG.Settings.Morality.Default.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Morality.Default.Hint"),
+    name: _loc("SWFFG.Settings.Morality.Default.Name"),
+    hint: "SWFFG.Settings.Morality.Default.Hint",
     scope: "world",
     config: false,
     default: 50,
     type: Number,
   });
   game.settings.register("starwarsffg", "maxRarity", {
-    name: game.i18n.localize("SWFFG.Settings.CharCreator.Items.maxRarity.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.CharCreator.Items.maxRarity.Hint"),
+    name: _loc("SWFFG.Settings.CharCreator.Items.maxRarity.Name"),
+    hint: "SWFFG.Settings.CharCreator.Items.maxRarity.Hint",
     scope: "world",
     config: false,
     default: 6,
     type: Number,
   });
   game.settings.register("starwarsffg", "allowRestricted", {
-    name: game.i18n.localize("SWFFG.Settings.CharCreator.Items.allowRestricted.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.CharCreator.Items.allowRestricted.Hint"),
+    name: _loc("SWFFG.Settings.CharCreator.Items.allowRestricted.Name"),
+    hint: "SWFFG.Settings.CharCreator.Items.allowRestricted.Hint",
     scope: "world",
     config: false,
     default: false,
     type: Boolean,
   });
   game.settings.register("starwarsffg", "defaultCredits", {
-    name: game.i18n.localize("SWFFG.Settings.Credits.Default.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Credits.Default.Hint"),
+    name: _loc("SWFFG.Settings.Credits.Default.Name"),
+    hint: "SWFFG.Settings.Credits.Default.Hint",
     scope: "world",
     config: false,
     default: 500,
@@ -367,8 +367,8 @@ Hooks.once("init", async function () {
    * Register the option to use generic slots for combat
    */
   game.settings.register("starwarsffg", "useGenericSlots", {
-    name: game.i18n.localize("SWFFG.Settings.UseGenericSlots.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.UseGenericSlots.Hint"),
+    name: _loc("SWFFG.Settings.UseGenericSlots.Name"),
+    hint: "SWFFG.Settings.UseGenericSlots.Hint",
     scope: "world",
     config: false,
     default: true,
@@ -389,8 +389,8 @@ Hooks.once("init", async function () {
    * Register action to take when a user removes a combatant from combat
    */
   game.settings.register("starwarsffg", "removeCombatantAction", {
-    name: game.i18n.localize("SWFFG.Settings.RemoveCombatantAction.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.RemoveCombatantAction.Hint"),
+    name: _loc("SWFFG.Settings.RemoveCombatantAction.Name"),
+    hint: "SWFFG.Settings.RemoveCombatantAction.Hint",
     scope: "world",
     config: false,
     default: "combatant_only",
@@ -406,16 +406,16 @@ Hooks.once("init", async function () {
    * Register the max value for characteristics and skills
    */
   game.settings.register("starwarsffg", "maxAttribute", {
-    name: game.i18n.localize("SWFFG.Settings.maxAttribute.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.maxAttribute.Hint"),
+    name: _loc("SWFFG.Settings.maxAttribute.Name"),
+    hint: "SWFFG.Settings.maxAttribute.Hint",
     scope: "world",
     config: false,
     default: 7,
     type: Number,
   });
   game.settings.register("starwarsffg", "maxSkill", {
-    name: game.i18n.localize("SWFFG.Settings.maxSkill.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.maxSkill.Hint"),
+    name: _loc("SWFFG.Settings.maxSkill.Name"),
+    hint: "SWFFG.Settings.maxSkill.Hint",
     scope: "world",
     config: false,
     default: 6,
@@ -426,32 +426,32 @@ Hooks.once("init", async function () {
    * Register compendiums for sources for purchasing and character creation
    */
   game.settings.register("starwarsffg", "specializationCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Specialization.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Specialization.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Specialization.Name"),
+    hint: "SWFFG.Settings.Purchase.Specialization.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudespecializations",
     type: String,
   });
   game.settings.register("starwarsffg", "signatureAbilityCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.SignatureAbility.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.SignatureAbility.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.SignatureAbility.Name"),
+    hint: "SWFFG.Settings.Purchase.SignatureAbility.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudesignatureabilities",
     type: String,
   });
   game.settings.register("starwarsffg", "forcePowerCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.ForcePower.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.ForcePower.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.ForcePower.Name"),
+    hint: "SWFFG.Settings.Purchase.ForcePower.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudeforcepowers",
     type: String,
   });
   game.settings.register("starwarsffg", "talentCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Talent.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Talent.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Talent.Name"),
+    hint: "SWFFG.Settings.Purchase.Talent.Hint",
     scope: "world",
     config: false,
     default: "",
@@ -459,8 +459,8 @@ Hooks.once("init", async function () {
   });
   // abilities the NPC generator can give
   game.settings.register("starwarsffg", "abilityCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Ability.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Ability.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Ability.Name"),
+    hint: "SWFFG.Settings.Purchase.Ability.Hint",
     scope: "world",
     config: false,
     default: "world.star-wars-adversary-abilities",
@@ -468,8 +468,8 @@ Hooks.once("init", async function () {
   });
   // backgrounds
   game.settings.register("starwarsffg", "backgroundCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Background.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Background.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Background.Name"),
+    hint: "SWFFG.Settings.Purchase.Background.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudebackgrounds",
@@ -477,8 +477,8 @@ Hooks.once("init", async function () {
   });
   // obligations
   game.settings.register("starwarsffg", "obligationCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Obligation.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Obligation.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Obligation.Name"),
+    hint: "SWFFG.Settings.Purchase.Obligation.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudeobligations",
@@ -486,8 +486,8 @@ Hooks.once("init", async function () {
   });
   // species
   game.settings.register("starwarsffg", "speciesCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Species.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Species.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Species.Name"),
+    hint: "SWFFG.Settings.Purchase.Species.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudespecies",
@@ -495,8 +495,8 @@ Hooks.once("init", async function () {
   });
   // careers
   game.settings.register("starwarsffg", "careerCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Career.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Career.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Career.Name"),
+    hint: "SWFFG.Settings.Purchase.Career.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudecareers",
@@ -504,8 +504,8 @@ Hooks.once("init", async function () {
   });
   // motivations
   game.settings.register("starwarsffg", "motivationCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Motivation.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Motivation.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Motivation.Name"),
+    hint: "SWFFG.Settings.Purchase.Motivation.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudemotivations",
@@ -513,8 +513,8 @@ Hooks.once("init", async function () {
   });
   // items
   game.settings.register("starwarsffg", "itemCompendiums", {
-    name: game.i18n.localize("SWFFG.Settings.Purchase.Item.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Purchase.Item.Hint"),
+    name: _loc("SWFFG.Settings.Purchase.Item.Name"),
+    hint: "SWFFG.Settings.Purchase.Item.Hint",
     scope: "world",
     config: false,
     default: "world.oggdudeweapons,world.oggdudearmor,world.oggdudegear,world.oggdudearmorattachments,world.oggdudegenericattachments,world.oggdudeweaponattachments,world.oggdudearmormods,world.oggdudegenericmods,world.oggdudeweaponmods",
@@ -522,8 +522,8 @@ Hooks.once("init", async function () {
   });
   // defense dice setting
   game.settings.register("starwarsffg", "useDefense", {
-    name: game.i18n.localize("SWFFG.Settings.UseDefense.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.UseDefense.Hint"),
+    name: _loc("SWFFG.Settings.UseDefense.Name"),
+    hint: "SWFFG.Settings.UseDefense.Hint",
     scope: "client",
     config: false,
     default: true,
@@ -533,8 +533,8 @@ Hooks.once("init", async function () {
    * Register roll simulation mode
    */
   game.settings.register("starwarsffg", "displaySimulation", {
-    name: game.i18n.localize("SWFFG.Settings.Simulate.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.Simulate.Hint"),
+    name: _loc("SWFFG.Settings.Simulate.Name"),
+    hint: "SWFFG.Settings.Simulate.Hint",
     scope: "world",
     config: false,
     default: "GM",
@@ -546,8 +546,8 @@ Hooks.once("init", async function () {
     },
   });
   game.settings.register("starwarsffg", "rollSimulation", {
-    name: game.i18n.localize("SWFFG.Settings.SimulateCount.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.SimulateCount.Hint"),
+    name: _loc("SWFFG.Settings.SimulateCount.Name"),
+    hint: "SWFFG.Settings.SimulateCount.Hint",
     scope: "world",
     config: false,
     default: 10000,
@@ -560,15 +560,15 @@ Hooks.once("init", async function () {
    */
   // Register initiative rule
   game.settings.register("starwarsffg", "initiativeRule", {
-    name: game.i18n.localize("SWFFG.InitiativeMode"),
-    hint: game.i18n.localize("SWFFG.InitiativeModeHint"),
+    name: _loc("SWFFG.InitiativeMode"),
+    hint: "SWFFG.InitiativeModeHint",
     scope: "world",
     config: false,
     default: "v",
     type: String,
     choices: {
-      v: game.i18n.localize("SWFFG.SkillsNameVigilance"),
-      c: game.i18n.localize("SWFFG.SkillsNameCool"),
+      v: "SWFFG.SkillsNameVigilance",
+      c: "SWFFG.SkillsNameCool",
     },
     onChange: (rule) => _setffgInitiative(rule),
   });
@@ -595,9 +595,9 @@ Hooks.once("init", async function () {
 
   async function gameSkillsList() {
     game.settings.registerMenu("starwarsffg", "addskilltheme", {
-      name: game.i18n.localize("SWFFG.SettingsSkillListImporter"),
-      label: game.i18n.localize("SWFFG.SettingsSkillListImporterLabel"),
-      hint: game.i18n.localize("SWFFG.SettingsSkillListImporterHint"),
+      name: _loc("SWFFG.SettingsSkillListImporter"),
+      label: "SWFFG.SettingsSkillListImporterLabel",
+      hint: "SWFFG.SettingsSkillListImporterHint",
       icon: "fas fa-file-import",
       type: SkillListImporter,
       restricted: true,
@@ -631,8 +631,8 @@ Hooks.once("init", async function () {
       });
 
       game.settings.register("starwarsffg", "skilltheme", {
-        name: game.i18n.localize("SWFFG.SettingsSkillTheme"),
-        hint: game.i18n.localize("SWFFG.SettingsSkillThemeHint"),
+        name: _loc("SWFFG.SettingsSkillTheme"),
+        hint: "SWFFG.SettingsSkillThemeHint",
         scope: "world",
         config: false,
         default: "starwars",
@@ -654,8 +654,8 @@ Hooks.once("init", async function () {
         });
 
         const sorted = Object.keys(skills).sort(function (a, b) {
-          const x = game.i18n.localize(skills[a].label);
-          const y = game.i18n.localize(skills[b].label);
+          const x = _loc(skills[a].label);
+          const y = _loc(skills[b].label);
 
           return x < y ? -1 : x > y ? 1 : 0;
         });
@@ -882,7 +882,7 @@ Hooks.once("init", async function () {
     } catch (e) {
       // ui.notifications doesn't exist during init, so defer the warning until it does
       CONFIG.logger.warn("Failed to load custom statuses, likely bad JSON", e);
-      Hooks.once("ready", () => ui.notifications.warn(game.i18n.localize("SWFFG.Settings.AdditionalStatuses.BadJson")));
+      Hooks.once("ready", () => ui.notifications.warn("SWFFG.Settings.AdditionalStatuses.BadJson", { localize: true }));
     }
 
   // Register sheet application classes
@@ -1068,7 +1068,7 @@ Hooks.on("renderChatInput", (app, html, data) => {
         let user = {
           data: game.user.system,
         };
-        await DiceHelpers.displayRollDialog(user, dicePool, game.i18n.localize("SWFFG.RollingDefaultTitle"), "");
+        await DiceHelpers.displayRollDialog(user, dicePool, _loc("SWFFG.RollingDefaultTitle"), "");
       }
     }
   }
@@ -1082,7 +1082,7 @@ Hooks.on("renderActorDirectory", (app, html) => {
       wizardButtonIcon.classList.add("fa-solid", "fa-wand-magic-sparkles");
 
       const wizardButtonText = document.createElement("span");
-      wizardButtonText.textContent = game.i18n.localize("SWFFG.CharacterCreator.Entry.Button");
+      wizardButtonText.textContent = _loc("SWFFG.CharacterCreator.Entry.Button");
 
       const wizardButton = document.createElement("button");
       wizardButton.id = wizardId;
@@ -1095,7 +1095,7 @@ Hooks.on("renderActorDirectory", (app, html) => {
       folderElement.appendChild(wizardButton);
 
       wizardButton.onclick = async function () {
-        ui.notifications.info(game.i18n.localize("SWFFG.CharacterCreator.Entry.Loading"));
+        ui.notifications.info("SWFFG.CharacterCreator.Entry.Loading", { localize: true });
         const create = new CharacterCreator();
         create.render(true);
       }
@@ -1106,7 +1106,7 @@ Hooks.on("renderActorDirectory", (app, html) => {
       generatorButtonIcon.classList.add("fa-solid", "fa-users-gear");
 
       const generatorButtonText = document.createElement("span");
-      generatorButtonText.textContent = game.i18n.localize("SWFFG.NpcGenerator.App.Open");
+      generatorButtonText.textContent = _loc("SWFFG.NpcGenerator.App.Open");
 
       const generatorButton = document.createElement("button");
       generatorButton.id = generatorId;
@@ -1149,7 +1149,7 @@ Hooks.on("renderCompendiumDirectory", (app, html, data) => {
   browserBtn.type = "button";
   browserBtn.className = "swffg-open-browser";
   browserBtn.style.width = "100%";
-  browserBtn.innerHTML = `<i class="fas fa-book-open-reader"></i> ${game.i18n.localize("SWFFG.CompendiumBrowser.Open")}`;
+  browserBtn.innerHTML = `<i class="fas fa-book-open-reader"></i> ${_loc("SWFFG.CompendiumBrowser.Open")}`;
   browserBtn.addEventListener("click", (event) => {
     event.preventDefault();
     new CompendiumBrowser().render(true);
@@ -1319,8 +1319,8 @@ Hooks.once("ready", async () => {
           });
 
           const sorted = Object.keys(skills).sort(function (a, b) {
-            const x = game.i18n.localize(skills[a].abrev);
-            const y = game.i18n.localize(skills[b].abrev);
+            const x = _loc(skills[a].abrev);
+            const y = _loc(skills[b].abrev);
 
             return x < y ? -1 : x > y ? 1 : 0;
           });
@@ -1557,7 +1557,7 @@ Hooks.once("ready", async () => {
   // future functionality to allow multiple menu items to be passed to destiny pool
   const defaultDestinyMenu = [
     {
-      name: game.i18n.localize("SWFFG.GroupManager"),
+      name: _loc("SWFFG.GroupManager"),
       icon: '<i class="fas fa-users"></i>',
       callback: () => {
         new GroupManager().render(true);
@@ -1565,10 +1565,10 @@ Hooks.once("ready", async () => {
       minimumRole: CONST.USER_ROLES.GAMEMASTER,
     },
     {
-      name: game.i18n.localize("SWFFG.RequestDestinyRoll"),
+      name: _loc("SWFFG.RequestDestinyRoll"),
       icon: '<i class="fas fa-dice-d20"></i>',
       callback: (li) => {
-        const messageText = `<button class="ffg-destiny-roll">${game.i18n.localize("SWFFG.DestinyPoolRoll")}</button>`;
+        const messageText = `<button class="ffg-destiny-roll">${_loc("SWFFG.DestinyPoolRoll")}</button>`;
 
         new Map([...game.settings.settings].filter(([k, v]) => v.key.includes("destinyrollers"))).forEach((i) => {
           game.settings.set(i.namespace, i.key, undefined);
@@ -1959,16 +1959,16 @@ Hooks.on("renderGamePause", function (_application, element, _context, _options)
 async function registerCrewRoles() {
   const defaultArrayCrewRoles = [
     {
-      "role_name":  game.i18n.localize("SWFFG.Crew.Roles.Gunner.Name"),
-      "role_skill":  game.i18n.localize("SWFFG.SkillsNameGunnery"),
+      "role_name":  _loc("SWFFG.Crew.Roles.Gunner.Name"),
+      "role_skill":  _loc("SWFFG.SkillsNameGunnery"),
       "use_weapons": true,
       "use_handling": false
     }
   ];
   game.settings.registerMenu("starwarsffg", "arrayCrewRoles", {
-    name: game.i18n.localize("SWFFG.Crew.Settings.Name"),
-    label: game.i18n.localize("SWFFG.Crew.Settings.Label"),
-    hint: game.i18n.localize("SWFFG.Crew.Settings.Hint"),
+    name: _loc("SWFFG.Crew.Settings.Name"),
+    label: "SWFFG.Crew.Settings.Label",
+    hint: "SWFFG.Crew.Settings.Hint",
     icon: "fas fa-file-import",
     type: CrewSettings,
     restricted: true,
@@ -1983,7 +1983,7 @@ async function registerCrewRoles() {
     type: Object,
   });
   const initiativeCrewRole = {
-      "role_name":  game.i18n.localize("SWFFG.Crew.Roles.Initiative.Name"),
+      "role_name":  _loc("SWFFG.Crew.Roles.Initiative.Name"),
       "role_skill": undefined,
       "use_weapons": false,
       "use_handling": false

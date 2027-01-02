@@ -110,7 +110,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   async _prepareContext() {
     const tabs = SWFFG_COMPENDIUM_BROWSER_TABS.map((t) => ({
       ...t,
-      label: game.i18n.localize(t.label),
+      label: _loc(t.label),
       active: t.id === this._activeTab,
     }));
     const shown = this._filtered.slice(0, this._renderedCount);
@@ -132,7 +132,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
       hasMore: this._renderedCount < this._filtered.length,
       loading: this._loading,
       empty: !this._loading && this._filtered.length === 0,
-      localizeType: (type) => game.i18n.localize(`TYPES.${this.currentTabDef.documentClass}.${type}`),
+      localizeType: (type) => _loc(`TYPES.${this.currentTabDef.documentClass}.${type}`),
     };
   }
 
@@ -175,7 +175,7 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
       this._applyFilters();
     } catch (err) {
       CONFIG.logger.error(`CompendiumBrowser: failed to load index`, err);
-      ui.notifications.error(game.i18n.localize("SWFFG.CompendiumBrowser.Errors.LoadFailed"));
+      ui.notifications.error("SWFFG.CompendiumBrowser.Errors.LoadFailed", { localize: true });
       this._fullIndex = [];
       this._filtered = [];
       this._availableTags = [];
@@ -194,9 +194,9 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
   _refreshCount() {
     const el = this.element?.querySelector(".cb-count");
     if (!el) return;
-    const count = game.i18n.format("SWFFG.CompendiumBrowser.ResultsCount", { count: this._filtered.length });
+    const count = _loc("SWFFG.CompendiumBrowser.ResultsCount", { count: this._filtered.length });
     const active = this._selectedTags.size + this._statFilters.size;
-    const selected = game.i18n.localize("SWFFG.CompendiumBrowser.TagsSelected");
+    const selected = _loc("SWFFG.CompendiumBrowser.TagsSelected");
     const note = active
       ? `<span class="cb-filtered-note">(${active} ${selected})</span>`
       : "";
@@ -281,14 +281,14 @@ export default class CompendiumBrowser extends HandlebarsApplicationMixin(Applic
       const sorted = [...values].sort(
         (a, b) => (numeric ? Number(a) - Number(b) : a.localeCompare(b, game.i18n.lang)));
       const options = sorted.map((value) => ({ value, label: CompendiumBrowser._statLabel(value) }));
-      this._statOptions.push({ key: def.key, label: game.i18n.localize(def.label), options, numeric });
+      this._statOptions.push({ key: def.key, label: _loc(def.label), options, numeric });
     }
   }
 
   static _statLabel(value) {
-    if (value === "true") return game.i18n.localize("SWFFG.OptionValueYes");
-    if (value === "false") return game.i18n.localize("SWFFG.OptionValueNo");
-    return game.i18n.localize(value);
+    if (value === "true") return _loc("SWFFG.OptionValueYes");
+    if (value === "false") return _loc("SWFFG.OptionValueNo");
+    return _loc(value);
   }
 
   _applyFilters() {

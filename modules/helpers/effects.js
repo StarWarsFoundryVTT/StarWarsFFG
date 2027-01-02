@@ -9,12 +9,12 @@ export default class EffectHelpers {
   // Map an ActiveEffect to what the effects tab displays
   static transformEffects(effect) {
     const durationKey = EffectHelpers.DURATION_LABELS[effect.system?.duration] ?? "SWFFG.Effect.Duration.Permanent";
-    const duration = game.i18n.localize(durationKey);
+    const duration = _loc(durationKey);
 
     const changes = effect.system.changes.map((change) => ({
       // LStrip 'system.' for shorter keys
       key: change.key.startsWith("system.") ? change.key.substring(7) : change.key,
-      type: game.i18n.localize(ActiveEffect.implementation.CHANGE_TYPES[change.type]?.label ?? change.type),
+      type: _loc(ActiveEffect.implementation.CHANGE_TYPES[change.type]?.label ?? change.type),
       value: change.value,
     }));
 

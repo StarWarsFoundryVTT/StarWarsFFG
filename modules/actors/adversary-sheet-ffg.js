@@ -57,29 +57,29 @@ export class AdversarySheetFFG extends ActorSheetFFG {
     if (this.actor.type === "character") {
       this.sheetoptions.clear();
       this.sheetoptions.register("enableAutoSoakCalculation", {
-        name: game.i18n.localize("SWFFG.EnableSoakCalc"),
-        hint: game.i18n.localize("SWFFG.EnableSoakCalcHint"),
+        name: _loc("SWFFG.EnableSoakCalc"),
+        hint: _loc("SWFFG.EnableSoakCalcHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableForcePool", {
-        name: game.i18n.localize("SWFFG.EnableForcePool"),
-        hint: game.i18n.localize("SWFFG.EnableForcePoolHint"),
+        name: _loc("SWFFG.EnableForcePool"),
+        hint: _loc("SWFFG.EnableForcePoolHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableStrainThreshold", {
-        name: game.i18n.localize("SWFFG.EnableStrainThreshold"),
-        hint: game.i18n.localize("SWFFG.EnableStrainThresholdHint"),
+        name: _loc("SWFFG.EnableStrainThreshold"),
+        hint: _loc("SWFFG.EnableStrainThresholdHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("talentSorting", {
-        name: game.i18n.localize("SWFFG.EnableSortTalentsByActivation"),
-        hint: game.i18n.localize("SWFFG.EnableSortTalentsByActivationHint"),
+        name: _loc("SWFFG.EnableSortTalentsByActivation"),
+        hint: _loc("SWFFG.EnableSortTalentsByActivationHint"),
         type: "Array",
         default: 0,
-        options: [game.i18n.localize("SWFFG.UseGlobalSetting"), game.i18n.localize("SWFFG.OptionValueYes"), game.i18n.localize("SWFFG.OptionValueNo")],
+        options: [_loc("SWFFG.UseGlobalSetting"), _loc("SWFFG.OptionValueYes"), _loc("SWFFG.OptionValueNo")],
       });
     }
   }

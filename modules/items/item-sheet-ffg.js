@@ -273,7 +273,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
             value: attr?.value ? parseInt(attr.value, 10) : 0,
             modtype: "Characteristic",
             mod: key,
-            label: game.i18n.localize(CONFIG.FFG.characteristics[key].label),
+            label: _loc(CONFIG.FFG.characteristics[key].label),
           };
         });
 
@@ -546,35 +546,35 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     if (["gear", "weapon", "armour"].includes(this.object.type)) {
       this.sheetoptions = new ItemOptions(this, html);
       this.sheetoptions.register("enablePrice", {
-        name: game.i18n.localize("SWFFG.SheetOptions2.EnablePrice.Name"),
-        hint: game.i18n.localize("SWFFG.SheetOptions2.EnablePrice.Hint"),
+        name: _loc("SWFFG.SheetOptions2.EnablePrice.Name"),
+        hint: _loc("SWFFG.SheetOptions2.EnablePrice.Hint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableRarity", {
-        name: game.i18n.localize("SWFFG.SheetOptions2.enableRarity.Name"),
-        hint: game.i18n.localize("SWFFG.SheetOptions2.enableRarity.Hint"),
+        name: _loc("SWFFG.SheetOptions2.enableRarity.Name"),
+        hint: _loc("SWFFG.SheetOptions2.enableRarity.Hint"),
         type: "Boolean",
         default: true,
       });
 
       if (this.object.type === "gear") {
         this.sheetoptions.register("medicalType", {
-          name: game.i18n.localize("SWFFG.SheetOptions2.isMedical.Name"),
-          hint: game.i18n.localize("SWFFG.SheetOptions2.isMedical.Hint"),
+          name: _loc("SWFFG.SheetOptions2.isMedical.Name"),
+          hint: _loc("SWFFG.SheetOptions2.isMedical.Hint"),
           type: "Array",
           default: 0,
           options: {
-            0: game.i18n.localize("SWFFG.MedicalItemType.No"),
-            1: game.i18n.localize("SWFFG.MedicalItemType.Stimpack"),
-            2: game.i18n.localize("SWFFG.MedicalItemType.EmergencyRepairPatch"),
+            0: _loc("SWFFG.MedicalItemType.No"),
+            1: _loc("SWFFG.MedicalItemType.Stimpack"),
+            2: _loc("SWFFG.MedicalItemType.EmergencyRepairPatch"),
           },
         });
       }
       if (["weapon", "shipweapon"].includes(this.object.type)) {
         this.sheetoptions.register("enableAmmo", {
-          name: game.i18n.localize("SWFFG.SheetOptions2.enableAmmo.Name"),
-          hint: game.i18n.localize("SWFFG.SheetOptions2.enableAmmo.Hint"),
+          name: _loc("SWFFG.SheetOptions2.enableAmmo.Name"),
+          hint: _loc("SWFFG.SheetOptions2.enableAmmo.Hint"),
           type: "Boolean",
           default: false,
         });
@@ -685,7 +685,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
             const typeChoices = {};
             for (const key of Object.keys(CONFIG.FFG.itemmodifier_types)) {
               const entry = CONFIG.FFG.itemmodifier_types[key];
-              typeChoices[entry.value] = game.i18n.localize(entry.label);
+              typeChoices[entry.value] = _loc(entry.label);
             }
             const data = {
               sourceObject: this.object,
@@ -1024,7 +1024,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
             buttons: {
               done: {
                 icon: '<i class="fas fa-check"></i>',
-                label: game.i18n.localize("SWFFG.ButtonAccept"),
+                label: _loc("SWFFG.ButtonAccept"),
                 callback: (html) => {
                   switch (itemType) {
                     case "itemmodifier": {
@@ -1056,7 +1056,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
               },
               cancel: {
                 icon: '<i class="fas fa-times"></i>',
-                label: game.i18n.localize("SWFFG.Cancel"),
+                label: _loc("SWFFG.Cancel"),
               },
             },
           },
@@ -1244,7 +1244,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     const availableXPToLog = foundry.utils.deepClone(owner.system.experience.available);
     const totalXP = owner.system.experience.total;
     if (cost > availableXPToLog) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       throw new Error("Not enough XP");
     }
     const AEState = await ActorHelpers.beginEditMode(owner, true);
@@ -1277,12 +1277,12 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     const talent = $(".talent-name", li).data("name");
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Talent.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Talent.ConfirmText", {cost: cost, talent: talent}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.Talent.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.Talent.ConfirmText", {cost: cost, talent: talent}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               // update the form because the fields are read when an update is performed
               const talentId = $(li).attr("id");
@@ -1295,7 +1295,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -1312,17 +1312,17 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     const sourceIndex = $(event.currentTarget).data("index");
     if (action === "add") {
       const addSource = new Dialog({
-        title: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Title"),
+        title: _loc("SWFFG.Meta.Sources.AddSource.Title"),
         content: `
-          <p>${game.i18n.localize("SWFFG.Meta.Sources.AddSource.Book")} :</p>
+          <p>${_loc("SWFFG.Meta.Sources.AddSource.Book")} :</p>
           <input type="text" id="book" name="book" value="Force and Destiny Core Rulebook" autofocus>
-          <p>${game.i18n.localize("SWFFG.Meta.Sources.AddSource.Page")}:</p>
+          <p>${_loc("SWFFG.Meta.Sources.AddSource.Page")}:</p>
           <input type="number" id="page" name="page" value="0">
         `,
         buttons: {
           submit: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Submit"),
+            label: _loc("SWFFG.Meta.Sources.AddSource.Submit"),
             callback: async (obj, event) => {
               const jObj = $(obj);
               const bookName = jObj.find("#book").val();
@@ -1332,7 +1332,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-x"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Cancel"),
+            label: _loc("SWFFG.Meta.Sources.AddSource.Cancel"),
           },
         },
         default: "submit",
@@ -1353,15 +1353,15 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     const tagIndex = $(event.currentTarget).data("index");
     if (action === "add") {
       const addTag = new Dialog({
-        title: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Title"),
+        title: _loc("SWFFG.Meta.Tags.AddTag.Title"),
         content: `
-          <p>${game.i18n.localize("SWFFG.Meta.Tags.AddTag.Tag")} :</p>
+          <p>${_loc("SWFFG.Meta.Tags.AddTag.Tag")} :</p>
           <input type="text" id="tag" name="tag" value="" autofocus>
         `,
         buttons: {
           submit: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Submit"),
+            label: _loc("SWFFG.Meta.Tags.AddTag.Submit"),
             callback: async (obj, event) => {
               const jObj = $(obj);
               const tag = jObj.find("#tag").val();
@@ -1372,7 +1372,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-x"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Cancel"),
+            label: _loc("SWFFG.Meta.Tags.AddTag.Cancel"),
           },
         },
         default: "submit",
@@ -1412,12 +1412,12 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     let availableXPToLog;
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.FP.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.FP.ConfirmText", {cost: cost, upgrade: upgradeName}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.FP.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.FP.ConfirmText", {cost: cost, upgrade: upgradeName}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               try {
                 // this fixes the actual math bugs but the log shows incorrect values. need to fix that.
@@ -1441,7 +1441,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -1464,12 +1464,12 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     let availableXPToLog;
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SA.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.SA.ConfirmText", {cost: cost, upgrade: upgradeName}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.SA.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.SA.ConfirmText", {cost: cost, upgrade: upgradeName}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
 
               try {
@@ -1495,7 +1495,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -1518,12 +1518,12 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
     let availableXPToLog;
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Specialization.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Specialization.ConfirmText", {cost: cost, upgrade: upgradeName}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.Specialization.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.Specialization.ConfirmText", {cost: cost, upgrade: upgradeName}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
 
               try {
@@ -1547,7 +1547,7 @@ export class ItemSheetFFG extends foundry.appv1.sheets.ItemSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },

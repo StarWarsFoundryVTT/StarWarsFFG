@@ -26,7 +26,7 @@ export default class RollBuilderFFG extends FormApplication {
 
   /** @override */
   get title() {
-    return this.description || game.i18n.localize("SWFFG.RollingDefaultTitle");
+    return this.description || _loc("SWFFG.RollingDefaultTitle");
   }
 
   /** @override */
@@ -193,9 +193,9 @@ export default class RollBuilderFFG extends FormApplication {
         this.dicePool.renderAdvancedPreview(container);
 
         const messageText = `<div>
-          <div>${game.i18n.localize("SWFFG.SentDicePoolRollHint")}</div>
+          <div>${_loc("SWFFG.SentDicePoolRollHint")}</div>
           ${$(container).html()}
-          <button class="ffg-pool-to-player">${game.i18n.localize("SWFFG.SentDicePoolRoll")}</button>
+          <button class="ffg-pool-to-player">${_loc("SWFFG.SentDicePoolRoll")}</button>
         </div>`;
 
         let chatOptions = {
@@ -231,7 +231,7 @@ export default class RollBuilderFFG extends FormApplication {
             alias: this.roll.data?.token?.name,
             token: this.roll.data?.token?._id,
           },
-          flavor: `${game.i18n.localize("SWFFG.Rolling")} ${game.i18n.localize(this.roll.skillName)}...`,
+          flavor: `${_loc("SWFFG.Rolling")} ${_loc(this.roll.skillName)}...`,
         });
         if (this.roll?.sound) {
           foundry.audio.AudioHelper.play({ src: this.roll.sound }, true);

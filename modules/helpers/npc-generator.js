@@ -12,7 +12,7 @@ const FILTERS = ["species", ...constants.itemTypes];
 
 /** An item's stats for the gear list */
 export async function describeItem(doc) {
-  const t = (key) => game.i18n.localize(key);
+  const t = (key) => _loc(key);
   const system = doc.system;
   const stats = [];
   const add = (label, value, summary = false) => {
@@ -142,8 +142,8 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
     const species = game.i18n.sortObjects([...this._content.species], "name");
     const folders = game.i18n.sortObjects(game.folders.filter((f) => f.type === "Actor"), "name");
     const speciesList = selected([
-      { value: "", label: game.i18n.localize(`${PREFIX}.Random`), icon: "fa-solid fa-dice" },
-      { value: "none", label: game.i18n.localize(`${PREFIX}.NoSpecies`), icon: "fa-solid fa-ban" },
+      { value: "", label: _loc(`${PREFIX}.Random`), icon: "fa-solid fa-dice" },
+      { value: "none", label: _loc(`${PREFIX}.NoSpecies`), icon: "fa-solid fa-ban" },
       ...species.map((s) => ({ value: s.uuid, label: s.name, img: s.img })),
     ], c.species);
     // each limit offers the tags its own kind of entry carries
@@ -165,10 +165,10 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
       })),
       // the adversary types are the ones with a tier table
       types: selected(Object.keys(CONFIG.FFG.npcGenerator.tiers).map((t) => ({
-        value: t, label: game.i18n.localize(`TYPES.Actor.${t}`),
+        value: t, label: _loc(`TYPES.Actor.${t}`),
       })), c.type),
       tiers: selected(Array.fromRange(constants.tierCount, 1).map((t) => ({
-        value: t, label: game.i18n.localize(`${PREFIX}.Tier${t}`),
+        value: t, label: _loc(`${PREFIX}.Tier${t}`),
       })), c.tier),
       minion: c.type === "minion",
       size: c.size,
@@ -180,7 +180,7 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
       rarityMin: c.rarityMin,
       rarityMax: c.rarityMax,
       folders: selected([
-        { value: "", label: game.i18n.localize(`${PREFIX}.NoFolder`) },
+        { value: "", label: _loc(`${PREFIX}.NoFolder`) },
         ...folders.map((f) => ({ value: f.id, label: f.name })),
       ], c.folder),
       name: c.name,
@@ -245,7 +245,7 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The NPC as the preview shows it */
   _preview() {
     const draft = this._draft;
-    const t = (key) => game.i18n.localize(key);
+    const t = (key) => _loc(key);
     const stats = [
       { label: t("SWFFG.Soak"), value: draft.stats.soak },
       { label: t("SWFFG.Defense"), value: draft.stats.defence },
@@ -276,7 +276,7 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
   _skillRow(key) {
     return {
       key: key,
-      label: game.i18n.localize(CONFIG.FFG.skills[key]?.label ?? key),
+      label: _loc(CONFIG.FFG.skills[key]?.label ?? key),
       ...this._pool(key),
     };
   }
@@ -288,8 +288,8 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
     const group = this._draft.skills[key]?.groupskill;
     return {
       pool: pool.renderPreview().innerHTML,
-      tooltip: game.i18n.format(`${PREFIX}.${group ? "GroupPool" : "Pool"}`, {
-        characteristic: game.i18n.localize(CONFIG.FFG.characteristics[dice.characteristic]?.label ?? ""),
+      tooltip: _loc(`${PREFIX}.${group ? "GroupPool" : "Pool"}`, {
+        characteristic: _loc(CONFIG.FFG.characteristics[dice.characteristic]?.label ?? ""),
         value: dice.value,
         rank: dice.rank,
         size: this._draft.size,
@@ -348,7 +348,7 @@ export class NpcGenerator extends HandlebarsApplicationMixin(ApplicationV2) {
     target.disabled = true;
     try {
       const actor = await createActor(this._draft, { folder: this._choices.folder || null });
-      ui.notifications.info(game.i18n.format(`${PREFIX}.Created`, { name: actor.name }));
+      ui.notifications.info(`${PREFIX}.Created`, { format: { name: actor.name } });
       actor.sheet.render(true);
     } finally {
       target.disabled = false;

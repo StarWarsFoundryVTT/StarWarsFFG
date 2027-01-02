@@ -24,72 +24,72 @@ export default class SettingsHelpers {
     });
 
     game.settings.registerMenu("starwarsffg", "rulesetSettings", {
-      name: game.i18n.localize("SWFFG.Settings.ruleset.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.ruleset.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.ruleset.Label"),
+      name: _loc("SWFFG.Settings.ruleset.Name"),
+      hint: "SWFFG.Settings.ruleset.Hint",
+      label: "SWFFG.Settings.ruleset.Label",
       icon: "fa-solid fa-scroll",
       type: rulesetSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "uiSettings", {
-      name: game.i18n.localize("SWFFG.Settings.ui.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.ui.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.ui.Label"),
+      name: _loc("SWFFG.Settings.ui.Name"),
+      hint: "SWFFG.Settings.ui.Hint",
+      label: "SWFFG.Settings.ui.Label",
       icon: "fas fa-palette",
       type: uiSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "combatSettings", {
-      name: game.i18n.localize("SWFFG.Settings.combat.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.combat.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.combat.Label"),
+      name: _loc("SWFFG.Settings.combat.Name"),
+      hint: "SWFFG.Settings.combat.Hint",
+      label: "SWFFG.Settings.combat.Label",
       icon: "fa-solid fa-swords",
       type: combatSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "actorSettings", {
-      name: game.i18n.localize("SWFFG.Settings.actor.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.actor.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.actor.Label"),
+      name: _loc("SWFFG.Settings.actor.Name"),
+      hint: "SWFFG.Settings.actor.Hint",
+      label: "SWFFG.Settings.actor.Label",
       icon: "fas fa-user-alt",
       type: actorSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "xpSpendingSettings", {
-      name: game.i18n.localize("SWFFG.Settings.xpSpending.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.xpSpending.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.xpSpending.Label"),
+      name: _loc("SWFFG.Settings.xpSpending.Name"),
+      hint: "SWFFG.Settings.xpSpending.Hint",
+      label: "SWFFG.Settings.xpSpending.Label",
       icon: "fa-solid fa-treasure-chest",
       type: xpSpendingSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "localizationSettings", {
-      name: game.i18n.localize("SWFFG.Settings.localization.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.localization.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.localization.Label"),
+      name: _loc("SWFFG.Settings.localization.Name"),
+      hint: "SWFFG.Settings.localization.Hint",
+      label: "SWFFG.Settings.localization.Label",
       icon: "fa-solid fa-font",
       type: localizationSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", "groupManagerSettings", {
-      name: game.i18n.localize("SWFFG.Settings.groupManager.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.groupManager.Hint"),
-      label: game.i18n.localize("SWFFG.Settings.groupManager.Label"),
+      name: _loc("SWFFG.Settings.groupManager.Name"),
+      hint: "SWFFG.Settings.groupManager.Hint",
+      label: "SWFFG.Settings.groupManager.Label",
       icon: "fa-solid fa-user-group",
       type: groupManagerSettings,
       restricted: true,
     });
 
     game.settings.registerMenu("starwarsffg", NAME_TABLES, {
-      name: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Name"),
-      hint: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Hint"),
-      label: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Label"),
+      name: _loc("SWFFG.NpcGenerator.NameTables.Name"),
+      hint: "SWFFG.NpcGenerator.NameTables.Hint",
+      label: "SWFFG.NpcGenerator.NameTables.Label",
       icon: "fa-solid fa-signature",
       type: NpcNameTables,
       restricted: true,
@@ -97,8 +97,8 @@ export default class SettingsHelpers {
 
     // the roll tables the NPC generator draws names from, as [{ scope, part, table }]
     game.settings.register("starwarsffg", NAME_TABLES, {
-      name: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Name"),
-      hint: game.i18n.localize("SWFFG.NpcGenerator.NameTables.Hint"),
+      name: _loc("SWFFG.NpcGenerator.NameTables.Name"),
+      hint: "SWFFG.NpcGenerator.NameTables.Hint",
       scope: "world",
       config: false,
       default: [],
@@ -116,8 +116,8 @@ export default class SettingsHelpers {
 
     // Register dice theme setting
     game.settings.register("starwarsffg", "dicetheme", {
-      name: game.i18n.localize("SWFFG.SettingsDiceTheme"),
-      hint: game.i18n.localize("SWFFG.SettingsDiceThemeHint"),
+      name: _loc("SWFFG.SettingsDiceTheme"),
+      hint: "SWFFG.SettingsDiceThemeHint",
       scope: "world",
       config: false,
       default: "starwars",
@@ -136,8 +136,8 @@ export default class SettingsHelpers {
 
     // Register vehicle range bands
     game.settings.register("starwarsffg", "vehicleRangeBand", {
-      name: game.i18n.localize("SWFFG.SettingsVehicleRange"),
-      hint: game.i18n.localize("SWFFG.SettingsVehicleRangeHint"),
+      name: _loc("SWFFG.SettingsVehicleRange"),
+      hint: "SWFFG.SettingsVehicleRangeHint",
       scope: "world",
       config: false,
       default: "starwars",
@@ -153,8 +153,8 @@ export default class SettingsHelpers {
 
     // Enable auto Soak calculation
     game.settings.register("starwarsffg", "enableSoakCalc", {
-      name: game.i18n.localize("SWFFG.EnableSoakCalc"),
-      hint: game.i18n.localize("SWFFG.EnableSoakCalcHint"),
+      name: _loc("SWFFG.EnableSoakCalc"),
+      hint: "SWFFG.EnableSoakCalcHint",
       scope: "world",
       config: false,
       default: true,
@@ -164,8 +164,8 @@ export default class SettingsHelpers {
 
     // Characteristic dice and result modifiers (#2372)
     game.settings.register("starwarsffg", "characteristicDiceMods", {
-      name: game.i18n.localize("SWFFG.Settings.CharacteristicDiceMods.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.CharacteristicDiceMods.Hint"),
+      name: _loc("SWFFG.Settings.CharacteristicDiceMods.Name"),
+      hint: "SWFFG.Settings.CharacteristicDiceMods.Hint",
       scope: "world",
       config: false,
       default: false,
@@ -174,8 +174,8 @@ export default class SettingsHelpers {
 
     // Register grouping talents so people can let them be ordered by purchase history
     game.settings.register("starwarsffg", "talentSorting", {
-      name: game.i18n.localize("SWFFG.EnableSortTalentsByActivationGlobal"),
-      hint: game.i18n.localize("SWFFG.EnableSortTalentsByActivationHint"),
+      name: _loc("SWFFG.EnableSortTalentsByActivationGlobal"),
+      hint: "SWFFG.EnableSortTalentsByActivationHint",
       scope: "world",
       config: false,
       default: false,
@@ -185,8 +185,8 @@ export default class SettingsHelpers {
 
     // Register skill sorting by localised value setting
     game.settings.register("starwarsffg", "skillSorting", {
-      name: game.i18n.localize("SWFFG.SettingsSkillSorting"),
-      hint: game.i18n.localize("SWFFG.SettingsSkillSortingHint"),
+      name: _loc("SWFFG.SettingsSkillSorting"),
+      hint: "SWFFG.SettingsSkillSortingHint",
       scope: "world",
       config: false,
       default: false,
@@ -196,15 +196,15 @@ export default class SettingsHelpers {
 
     // Register setting for group manager Player Character List display mode
     game.settings.register("starwarsffg", "pcListMode", {
-      name: game.i18n.localize("SWFFG.SettingsPCListMode"),
-      hint: game.i18n.localize("SWFFG.SettingsPCListModeHint"),
+      name: _loc("SWFFG.SettingsPCListMode"),
+      hint: "SWFFG.SettingsPCListModeHint",
       scope: "world",
       config: false,
       default: "active",
       type: String,
       choices: {
-        active: game.i18n.localize("SWFFG.SettingsPCListModeActive"),
-        owned: game.i18n.localize("SWFFG.SettingsPCListModeOwned"),
+        active: "SWFFG.SettingsPCListModeActive",
+        owned: "SWFFG.SettingsPCListModeOwned",
       },
       onChange: (rule) => {
         renderGroupManager();
@@ -220,9 +220,9 @@ export default class SettingsHelpers {
       type: Number,
       onChange: (rule) => {
         renderGroupManager();
-        let destinyLight = game.settings.get("starwarsffg", "dPoolLight");
+        const destinyLight = game.settings.get("starwarsffg", "dPoolLight");
         document.getElementById("destinyLight").setAttribute("data-value", destinyLight);
-        document.getElementById("destinyLight").innerHTML = destinyLight + `<span>${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-light"))}</span>`;
+        document.getElementById("destinyLight").innerHTML = destinyLight + `<span>${_loc(game.settings.get("starwarsffg", "destiny-pool-light"))}</span>`;
       },
     });
     game.settings.register("starwarsffg", "dPoolDark", {
@@ -233,17 +233,17 @@ export default class SettingsHelpers {
       type: Number,
       onChange: (rule) => {
         renderGroupManager();
-        let destinyDark = game.settings.get("starwarsffg", "dPoolDark");
+        const destinyDark = game.settings.get("starwarsffg", "dPoolDark");
         document.getElementById("destinyDark").setAttribute("data-value", destinyDark);
-        document.getElementById("destinyDark").innerHTML = destinyDark + `<span>${game.i18n.localize(game.settings.get("starwarsffg", "destiny-pool-dark"))}</span>`;
+        document.getElementById("destinyDark").innerHTML = destinyDark + `<span>${_loc(game.settings.get("starwarsffg", "destiny-pool-dark"))}</span>`;
       },
     });
 
     // Register settings for UI Themes
     game.settings.register("starwarsffg", "ui-uitheme", {
       module: "starwarsffg",
-      name: game.i18n.localize("SWFFG.SettingsUITheme"),
-      hint: game.i18n.localize("SWFFG.SettingsUIThemeHint"),
+      name: _loc("SWFFG.SettingsUITheme"),
+      hint: "SWFFG.SettingsUIThemeHint",
       scope: "world",
       config: false,
       default: "mandar",
@@ -258,8 +258,8 @@ export default class SettingsHelpers {
 
     // Register setting for token healthy
     game.settings.register("starwarsffg", "ui-token-healthy", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Healthy.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Healthy.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.Healthy.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.Healthy.Hint",
       scope: "world",
       config: false,
       default: "#63b712",
@@ -267,8 +267,8 @@ export default class SettingsHelpers {
     });
     // Register setting for token wounded
     game.settings.register("starwarsffg", "ui-token-wounded", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Wounded.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Wounded.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.Wounded.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.Wounded.Hint",
       scope: "world",
       config: false,
       default: "#c70039",
@@ -276,16 +276,16 @@ export default class SettingsHelpers {
     });
     // Register setting for token over-wounds
     game.settings.register("starwarsffg", "ui-token-overwounded", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Overwounded.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Overwounded.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.Overwounded.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.Overwounded.Hint",
       scope: "world",
       config: false,
       default: "#e3963e",
       type: String,
     });
     game.settings.register("starwarsffg", "ui-token-stamina-ok", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Stamina.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.Stamina.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.Stamina.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.Stamina.Hint",
       scope: "world",
       config: false,
       default: "#59a1f6",
@@ -293,8 +293,8 @@ export default class SettingsHelpers {
     });
     // Register setting for token wounded
     game.settings.register("starwarsffg", "ui-token-stamina-damaged", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.StaminaDamaged.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.StaminaDamaged.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.StaminaDamaged.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.StaminaDamaged.Hint",
       scope: "world",
       config: false,
       default: "#092A7EFF",
@@ -302,8 +302,8 @@ export default class SettingsHelpers {
     });
     // Register setting for token over-wounds
     game.settings.register("starwarsffg", "ui-token-stamina-over", {
-      name: game.i18n.localize("SWFFG.Settings.Tokens.Bar.StaminaOver.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.Tokens.Bar.StaminaOver.Hint"),
+      name: _loc("SWFFG.Settings.Tokens.Bar.StaminaOver.Name"),
+      hint: "SWFFG.Settings.Tokens.Bar.StaminaOver.Hint",
       scope: "world",
       config: false,
       default: "#bd1ad0",
@@ -312,8 +312,8 @@ export default class SettingsHelpers {
 
     game.settings.register("starwarsffg", "ui-pausedImage", {
       module: "starwarsffg",
-      name: game.i18n.localize("SWFFG.SettingsPausedImage"),
-      hint: game.i18n.localize("SWFFG.SettingsPausedImageHint"),
+      name: _loc("SWFFG.SettingsPausedImage"),
+      hint: "SWFFG.SettingsPausedImageHint",
       scope: "world",
       config: false,
       default: "",
@@ -323,8 +323,8 @@ export default class SettingsHelpers {
     });
 
     game.settings.register("starwarsffg", "destiny-pool-light", {
-      name: game.i18n.localize("SWFFG.SettingsDestinyLight"),
-      hint: game.i18n.localize("SWFFG.SettingsDestinyLightHint"),
+      name: _loc("SWFFG.SettingsDestinyLight"),
+      hint: "SWFFG.SettingsDestinyLightHint",
       scope: "world",
       config: false,
       default: "SWFFG.Lightside",
@@ -338,8 +338,8 @@ export default class SettingsHelpers {
     });
 
     game.settings.register("starwarsffg", "destiny-pool-dark", {
-      name: game.i18n.localize("SWFFG.SettingsDestinyDark"),
-      hint: game.i18n.localize("SWFFG.SettingsDestinyDarkHint"),
+      name: _loc("SWFFG.SettingsDestinyDark"),
+      hint: "SWFFG.SettingsDestinyDarkHint",
       scope: "world",
       config: false,
       default: "SWFFG.Darkside",
@@ -353,8 +353,8 @@ export default class SettingsHelpers {
     });
 
     game.settings.register("starwarsffg", "currency-name", {
-      name: game.i18n.localize("SWFFG.SettingsCurrencyName"),
-      hint: game.i18n.localize("SWFFG.SettingsCurrencyNameHint"),
+      name: _loc("SWFFG.SettingsCurrencyName"),
+      hint: "SWFFG.SettingsCurrencyNameHint",
       scope: "world",
       config: false,
       default: "SWFFG.DescriptionCredits",
@@ -368,8 +368,8 @@ export default class SettingsHelpers {
     });
 
     game.settings.register("starwarsffg", "enableForceDie", {
-      name: game.i18n.localize("SWFFG.SettingsEnableForceDie"),
-      hint: game.i18n.localize("SWFFG.SettingsEnableForceDieHint"),
+      name: _loc("SWFFG.SettingsEnableForceDie"),
+      hint: "SWFFG.SettingsEnableForceDieHint",
       scope: "world",
       config: false,
       default: true,
@@ -386,8 +386,8 @@ export default class SettingsHelpers {
 
     // Increase compatibility with old versions (likely to make new games kinda weird as it updates items from chat data)
     game.settings.register("starwarsffg", "oldWorldCompatability", {
-      name: game.i18n.localize("SWFFG.OldWorld.CompatLabel"),
-      hint: game.i18n.localize("SWFFG.OldWorld.CompatHint"),
+      name: _loc("SWFFG.OldWorld.CompatLabel"),
+      hint: "SWFFG.OldWorld.CompatHint",
       scope: "world",
       config: false,
       default: false,
@@ -396,8 +396,8 @@ export default class SettingsHelpers {
     });
 
     game.settings.register("starwarsffg", "RivalTokenPrepend", {
-      name: game.i18n.localize("SWFFG.Settings.actor.RivalTokenPrepend.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.actor.RivalTokenPrepend.Hint"),
+      name: _loc("SWFFG.Settings.actor.RivalTokenPrepend.Name"),
+      hint: "SWFFG.Settings.actor.RivalTokenPrepend.Hint",
       scope: "world",
       config: false,
       default: false,
@@ -406,8 +406,8 @@ export default class SettingsHelpers {
 
     // Allow GM characters in Group manager
     game.settings.register("starwarsffg", "GMCharactersInGroupManager", {
-      name: game.i18n.localize("SWFFG.Settings.groupManager.GMCharactersInGroupManager.Name"),
-      hint: game.i18n.localize("SWFFG.Settings.groupManager.GMCharactersInGroupManager.Hint"),
+      name: _loc("SWFFG.Settings.groupManager.GMCharactersInGroupManager.Name"),
+      hint: "SWFFG.Settings.groupManager.GMCharactersInGroupManager.Hint",
       scope: "world",
       config: false,
       default: false,
@@ -420,8 +420,8 @@ export default class SettingsHelpers {
   static readyLevelSetting() {
     // Allow Users to Roll Audio
     game.settings.register("starwarsffg", "allowUsersAddRollAudio", {
-      name: game.i18n.localize("SWFFG.EnableRollAudio"),
-      hint: game.i18n.localize("SWFFG.EnableRollAudioHint"),
+      name: _loc("SWFFG.EnableRollAudio"),
+      hint: "SWFFG.EnableRollAudioHint",
       scope: "world",
       default: false,
       config: true,
@@ -437,8 +437,8 @@ export default class SettingsHelpers {
 
     // Playlist users can user for audio
     game.settings.register("starwarsffg", "allowUsersAddRollAudioPlaylist", {
-      name: game.i18n.localize("SWFFG.EnableRollAudioPlaylist"),
-      hint: game.i18n.localize("SWFFG.EnableRollAudioPlaylistHint"),
+      name: _loc("SWFFG.EnableRollAudioPlaylist"),
+      hint: "SWFFG.EnableRollAudioPlaylistHint",
       scope: "world",
       default: "None",
       config: true,
@@ -448,12 +448,10 @@ export default class SettingsHelpers {
 
     // Automatically apply "remove setback" modifiers when rolling
     game.settings.register("starwarsffg", "ApplyRemoveSetbackMods", {
-      name: game.i18n.localize(
+      name: _loc(
         "SWFFG.Settings.dice.ApplyRemoveSetbackMods.Name"
       ),
-      hint: game.i18n.localize(
-        "SWFFG.Settings.dice.ApplyRemoveSetbackMods.Hint"
-      ),
+      hint: "SWFFG.Settings.dice.ApplyRemoveSetbackMods.Hint",
       scope: "world",
       config: true,
       default: false,
@@ -462,31 +460,31 @@ export default class SettingsHelpers {
 
     // Name default healing item
     game.settings.register("starwarsffg", "medItemName", {
-      name: game.i18n.localize("SWFFG.MedicalItemName"),
-      hint: game.i18n.localize("SWFFG.MedicalItemNameHint"),
+      name: _loc("SWFFG.MedicalItemName"),
+      hint: "SWFFG.MedicalItemNameHint",
       scope: "world",
       config: false,
-      default: game.i18n.localize("SWFFG.DefaultMedicalItemName"),
+      default: _loc("SWFFG.DefaultMedicalItemName"),
       type: String,
       onChange: this.debouncedReload,
     });
 
     game.settings.register("starwarsffg", "consumeHealingItem", {
-      name: game.i18n.localize("SWFFG.ConsumeHealingItem"),
-      hint: game.i18n.localize("SWFFG.ConsumeHealingItemHint"),
+      name: _loc("SWFFG.ConsumeHealingItem"),
+      hint: "SWFFG.ConsumeHealingItemHint",
       scope: "world",
       config: true,
       default: false,
       type: Boolean,
     });
 
-    let stimpackChoices = [
-      game.i18n.localize("SWFFG.MedicalItemNameUsePrompt"),
-      game.i18n.localize("SWFFG.MedicalItemNameUseRest"),
-      game.i18n.localize("SWFFG.MedicalItemNameUseReset"),
+    const stimpackChoices = [
+      "SWFFG.MedicalItemNameUsePrompt",
+      "SWFFG.MedicalItemNameUseRest",
+      "SWFFG.MedicalItemNameUseReset",
     ];
     game.settings.register("starwarsffg", "HealingItemAction", {
-      name: game.i18n.localize("SWFFG.MedicalItemSetting"),
+      name: _loc("SWFFG.MedicalItemSetting"),
       scope: "world",
       default: "0",
       config: false,

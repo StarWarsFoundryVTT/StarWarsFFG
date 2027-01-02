@@ -427,8 +427,8 @@ export default class SWAImporter extends FormApplication {
                 Object.values(CONFIG.FFG.characteristics).forEach((char) => {
                   adversary.system.characteristics[char.value] = {
                     value: item?.characteristics?.[char.value] ? item?.characteristics?.[char.value] : 0,
-                    label: game.i18n.localize(char.label),
-                    abrev: game.i18n.localize(char.abrev),
+                    label: _loc(char.label),
+                    abrev: _loc(char.abrev),
                   };
                 });
 

@@ -719,8 +719,8 @@ export class ItemFFG extends ItemBaseFFG {
     }
 
     if (["talent"].includes(this.type) && data.longDesc) {
-      const shortLabel = game.i18n.localize("SWFFG.ShortDescription");
-      const longLabel = game.i18n.localize("SWFFG.LongDescription");
+      const shortLabel = _loc("SWFFG.ShortDescription");
+      const longLabel = _loc("SWFFG.LongDescription");
       data.description = data.description
         ? `<p><b>${shortLabel}</b></p>${data.description}<p><b>${longLabel}</b></p>${data.longDesc}`
         : data.longDesc;
@@ -783,17 +783,17 @@ export class ItemFFG extends ItemBaseFFG {
           `);
         }
 
-        props.push(`<div>${game.i18n.localize("SWFFG.ItemDescriptors")}: <ul>${qualities.join("")}<ul></div>`);
+        props.push(`<div>${_loc("SWFFG.ItemDescriptors")}: <ul>${qualities.join("")}<ul></div>`);
       }
 
       if (data.hasOwnProperty("encumbrance")) {
-        props.push(`${game.i18n.localize("SWFFG.Encumbrance")}: ${data.encumbrance?.adjusted ? data.encumbrance.adjusted : data.encumbrance.value}`);
+        props.push(`${_loc("SWFFG.Encumbrance")}: ${data.encumbrance?.adjusted ? data.encumbrance.adjusted : data.encumbrance.value}`);
       }
       if (data.hasOwnProperty("price")) {
-        props.push(`${game.i18n.localize("SWFFG.ItemsPrice")}: ${data.price?.adjusted ? data.price.adjusted : data.price.value}`);
+        props.push(`${_loc("SWFFG.ItemsPrice")}: ${data.price?.adjusted ? data.price.adjusted : data.price.value}`);
       }
       if (data.hasOwnProperty("rarity")) {
-        props.push(`${game.i18n.localize("SWFFG.ItemsRarity")}: ${data.rarity?.adjusted ? data.rarity.adjusted : data.rarity.value} ${data.rarity.isrestricted ? "<span class='restricted'>" + game.i18n.localize("SWFFG.IsRestricted") + "</span>" : ""}`);
+        props.push(`${_loc("SWFFG.ItemsRarity")}: ${data.rarity?.adjusted ? data.rarity.adjusted : data.rarity.value} ${data.rarity.isrestricted ? "<span class='restricted'>" + _loc("SWFFG.IsRestricted") + "</span>" : ""}`);
       }
       if (data.hasOwnProperty("talents")) {
         for (const talentKey of Object.keys(data.talents)) {
@@ -838,16 +838,16 @@ export class ItemFFG extends ItemBaseFFG {
       if (data.hasOwnProperty("skill")) {
         const cleanedSkillName = data.skill.value.replace(/[\W_]+/g, "");
         const skillLabel = "SWFFG.SkillsName" + cleanedSkillName;
-        props.push(`Skill: ${game.i18n.localize(skillLabel)}`);
+        props.push(`Skill: ${_loc(skillLabel)}`);
       }
     }
 
     // Talent properties
     if (data.hasOwnProperty("isForceTalent")) {
-      if (data.isForceTalent) props.push(game.i18n.localize("SWFFG.ForceTalent"));
+      if (data.isForceTalent) props.push(_loc("SWFFG.ForceTalent"));
     }
     if (data.hasOwnProperty("ranks")) {
-      if (data.ranks.ranked) props.push(game.i18n.localize("SWFFG.Ranked"));
+      if (data.ranks.ranked) props.push(_loc("SWFFG.Ranked"));
     }
 
     // Filter properties and return

@@ -16,12 +16,12 @@ function presetsWithNames(config = CONFIG.FFG.npcGenerator) {
 /** A name list's label, e.g., "Family names". A list a module added has no label, so it shows its key */
 function partLabel(part) {
   const key = `${PREFIX}.Part.${part}`;
-  return game.i18n.has(key) ? game.i18n.localize(key) : part;
+  return game.i18n.has(key) ? _loc(key) : part;
 }
 
 /** A name list's words. A list can be a lang key holding comma-separated words, e.g., "Sergeant, Corporal" */
 function wordsOf(list) {
-  const words = Array.isArray(list) ? list : game.i18n.localize(list).split(",");
+  const words = Array.isArray(list) ? list : _loc(list).split(",");
   return words.map((word) => word.trim()).filter(Boolean);
 }
 
@@ -31,7 +31,7 @@ async function namesPack() {
   if (pack) return pack;
   return foundry.documents.collections.CompendiumCollection.createCompendium({
     name: NAMES_PACK,
-    label: game.i18n.localize(`${PREFIX}.Folder`),
+    label: _loc(`${PREFIX}.Folder`),
     type: "RollTable",
   });
 }
@@ -44,19 +44,19 @@ export async function createNameTables() {
   const pack = await namesPack();
   // ids are set here, since createDocuments returns documents sorted by name rather than in the order given
   const folder = (name, parent) => ({ _id: foundry.utils.randomID(), name: name, type: "RollTable", folder: parent });
-  const root = folder(game.i18n.localize(`${PREFIX}.Folder`), null);
+  const root = folder(_loc(`${PREFIX}.Folder`), null);
   const folders = [];
   const tables = [];
   const links = [];
   for (const [scope, preset] of presetsWithNames()) {
-    const scopeLabel = scope ? game.i18n.localize(preset.label) : null;
+    const scopeLabel = scope ? _loc(preset.label) : null;
     const parent = scope ? folder(scopeLabel, root._id) : root;
     if (scope) folders.push(parent);
     for (const [part, list] of Object.entries(preset.names)) {
       const words = wordsOf(list);
       if (!words.length) continue;
       const name = scope
-        ? game.i18n.format(`${PREFIX}.TableName`, { scope: scopeLabel, part: partLabel(part) })
+        ? _loc(`${PREFIX}.TableName`, { scope: scopeLabel, part: partLabel(part) })
         : partLabel(part);
       const table = {
         _id: foundry.utils.randomID(),
@@ -121,7 +121,7 @@ export class NpcNameTables extends HandlebarsApplicationMixin(ApplicationV2) {
     // a species has no starter tables, but the GM can link one, e.g., Wookiee given names
     const species = await loadIndex("speciesCompendiums", ["species"]);
     game.i18n.sortObjects(species, "name");
-    for (const { name } of species) scopes[`species:${name}`] = game.i18n.format(`${PREFIX}.Species`, { name: name });
+    for (const { name } of species) scopes[`species:${name}`] = _loc(`${PREFIX}.Species`, { name: name });
     const parts = {};
     for (const [, preset] of presetsWithNames()) {
       for (const part of Object.keys(preset.names)) parts[part] = partLabel(part);

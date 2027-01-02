@@ -59,6 +59,6 @@ export class DifficultyDie extends foundry.dice.terms.DiceTerm {
   /** @override */
   getResultLabel(result) {
     const die = CONFIG.FFG.DIFFICULTY_RESULTS[result.result];
-    return `<img src='${die.image}' title='${game.i18n.localize(die.label)}' alt=''/>`;
+    return `<img src='${die.image}' title='${_loc(die.label)}' alt=''/>`;
   }
 }

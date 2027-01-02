@@ -129,7 +129,7 @@ export default class DataImporter extends HandlebarsApplicationMixin(Application
       if (typeof file !== "undefined") {
         zip = await ImportHelpers.readBlobFromFile(file).then(JSZip.loadAsync);
       } else {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Notifications.Import.NoFileWarning"));
+        ui.notifications.warn("SWFFG.Notifications.Import.NoFileWarning", { localize: true });
         return undefined;
       }
     }
@@ -158,7 +158,7 @@ export default class DataImporter extends HandlebarsApplicationMixin(Application
       if (startImport !== null) startImport.disabled = false;
 
     } catch (err) {
-      ui.notifications.error(game.i18n.localize("SWFFG.Notifications.Import.FileLoadError"));
+      ui.notifications.error("SWFFG.Notifications.Import.FileLoadError", { localize: true });
       console.error(err);
     }
   }

@@ -51,7 +51,7 @@ export default class Helpers {
 
     const request = await fetch(foundry.applications.apps.FilePicker.uploadURL, { method: "POST", body: fd });
     if (request.status === 413) {
-      return ui.notifications.error(game.i18n.localize("FILES.ErrorTooLarge"));
+      return ui.notifications.error("FILES.ErrorTooLarge", { localize: true });
     }
 
     const response = await request.json().catch((err) => {
@@ -61,7 +61,7 @@ export default class Helpers {
       ui.notifications.error(response.error);
       return false;
     } else if (!response.path) {
-      return ui.notifications.error(game.i18n.localize("FILES.ErrorSomethingWrong"));
+      return ui.notifications.error("FILES.ErrorSomethingWrong", { localize: true });
     }
   }
 

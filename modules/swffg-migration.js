@@ -414,15 +414,15 @@ async function migrateTo1907() {
 }
 
 async function warnUnsupportedWorld() {
-  const content = game.i18n.localize("SWFFG.Migrate.Unsupported.Text");
+  const content = _loc("SWFFG.Migrate.Unsupported.Text");
   new Dialog(
     {
-      title: game.i18n.localize("SWFFG.Migrate.Unsupported.Title"),
+      title: _loc("SWFFG.Migrate.Unsupported.Title"),
       content: content,
       buttons: {
         ok: {
           icon: '<i class="fas fa-exclamation"></i>',
-          label: game.i18n.localize("SWFFG.Migrate.Unsupported.Button"),
+          label: _loc("SWFFG.Migrate.Unsupported.Button"),
         },
       },
     },

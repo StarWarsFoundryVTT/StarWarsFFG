@@ -2861,7 +2861,7 @@ export default class ImportHelpers {
                 output.itemmodifier.push(descriptor);
                 let rank = "";
                 if (count > 1) {
-                  rank = `${game.i18n.localize("SWFFG.Count")} ${count}`;
+                  rank = `${_loc("SWFFG.Count")} ${count}`;
                 }
                 output.description += `<div>${descriptor.name} - ${descriptor.system.description} ${rank}</div>`;
               }
@@ -2899,7 +2899,7 @@ export default class ImportHelpers {
           const descriptor = await new Item(unique, { temporary: true });
           let rank = "";
           if (count > 1) {
-            rank = `${game.i18n.localize("SWFFG.Count")} ${count}`;
+            rank = `${_loc("SWFFG.Count")} ${count}`;
           }
 
           output.description += `<div>${unique.system.description} ${rank}</div>`;

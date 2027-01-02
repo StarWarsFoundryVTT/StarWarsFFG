@@ -43,7 +43,7 @@ export class itemEditor extends FormApplication  {
   /** @override */
   async getData(options) {
     // update the title since it isn't available when creating the application
-    this.options.title = game.i18n.format("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
+    this.options.title = _loc("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
     const data = await this._enrichData();
     let modifierChoices = CONFIG.FFG.allowableModifierChoices;
 
@@ -58,7 +58,7 @@ export class itemEditor extends FormApplication  {
 
     const next = ModifierHelpers.nextModAttempt(data.clickedObject);
     const dice = await foundry.applications.ux.TextEditor.enrichHTML("[DI]".repeat(next.difficulty));
-    const nextMod = game.i18n.format("SWFFG.Items.Popout.Label.NextMod", {dice, cost: next.cost});
+    const nextMod = _loc("SWFFG.Items.Popout.Label.NextMod", {dice, cost: next.cost});
 
     return {
       modifierTypes: CONFIG.FFG.allowableModifierTypes,
@@ -304,7 +304,7 @@ export class itemEditor extends FormApplication  {
       let new_html = '';
       let chosen_config = CONFIG.FFG.allowableModifierChoices[new_value];
       Object.keys(chosen_config).forEach(function (choice) {
-        new_html += `<option value="${chosen_config[choice]['value']}">${game.i18n.localize(chosen_config[choice]['label'])}</option>`
+        new_html += `<option value="${chosen_config[choice]['value']}">${_loc(chosen_config[choice]['label'])}</option>`
       });
       $(event.currentTarget).parent().find(".flat_editor.dropdown.mod").html(new_html);
 
@@ -596,7 +596,7 @@ export class talentEditor extends itemEditor {
     /** @override */
   async getData(options) {
     // update the title since it isn't available when creating the application
-    this.options.title = game.i18n.format("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
+    this.options.title = _loc("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
 
     let activations = CONFIG.FFG.activations;
     let data = await this._enrichData();
@@ -810,7 +810,7 @@ export class forcePowerEditor extends itemEditor {
     /** @override */
   async getData(options) {
     // update the title since it isn't available when creating the application
-    this.options.title = game.i18n.format("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
+    this.options.title = _loc("SWFFG.Items.Popout.Title", {currentItem: this.data.clickedObject.name, parentItem: this.data.sourceObject.name});
 
     // build out the mod type and mod choices
     let modTypeChoices = CONFIG.FFG.allowableModifierTypes;
@@ -1020,7 +1020,7 @@ export class attachmentModificationsEditor extends itemEditor {
   async getData(options) {
     this.data.clickedObject = this.data.sourceObject.toObject();
     const data = await super.getData(options);
-    this.options.title = game.i18n.format("SWFFG.Items.Popout.ModificationsTitle", {item: this.data.sourceObject.name});
+    this.options.title = _loc("SWFFG.Items.Popout.ModificationsTitle", {item: this.data.sourceObject.name});
     return data;
   }
 

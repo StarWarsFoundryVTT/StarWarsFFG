@@ -117,7 +117,7 @@ export class GroupManager extends FormApplication {
       table: table ? { uuid: table.uuid, name: table.name } : null,
       tables,
       rows,
-      stale: stale && game.i18n.format("SWFFG.MotivationTrigger.Stale", stale),
+      stale: stale && _loc("SWFFG.MotivationTrigger.Stale", stale),
     };
   }
 
@@ -302,7 +302,7 @@ export class GroupManager extends FormApplication {
       return;
     }
     const id = foundry.utils.randomID();
-    const description = game.i18n.localize("SWFFG.GrantXPTo") + ` ${character.name}...`;
+    const description = _loc("SWFFG.GrantXPTo") + ` ${character.name}...`;
     const content = await foundry.applications.handlebars.renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
       id,
     });
@@ -313,7 +313,7 @@ export class GroupManager extends FormApplication {
       buttons: {
         one: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.GrantXP"),
+          label: _loc("SWFFG.GrantXP"),
           callback: async () => {
             // read the inputs first since the dialog closes while effects are being suspended
             const container = document.getElementById(id);
@@ -331,7 +331,7 @@ export class GroupManager extends FormApplication {
         },
         two: {
           icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("SWFFG.Cancel"),
+          label: _loc("SWFFG.Cancel"),
         },
       },
     }).render(true);
@@ -339,7 +339,7 @@ export class GroupManager extends FormApplication {
 
   async _bulkXP(characters) {
     const id = foundry.utils.randomID();
-    const description = game.i18n.localize("SWFFG.GrantXPToAllCharacters");
+    const description = _loc("SWFFG.GrantXPToAllCharacters");
     const content = await foundry.applications.handlebars.renderTemplate("systems/starwarsffg/templates/grant-xp.html", {
       id,
     });
@@ -350,7 +350,7 @@ export class GroupManager extends FormApplication {
       buttons: {
         one: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.GrantXP"),
+          label: _loc("SWFFG.GrantXP"),
           callback: async () => {
             const container = document.getElementById(id);
             const amount = container.querySelector('input[name="amount"]');
@@ -373,7 +373,7 @@ export class GroupManager extends FormApplication {
         },
         two: {
           icon: '<i class="fas fa-times"></i>',
-          label: game.i18n.localize("SWFFG.Cancel"),
+          label: _loc("SWFFG.Cancel"),
         },
       },
     }).render(true);

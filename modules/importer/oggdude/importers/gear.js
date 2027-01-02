@@ -60,7 +60,7 @@ export default class Gear {
                 data.data.attributes = mods.baseMods.attributes;
                 data.data.itemmodifier = data.data.itemmodifier.concat(mods.baseMods.itemmodifier);
                 data.data.itemattachment = mods.baseMods.itemattachment;
-                data.data.description += `<br><br><h3>${game.i18n.localize("SWFFG.TabBaseModifiers")}</h3>` + mods.baseMods.description;
+                data.data.description += `<br><br><h3>${_loc("SWFFG.TabBaseModifiers")}</h3>` + mods.baseMods.description;
               }
             }
 

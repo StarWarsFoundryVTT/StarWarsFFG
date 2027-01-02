@@ -59,6 +59,6 @@ export class SetbackDie extends foundry.dice.terms.DiceTerm {
   /** @override */
   getResultLabel(result) {
     const die = CONFIG.FFG.SETBACK_RESULTS[result.result];
-    return `<img src='${die.image}' title='${game.i18n.localize(die.label)}' alt=''/>`;
+    return `<img src='${die.image}' title='${_loc(die.label)}' alt=''/>`;
   }
 }

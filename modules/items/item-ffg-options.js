@@ -8,14 +8,14 @@ export default class ItemOptions {
   init(html) {
       const options = $(`.starwarsffg.sheet.item[data-appid='${this.data.appId}'] .ffg-sheet-options`);
       if (options.length === 0) {
-        const button = $(`<a class="ffg-sheet-options"><i class="fas fa-wrench"></i>${game.i18n.localize("SWFFG.SheetOptions")}</a>`);
+        const button = $(`<a class="ffg-sheet-options"><i class="fas fa-wrench"></i>${_loc("SWFFG.SheetOptions")}</a>`);
         button.insertBefore(`.starwarsffg.sheet.item[data-appid='${this.data.appId}'] header a:first`);
         button.on("click", this.handler.bind(this));
       }
   }
 
   handler(event) {
-    const title = `${game.i18n.localize("SWFFG.ItemSheet")} ${game.i18n.localize("SWFFG.Options")}: ${this.data.item.name}`;
+    const title = `${_loc("SWFFG.ItemSheet")} ${_loc("SWFFG.Options")}: ${this.data.item.name}`;
 
     new Dialog(
       {
@@ -26,7 +26,7 @@ export default class ItemOptions {
         buttons: {
           one: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.ButtonAccept"),
+            label: _loc("SWFFG.ButtonAccept"),
             callback: async (html) => {
               const controls = html.find("input, select");
 
@@ -59,7 +59,7 @@ export default class ItemOptions {
           },
           two: {
             icon: '<i class="fas fa-times"></i>',
-            label: game.i18n.localize("SWFFG.Cancel"),
+            label: _loc("SWFFG.Cancel"),
           },
         },
       },

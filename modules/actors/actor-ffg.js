@@ -232,7 +232,7 @@ export class ActorFFG extends Actor {
         unique[0] = "General";
       }
       data.skilltypes = unique.map((item) => {
-        return { type: item, label: game.i18n.localize(`SWFFG.Skills${item}`) === `SWFFG.Skills${item}` ? item : game.i18n.localize(`SWFFG.Skills${item}`) };
+        return { type: item, label: _loc(`SWFFG.Skills${item}`) === `SWFFG.Skills${item}` ? item : _loc(`SWFFG.Skills${item}`) };
       });
     }
 
@@ -272,7 +272,7 @@ export class ActorFFG extends Actor {
     if (actorData.type !== "vehicle" && actorData.type !== "homestead") {
       for (let characteristic of Object.keys(data.characteristics)) {
         const strId = `SWFFG.Characteristic${this._capitalize(characteristic)}`;
-        const localizedField = game.i18n.localize(strId);
+        const localizedField = _loc(strId);
 
         data.characteristics[characteristic].label = localizedField;
       }
@@ -286,7 +286,7 @@ export class ActorFFG extends Actor {
           skillLabel = data.skills[skill].label;
         }
 
-        const localizedField = game.i18n.localize(skillLabel);
+        const localizedField = _loc(skillLabel);
 
         data.skills[skill].label = localizedField;
       }
