@@ -4,17 +4,17 @@
   {{#if sectionLimits}}
   <button type="button" class="icon fa-solid fa-filter npc-generator-limits-toggle" data-action="toggleLimits"
           data-limits="{{step}}" aria-expanded="{{#if sectionLimits.open}}true{{else}}false{{/if}}"
-          data-tooltip="{{localize 'SWFFG.NpcGenerator.App.Limits'}}"
+          data-tooltip="SWFFG.NpcGenerator.App.Limits"
           aria-label="{{localize 'SWFFG.NpcGenerator.App.Limits'}}">
     {{#if sectionLimits.count}}<span class="npc-generator-limits-count">{{sectionLimits.count}}</span>{{/if}}
   </button>
   {{/if}}
   <button type="button" class="icon fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}" data-action="lock"
           data-step="{{step}}" aria-pressed="{{#if locked}}true{{else}}false{{/if}}"
-          data-tooltip="{{localize 'SWFFG.NpcGenerator.App.Lock'}}"
+          data-tooltip="SWFFG.NpcGenerator.App.Lock"
           aria-label="{{localize 'SWFFG.NpcGenerator.App.Lock'}}"></button>
   <button type="button" class="icon fa-solid fa-dice" data-action="reroll" data-step="{{step}}"
-          data-tooltip="{{localize 'SWFFG.NpcGenerator.App.Reroll'}}"
+          data-tooltip="SWFFG.NpcGenerator.App.Reroll"
           aria-label="{{localize 'SWFFG.NpcGenerator.App.Reroll'}}" {{#if locked}}disabled{{/if}}></button>
 </header>
 {{/inline}}
@@ -126,7 +126,7 @@
       <div class="form-fields">
         <input id="npc-generator-name" type="text" name="name" value="{{name}}" placeholder="{{preview.name}}">
         <button type="button" class="icon fa-solid fa-dice" data-action="reroll" data-step="identity"
-                data-tooltip="{{localize 'SWFFG.NpcGenerator.App.RerollName'}}"
+                data-tooltip="SWFFG.NpcGenerator.App.RerollName"
                 aria-label="{{localize 'SWFFG.NpcGenerator.App.RerollName'}}" {{#if name}}disabled{{/if}}></button>
       </div>
     </div>
@@ -252,7 +252,7 @@
               {{#if restricted}}{{> hint text=(localize "SWFFG.NpcGenerator.App.RestrictedItem")}}{{/if}}
               <span class="npc-generator-slot">{{slot}}</span>
               {{#if relaxed}}
-              <i class="fa-solid fa-triangle-exclamation" data-tooltip="{{localize 'SWFFG.NpcGenerator.App.Relaxed'}}"
+              <i class="fa-solid fa-triangle-exclamation" data-tooltip="SWFFG.NpcGenerator.App.Relaxed"
                  aria-label="{{localize 'SWFFG.NpcGenerator.App.Relaxed'}}"></i>
               {{/if}}
               <span class="npc-generator-item-summary">

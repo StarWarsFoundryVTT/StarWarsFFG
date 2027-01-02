@@ -107,7 +107,7 @@ test('#2176 adjusting only available XP leaves total XP alone', async ({ world, 
   });
   const sheet = page.locator(`#${await api.openSheet(page, ctx.actor)}`);
 
-  await sheet.getByTitle('XP log').click();
+  await sheet.locator('.sheet-tabs [data-tab="xp"]').click();
   await sheet.locator('.xp-adjustment').click();
   const dialog = page.locator('.window-app.dialog').last();
   await dialog.locator('#adjustAmount').fill('-20');

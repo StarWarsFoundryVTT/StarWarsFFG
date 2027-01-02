@@ -15,7 +15,7 @@
       <tbody>
       {{#each data.selected.motivations as |motivation|}}
         <tr>
-          <td><i class="fas fa-trash motivation-refund" data-name="{{ motivation.item.name }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tooltips.motivation.deselect" }}"></i></td>
+          <td><i class="fas fa-trash motivation-refund" data-name="{{ motivation.item.name }}" data-tooltip="SWFFG.CharacterCreator.tooltips.motivation.deselect"></i></td>
           <td>{{ motivation.item.system.type }}</td>
           <td>
             {{#if motivation.item.pill}}
@@ -40,7 +40,7 @@
       <tbody>
       {{#each availableMotivations as |motivation|}}
         <tr>
-          <td><i class="fa-solid fa-cart-shopping motivation-spend" data-source="{{ motivation.uuid }}" data-tooltip="{{ localize "SWFFG.CharacterCreator.tooltips.motivation.select" }}"></i></td>
+          <td><i class="fa-solid fa-cart-shopping motivation-spend" data-source="{{ motivation.uuid }}" data-tooltip="SWFFG.CharacterCreator.tooltips.motivation.select"></i></td>
           <td>{{ motivation.system.type }}</td>
           <td>
             {{#if motivation.pill}}

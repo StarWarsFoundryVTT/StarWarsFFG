@@ -1,15 +1,15 @@
 {{#if (eq item.type "weapon")}}
   <span class="subtitle">{{ item.system.skill.value }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.ItemsDamage" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.ItemsDamage">
       <i class="fa-solid fa-hand-fist"></i>
       {{ item.system.damage.adjusted }}
     </span>
-    <span class="stat stat-right" title="{{ localize "SWFFG.ItemsCritRating" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.ItemsCritRating">
       <i class="fa-solid fa-skull"></i>
       {{ item.system.crit.adjusted }}
     </span>
-    <span class="stat" title="{{ localize "SWFFG.ItemWeaponRange" }}">
+    <span class="stat" data-tooltip="SWFFG.ItemWeaponRange">
       <i class="fa-solid fa-bullseye"></i>
       {{ item.system.range.adjusted }}
     </span>
@@ -18,15 +18,15 @@
 {{#if (eq item.type "shipweapon")}}
   <span class="subtitle">{{ item.system.skill.value }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.VehicleTabDamage" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.VehicleTabDamage">
       <i class="fa-solid fa-hand-fist"></i>
       {{ item.system.damage.adjusted }}
     </span>
-    <span class="stat stat-right" title="{{ localize "SWFFG.ItemsCritRating" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.ItemsCritRating">
       <i class="fa-solid fa-skull"></i>
       {{ item.system.crit.adjusted }}
     </span>
-    <span class="stat" title="{{ localize "SWFFG.ItemWeaponRange" }}">
+    <span class="stat" data-tooltip="SWFFG.ItemWeaponRange">
       <i class="fa-solid fa-bullseye"></i>
       {{ item.system.range.adjusted }}
     </span>
@@ -35,11 +35,11 @@
 {{#if (eq item.type "armour")}}
   <span class="subtitle">{{ localize "SWFFG.ItemsArmor" }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.ItemsDefense" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.ItemsDefense">
       <i class="fa-solid fa-shield-halved"></i>
       {{ item.system.defence.adjusted }}
     </span>
-    <span class="stat" title="{{ localize "SWFFG.ItemsSoak" }}">
+    <span class="stat" data-tooltip="SWFFG.ItemsSoak">
       <i class="fa-solid fa-helmet-battle"></i>
       {{ item.system.soak.adjusted }}
     </span>
@@ -48,15 +48,15 @@
 {{#if (eq item.type "gear")}}
   <span class="subtitle">Gear</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.Encumbrance" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.Encumbrance">
       <i class="fa-solid fa-weight-hanging"></i>
       {{ item.system.encumbrance.value }}
     </span>
-    <span class="stat stat-right" title="{{ localize "SWFFG.ItemsRarity" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.ItemsRarity">
       <i class="fa-solid fa-magnifying-glass"></i>
       <span{{#if item.system.rarity.isrestricted }} class="restricted"{{/if }}>{{ item.system.rarity.value }}</span>
     </span>
-    <span class="stat" title="{{ localize "SWFFG.ItemsPrice" }}">
+    <span class="stat" data-tooltip="SWFFG.ItemsPrice">
       <i class="fa-solid fa-dollar-sign"></i>
       {{ item.system.price.value }}
     </span>
@@ -65,16 +65,16 @@
 {{#if (eq item.type "talent")}}
   <span class="subtitle">{{ item.system.activation.value }} {{ localize "SWFFG.Talent" }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right{{#if item.system.ranks.ranked }}{{ else }} not-present{{/if }}" title="{{ localize "SWFFG.Ranked" }}">
+    <span class="stat stat-right{{#if item.system.ranks.ranked }}{{ else }} not-present{{/if }}" data-tooltip="SWFFG.Ranked">
       <i class="fa-solid fa-chevrons-up"></i>
       {{#if item.system.ranks.ranked }}
         {{ item.system.ranks.current }}
       {{/if }}
     </span>
-    <span class="stat stat-right{{# if item.system.isForceTalent }}{{ else }} not-present{{/if }}" title="{{ localize "SWFFG.ForceTalent" }}">
+    <span class="stat stat-right{{# if item.system.isForceTalent }}{{ else }} not-present{{/if }}" data-tooltip="SWFFG.ForceTalent">
       <i class="fa-solid fa-wand-sparkles"></i>
     </span>
-    <span class="stat{{# if item.system.isConflictTalent }}{{ else }} not-present{{/if }}" title="{{ localize "SWFFG.ConflictTalent" }}">
+    <span class="stat{{# if item.system.isConflictTalent }}{{ else }} not-present{{/if }}" data-tooltip="SWFFG.ConflictTalent">
       <i class="fa-solid fa-bolt-lightning"></i>
     </span>
   </span>
@@ -87,11 +87,11 @@
 {{#if (eq item.type "forcepower")}}
   <span class="subtitle">{{ localize "TYPES.Item.forcepower" }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.XPCost" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.XPCost">
       <i class="fa-solid fa-turn-up"></i>
       {{ item.system.base_cost}}
     </span>
-    <span class="stat" title="{{ localize "SWFFG.ForcePowerRequiredFR" }}">
+    <span class="stat" data-tooltip="SWFFG.ForcePowerRequiredFR">
       <i class="fa-solid fa-jedi"></i>
       {{ item.system.required_force_rating }}
     </span>
@@ -100,15 +100,15 @@
 {{#if (eq item.type "species")}}
   <span class="subtitle">{{ localize "TYPES.Item.species" }}</span>
   <span class="basic-stats">
-    <span class="stat stat-right" title="{{ localize "SWFFG.Thresholds.Wound" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.Thresholds.Wound">
       <i class="fa-solid fa-kit-medical"></i>
       {{ item.system.attributes.Wounds.value}}
     </span>
-    <span class="stat stat-right" title="{{ localize "SWFFG.Thresholds.Strain" }}">
+    <span class="stat stat-right" data-tooltip="SWFFG.Thresholds.Strain">
       <i class="fa-solid fa-mug-hot"></i>
       {{ item.system.attributes.Strain.value }}
     </span>
-    <span class="stat" title="{{ localize "SWFFG.StartingXP" }}">
+    <span class="stat" data-tooltip="SWFFG.StartingXP">
       <i class="fa-solid fa-turn-up"></i>
       {{ item.system.startingXP }}
     </span>
@@ -127,7 +127,7 @@
 {{#if (eq item.type "signatureability")}}
   <span class="subtitle">{{ localize "SWFFG.SignatureAbility" }}</span>
   <span class="basic-stats">
-    <span class="stat" title="{{ localize "SWFFG.XPCost" }}">
+    <span class="stat" data-tooltip="SWFFG.XPCost">
       <i class="fa-solid fa-turn-up"></i>
       {{ item.system.base_cost}}
     </span>
@@ -136,7 +136,7 @@
 {{#if (eq item.type "shipattachment")}}
   <span class="subtitle">{{ localize "SWFFG.Labels.VehicleAttachment" }}</span>
   <span class="basic-stats">
-    <span class="stat" title="{{ localize "SWFFG.Labels.RequiredHardPoints" }}">
+    <span class="stat" data-tooltip="SWFFG.Labels.RequiredHardPoints">
       <i class="fa-solid fa-shield-halved"></i>
       {{ item.system.hardpoints.value}}
     </span>

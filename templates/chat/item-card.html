@@ -3,7 +3,7 @@
   <section class="card-header collapsible">
     <span class="title"><b>{{ item.name }}</b></span>
     <header class="summary expanded">
-      <img class="icon" src="{{ item.img }}" alt="{{ item.name }}" title="{{ item.name }}"/>
+      <img class="icon" src="{{ item.img }}" alt="{{ item.name }}" data-tooltip="{{ item.name }}"/>
       <div class="name-stacked border">
         {{> "systems/starwarsffg/templates/chat/parts/item/ffg-header.html" item=item }}
       </div>
@@ -14,11 +14,11 @@
         {{#if (eq item.type "talent")}}
         <p>
           <b>{{ localize "SWFFG.ShortDescription" }}</b>
-          {{#if itemDetails.shortDesc}}{{{itemDetails.shortDesc}}}{{else}}<i class="fas fa-ban" title="{{ localize "SWFFG.DescriptionNotSet" }}"></i>{{/if}}
+          {{#if itemDetails.shortDesc}}{{{itemDetails.shortDesc}}}{{else}}<i class="fas fa-ban" data-tooltip="SWFFG.DescriptionNotSet"></i>{{/if}}
         </p>
         <p>
           <b>{{ localize "SWFFG.LongDescription" }}</b>
-          {{#if itemDetails.longDesc}}{{{itemDetails.longDesc}}}{{else}}<i class="fas fa-ban" title="{{ localize "SWFFG.DescriptionNotSet" }}"></i>{{/if}}
+          {{#if itemDetails.longDesc}}{{{itemDetails.longDesc}}}{{else}}<i class="fas fa-ban" data-tooltip="SWFFG.DescriptionNotSet"></i>{{/if}}
         </p>
         {{else}}
         <p>

@@ -16,7 +16,7 @@ test('#2265 an expanded talent shows both its short and long description', async
   });
   const sheet = page.locator(`#${await api.openSheet(page, ctx.actor)}`);
 
-  await sheet.getByTitle('Talents').click();
+  await sheet.locator('.sheet-tabs [data-tab="talents"]').click();
   await sheet.locator(`.talents li.item[data-item-name="${ctx.itemName}"] .item-name`).click();
 
   const details = sheet.locator('.talents .item-details');
