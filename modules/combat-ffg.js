@@ -193,11 +193,8 @@ export class CombatFFG extends Combat {
       if (Array.isArray(ids) && ids.length > 1) {
         whosInitiative = "Multiple Combatants";
       } else {
-        const c = initiative.getCombatantByToken(
-            initiative.combatants.map(combatant => combatant)
-            .filter(combatantData => combatantData._id == ids[0])[0]
-            .tokenId);
-        //const data = c.actor.system;
+        const c = initiative.combatants.get(ids[0]);
+        if (!c?.actor || !c.token) return resolve(initiative);
         const data = _findActorForInitiative(c);
         if (!data) {
           // the combatant has no rollable data (e.g., a vehicle with no pilot); the user has been warned already
@@ -267,11 +264,8 @@ export class CombatFFG extends Combat {
                 async (results, id, i) => {
                   let [updates, messages] = await results;
                   // Get Combatant data
-                  const c = initiative.getCombatantByToken(
-                    initiative.combatants.map(combatant => combatant)
-                    .filter(combatantData => combatantData._id == id)[0]
-                    .tokenId);
-                  if (!c || !c.isOwner) return resolve(results);
+                  const c = initiative.combatants.get(id);
+                  if (!c?.actor || !c.token || !c.isOwner) return [updates, messages];
 
                   // Detemine Formula
                   const data = _findActorForInitiative(c);
