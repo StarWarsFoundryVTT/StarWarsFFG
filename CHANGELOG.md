@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Complete the German translations and correct labels, spelling and outdated terms.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
