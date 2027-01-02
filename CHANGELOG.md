@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Actor sheets use prepared actor data for skill dice previews, avoiding a second sheet data build on each render ([#2251](https://github.com/StarWarsFoundryVTT/StarWarsFFG/issues/2251))
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
