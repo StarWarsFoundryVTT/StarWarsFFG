@@ -10,8 +10,8 @@ class ffgSettings extends FormApplication {
     for (const setting of game.settings.settings) {
       if (acceptableSettings.includes(setting[0])) {
         const s = foundry.utils.duplicate(setting[1]);
-        s.name = game.i18n.localize(s.name);
-        s.hint = game.i18n.localize(s.hint);
+        s.name = _loc(s.name);
+        s.hint = _loc(s.hint);
         s.value = game.settings.get(s.namespace, s.key);
         s.type = setting.type instanceof Function ? setting.type.name : "String";
         s.isCheckbox = setting[1].type === Boolean;
@@ -67,7 +67,7 @@ export class rulesetSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "ruleset-settings",
       classes: ["starwarsffg", "ruleset-settings"],
-      title: `${game.i18n.localize("SWFFG.Settings.ruleset.Title")}`,
+      title: "SWFFG.Settings.ruleset.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -88,7 +88,7 @@ export class uiSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "ui-settings",
       classes: ["starwarsffg", "ui-settings"],
-      title: `${game.i18n.localize("SWFFG.Settings.ui.Title")}`,
+      title: "SWFFG.Settings.ui.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -115,7 +115,7 @@ export class combatSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "combat-settings",
       classes: ["starwarsffg", "combat-settings"],
-      title: `${game.i18n.localize("SWFFG.Settings.combat.Title")}`,
+      title: "SWFFG.Settings.combat.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -137,7 +137,7 @@ export class actorSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "actor-settings",
       classes: ["starwarsffg", "actor-settings"],
-      title: `${game.i18n.localize("SWFFG.Settings.actor.Title")}`,
+      title: "SWFFG.Settings.actor.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -166,7 +166,7 @@ export class xpSpendingSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "xpSpending",
       classes: ["starwarsffg", "xpSpending"],
-      title: `${game.i18n.localize("SWFFG.Settings.xpSpending.Title")}`,
+      title: "SWFFG.Settings.xpSpending.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -201,7 +201,7 @@ export class localizationSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "localization",
       classes: ["starwarsffg", "localization"],
-      title: `${game.i18n.localize("SWFFG.Settings.localization.Title")}`,
+      title: "SWFFG.Settings.localization.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }
@@ -222,7 +222,7 @@ export class groupManagerSettings extends ffgSettings {
     return foundry.utils.mergeObject(super.defaultOptions, {
       id: "group-manager",
       classes: ["starwarsffg", "group-manager"],
-      title: `${game.i18n.localize("SWFFG.Settings.groupManager.Title")}`,
+      title: "SWFFG.Settings.groupManager.Title",
       template: "systems/starwarsffg/templates/dialogs/ffg-ui-settings.html",
     });
   }

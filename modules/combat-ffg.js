@@ -88,19 +88,19 @@ export class CombatFFG extends Combat {
     // ask the user which disposition and initiative they would like, so we can add a generic slot
 
     let slotDialog = new Dialog({
-      title: game.i18n.localize("SWFFG.Combats.Slots.Dialog.Title"),
+      title: _loc("SWFFG.Combats.Slots.Dialog.Title"),
       content: `
-        <p>${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Initiative")} :</p>
+        <p>${_loc("SWFFG.Combats.Slots.Dialog.Labels.Initiative")} :</p>
         <input type="number" id="initiative" name="initiative" value="0">
-        <p>${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Disposition")}:</p>
-        <label><input type="radio" id="friendly" name="disposition" value="friendly">${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Friendly")}</label>
-        <label><input type="radio" id="neutral" name="disposition" value="neutral">${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Neutral")}</label>
-        <label><input type="radio" id="enemy" name="disposition" value="enemy">${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Enemy")}</label>
+        <p>${_loc("SWFFG.Combats.Slots.Dialog.Labels.Disposition")}:</p>
+        <label><input type="radio" id="friendly" name="disposition" value="friendly">${_loc("SWFFG.Combats.Slots.Dialog.Labels.Friendly")}</label>
+        <label><input type="radio" id="neutral" name="disposition" value="neutral">${_loc("SWFFG.Combats.Slots.Dialog.Labels.Neutral")}</label>
+        <label><input type="radio" id="enemy" name="disposition" value="enemy">${_loc("SWFFG.Combats.Slots.Dialog.Labels.Enemy")}</label>
       `,
       buttons: {
         submit: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Submit"),
+          label: _loc("SWFFG.Combats.Slots.Dialog.Labels.Submit"),
           callback: async (obj, event) => {
             const jObj = $(obj);
             let disposition = undefined;
@@ -174,7 +174,7 @@ export class CombatFFG extends Combat {
     ids = typeof ids === "string" ? [ids] : ids ?? [];
     // rollAll and rollNPC hand over whoever is left to roll, which can be nobody at all
     if (!ids.length) {
-      ui.notifications.info(game.i18n.localize("SWFFG.Notifications.Combat.Initiative.NothingToRoll"));
+      ui.notifications.info("SWFFG.Notifications.Combat.Initiative.NothingToRoll", { localize: true });
       return this;
     }
 
@@ -240,7 +240,7 @@ export class CombatFFG extends Combat {
         force: await foundry.applications.ux.TextEditor.enrichHTML("[FO]"),
       };
 
-      const title = game.i18n.localize("SWFFG.InitiativeRoll") + ` ${whosInitiative}...`;
+      const title = _loc("SWFFG.InitiativeRoll") + ` ${whosInitiative}...`;
       const content = await foundry.applications.handlebars.renderTemplate("systems/starwarsffg/templates/dialogs/ffg-initiative.html", {
         id,
         dicePools,
@@ -255,7 +255,7 @@ export class CombatFFG extends Combat {
         buttons: {
           one: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.InitiativeRoll"),
+            label: _loc("SWFFG.InitiativeRoll"),
             callback: async () => {
               const container = document.getElementById(id);
               const currentId = initiative.combatant?.id;
@@ -311,7 +311,7 @@ export class CombatFFG extends Combat {
                         token: c.token.id,
                         alias: c.token.name,
                       },
-                      flavor: `${c.token.name} ${game.i18n.localize("SWFFG.InitiativeRoll")} (${game.i18n.localize(`SWFFG.SkillsName${baseFormulaType.replace(/[: ]/g, "")}`)})`,
+                      flavor: `${c.token.name} ${_loc("SWFFG.InitiativeRoll")} (${_loc(`SWFFG.SkillsName${baseFormulaType.replace(/[: ]/g, "")}`)})`,
                       flags: { "core.initiativeRoll": true },
                     },
                     messageOptions
@@ -345,7 +345,7 @@ export class CombatFFG extends Combat {
           },
           two: {
             icon: '<i class="fas fa-times"></i>',
-            label: game.i18n.localize("SWFFG.Cancel"),
+            label: _loc("SWFFG.Cancel"),
           },
         },
       }).render(true);
@@ -430,24 +430,24 @@ export class CombatFFG extends Combat {
     let action = game.settings.get("starwarsffg", "removeCombatantAction")
     if (action === "prompt") {
       new Dialog({
-        title: game.i18n.localize("SWFFG.CombatantRemoval.Title"),
-        content: game.i18n.localize("SWFFG.CombatantRemoval.Body"),
+        title: _loc("SWFFG.CombatantRemoval.Title"),
+        content: _loc("SWFFG.CombatantRemoval.Body"),
         buttons: {
           one: {
-            label: game.i18n.localize("SWFFG.CombatantRemoval.CombatantOnly"),
+            label: _loc("SWFFG.CombatantRemoval.CombatantOnly"),
             callback: async () => {
               await this.doRemoval(combatant, "combatant_only");
             },
           },
           two: {
-            label: game.i18n.localize("SWFFG.CombatantRemoval.LastSlot"),
+            label: _loc("SWFFG.CombatantRemoval.LastSlot"),
             callback: async () => {
               await this.doRemoval(combatant, "last_slot");
             },
           },
           three: {
             icon: '<i class="fas fa-times"></i>',
-            label: game.i18n.localize("SWFFG.Cancel"),
+            label: _loc("SWFFG.Cancel"),
           },
         },
       }).render(true);
@@ -694,15 +694,15 @@ export class CombatFFG extends Combat {
     const combatant = this.combatants.get(slotId);
     const currentInitiative = combatant.initiative;
     const updateDialog = new Dialog({
-      title: game.i18n.localize("SWFFG.Combats.Slots.Dialog.Title"),
+      title: _loc("SWFFG.Combats.Slots.Dialog.Title"),
       content: `
-        <p>${game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Initiative")} :</p>
+        <p>${_loc("SWFFG.Combats.Slots.Dialog.Labels.Initiative")} :</p>
         <input type="number" id="initiative" name="initiative" value="${currentInitiative}">
       `,
       buttons: {
         submit: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.Combats.Slots.Dialog.Labels.Submit"),
+          label: _loc("SWFFG.Combats.Slots.Dialog.Labels.Submit"),
           callback: async (obj, event) => {
             const jObj = $(obj);
             const initiative = +jObj.find("#initiative")[0].value;
@@ -730,7 +730,7 @@ export class CombatFFG extends Combat {
     // find the claimant on the slot being right-clicked
     const toRemoveCombatantId = this.getSlotClaims(round, clickedCombatantId);
     if (!toRemoveCombatantId) {
-      return ui.notifications.warn(game.i18n.localize("SWFFG.Notifications.Combat.Remove.Slot"));
+      return ui.notifications.warn("SWFFG.Notifications.Combat.Remove.Slot", { localize: true });
     }
     const toRemoveCombatantName = this.combatants.get(toRemoveCombatantId)?.name;
     CONFIG.logger.debug(`Actor actually being removed is ${toRemoveCombatantName} (${toRemoveCombatantId})`);
@@ -1042,7 +1042,7 @@ function _findActorForInitiative(c) {
     if (!realActor?.system) {
       // a vehicle has no skills of its own, so without a pilot there is nothing to roll
       CONFIG.logger.warn("You must set a crew member with the pilot role to roll initiative for a vehicle");
-      ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Initiative.NoPilot"));
+      ui.notifications.warn("SWFFG.Crew.Initiative.NoPilot", { localize: true });
       return null;
     }
     CONFIG.logger.debug("Found initiative crew role, swapping data to crew member");
@@ -1118,21 +1118,21 @@ export class CombatTrackerFFG extends foundry.applications.sidebar.tabs.CombatTr
     const ownedTokenCount = canvas.tokens.ownedTokens.length;
     // you must have a single token selected to claim a slot
     if (tokenCount !== 1 && ownedTokenCount !== 1) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Notifications.Combat.Claim.OneToken"));
+      ui.notifications.warn("SWFFG.Notifications.Combat.Claim.OneToken", { localize: true });
       return;
     }
     const token = ownedTokenCount === 1 ? canvas.tokens.ownedTokens[0] : canvas.tokens.controlled[0];
     // match the token - unlinked tokens of one actor are separate combatants
     const combatant = this.viewed.combatants.find(i => i.tokenId === token.id && i.sceneId === token.scene.id);
     if (!combatant) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Notifications.Combat.Claim.Combatant"));
+      ui.notifications.warn("SWFFG.Notifications.Combat.Claim.Combatant", { localize: true });
       return;
     }
     // ensure combatant is permitted in this type of slot
     const combatantDisposition = combatant?.token?.disposition ?? combatant?.actor?.token?.disposition ?? token?.document?.disposition ?? 0;
     const slotDisposition = this.viewed.turns[slot]?.token?.disposition ?? this.viewed.turns[slot]?.actor?.token?.disposition ?? this.viewed.turns[slot]?.disposition ?? 0;
     if (slotDisposition !== combatantDisposition) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Notifications.Combat.Claim.SlotType"));
+      ui.notifications.warn("SWFFG.Notifications.Combat.Claim.SlotType", { localize: true });
       return;
     }
     await this.viewed.claimSlot(this.viewed.round, slotId, combatant.id);

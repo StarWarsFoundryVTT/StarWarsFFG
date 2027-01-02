@@ -109,7 +109,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
             }
           }
         );
-        await xpLogEarn(this.actor, startingXP, curAvailable + startingXP, curTotal + startingXP, game.i18n.format("SWFFG.GrantXPSpecies", {species: itemData.name}) );
+        await xpLogEarn(this.actor, startingXP, curAvailable + startingXP, curTotal + startingXP, _loc("SWFFG.GrantXPSpecies", {species: itemData.name}) );
       }
 
       if (this.actor.type === "character" && ["talent", "specialization", "signatureability", "forcepower"].includes(itemData.type)) {
@@ -117,11 +117,11 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         const availableXP = this.actor.system.experience.available;
           new Dialog(
             {
-              title: game.i18n.format("SWFFG.DragDrop.Title", {cost: cost, talent: itemData.name}),
+              title: _loc("SWFFG.DragDrop.Title", {cost: cost, talent: itemData.name}),
               buttons: {
                 purchase: {
                   icon: '<i class="fas fa-hourglass"></i>',
-                  label: (cost <= availableXP) ? game.i18n.localize("SWFFG.DragDrop.PurchaseItem") : game.i18n.localize("SWFFG.DragDrop.UnableToPurchase"),
+                  label: (cost <= availableXP) ? _loc("SWFFG.DragDrop.PurchaseItem") : _loc("SWFFG.DragDrop.UnableToPurchase"),
                   disabled: (cost <= availableXP) ? false : true,
                   callback: async (that) => {
                     if (!this.actor.verifyEditModeIsNotEnabled()) return false;
@@ -137,7 +137,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                           }
                         });
                         await xpLogSpend(
-                          this.actor, `${game.i18n.localize("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`,
+                          this.actor, `${_loc("SWFFG.DragDrop.XPLog")} ${itemData.type} ${itemData.name}`,
                           cost,
                           this.actor.system.experience.available,
                           this.actor.system.experience.total
@@ -146,14 +146,14 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                         return this._onDropItemCreate(itemData);
                       }
                     } else {
-                      ui.notifications.warn(game.i18n.localize("SWFFG.DragDrop.NotEnoughXP"));
+                      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
                       return false;
                     }
                   },
                 },
                 grant: {
                   icon: '<i class="fas fa-recycle"></i>',
-                  label: game.i18n.localize("SWFFG.DragDrop.GrantItem"),
+                  label: _loc("SWFFG.DragDrop.GrantItem"),
                   callback: async (that) => {
                     const messageData = {
                       speaker: `${this.actor.name}`,
@@ -547,25 +547,25 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       });
     }
 
-    let contextMenuOptions = [
+    const contextMenuOptions = [
       {
-        name: game.i18n.localize("SWFFG.SkillChangeCharacteristicContextItem"),
+        label: "SWFFG.SkillChangeCharacteristicContextItem",
         icon: '<i class="fas fa-wrench"></i>',
-        callback: (li) => {
+        onClick: (event, li) => {
           this._onChangeSkillCharacteristic(li);
         },
       },
       {
-        name: game.i18n.localize("SWFFG.SkillAddAsInitiative"),
+        label: "SWFFG.SkillAddAsInitiative",
         icon: '<i class="fas fa-cog"></i>',
-        callback: (li) => {
+        onClick: (event, li) => {
           this._onInitiativeSkill(li);
         },
       },
       {
-        name: game.i18n.localize("SWFFG.SkillRemoveContextItem"),
+        label: "SWFFG.SkillRemoveContextItem",
         icon: '<i class="fas fa-times"></i>',
-        callback: async (li) => {
+        onClick: async (event, li) => {
           await this._onRemoveSkill(li);
         },
       },
@@ -574,9 +574,9 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     if (this.actor.type === "character") {
       contextMenuOptions.push(
         {
-          name: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SkillRank.ContextMenuText"),
+          label: "SWFFG.Actors.Sheets.Purchase.SkillRank.ContextMenuText",
           icon: '<i class="fa-regular fa-circle-up"></i>',
-          callback: (li) => {
+          onClick: (event, li) => {
             if(!this.actor.verifyEditModeIsNotEnabled()) return false;
             this._buySkillRank(li);
           },
@@ -614,9 +614,9 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     new foundry.applications.ux.ContextMenu(htmlElement, "div.skillsHeader", [
       {
-        name: game.i18n.localize("SWFFG.SkillAddContextItem"),
+        label: "SWFFG.SkillAddContextItem",
         icon: '<i class="fas fa-plus-circle"></i>',
-        callback: (li) => {
+        onClick: (event, li) => {
           this._onCreateSkill(li);
         },
       },
@@ -638,19 +638,19 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     // Send Item Details to chat.
 
     const sendToChatContextItem = {
-      name: game.i18n.localize("SWFFG.SendToChat"),
+      label: "SWFFG.SendToChat",
       icon: '<i class="far fa-comment"></i>',
-      callback: (el) => {
-        let itemId = el.getAttribute("data-item-id");
+      onClick: (event, el) => {
+        const itemId = el.getAttribute("data-item-id");
         this._itemDetailsToChat(itemId);
       },
     };
 
     const rollForceToChatContextItem = {
-      name: game.i18n.localize("SWFFG.SendForceRollToChat"),
+      label: "SWFFG.SendForceRollToChat",
       icon: '<i class="fas fa-dice-d20"></i>',
-      callback: async (el) => {
-        let itemId = el.getAttribute("data-item-id");
+      onClick: async (event, el) => {
+        const itemId = el.getAttribute("data-item-id");
         let item = this.actor.items.get(itemId);
         if (!item) {
           item = game.items.get(itemId);
@@ -660,13 +660,13 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
         const forcedice = this.actor.system.stats.forcePool.max - this.actor.system.stats.forcePool.value;
         if (forcedice > 0) {
-          let sheet = await this.getData();
+          const sheet = await this.getData();
           const dicePool = new DicePoolFFG({
             force: forcedice,
           });
-          DiceHelpers.displayRollDialog(sheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${item.name}`, item.name, item);
+          DiceHelpers.displayRollDialog(sheet, dicePool, `${_loc("SWFFG.Rolling")} ${item.name}`, item.name, item);
         } else {
-          ui.notifications.info(game.i18n.localize("SWFFG.Roll.ForcePowers.NoDice"));
+          ui.notifications.info("SWFFG.Roll.ForcePowers.NoDice", { localize: true });
         }
       },
     };
@@ -678,20 +678,20 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     if (["nemesis", "rival"].includes(this.actor.type)) {
       this.sheetoptions = new ActorOptions(this, html);
       this.sheetoptions.register("enableAutoSoakCalculation", {
-        name: game.i18n.localize("SWFFG.EnableSoakCalc"),
-        hint: game.i18n.localize("SWFFG.EnableSoakCalcHint"),
+        name: _loc("SWFFG.EnableSoakCalc"),
+        hint: _loc("SWFFG.EnableSoakCalcHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableForcePool", {
-        name: game.i18n.localize("SWFFG.EnableForcePool"),
-        hint: game.i18n.localize("SWFFG.EnableForcePoolHint"),
+        name: _loc("SWFFG.EnableForcePool"),
+        hint: _loc("SWFFG.EnableForcePoolHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableMount", {
-        name: game.i18n.localize("SWFFG.EnableMount"),
-        hint: game.i18n.localize("SWFFG.EnableMountHint"),
+        name: _loc("SWFFG.EnableMount"),
+        hint: _loc("SWFFG.EnableMountHint"),
         type: "Boolean",
         default: false,
       });
@@ -699,78 +699,78 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     if (this.actor.type === "character") {
       this.sheetoptions = new ActorOptions(this, html);
       this.sheetoptions.register("enableAutoSoakCalculation", {
-        name: game.i18n.localize("SWFFG.EnableSoakCalc"),
-        hint: game.i18n.localize("SWFFG.EnableSoakCalcHint"),
+        name: _loc("SWFFG.EnableSoakCalc"),
+        hint: _loc("SWFFG.EnableSoakCalcHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("medicalItemName", {
-        name: game.i18n.localize("SWFFG.MedicalItemName"),
-        hint: game.i18n.localize("SWFFG.MedicalItemNameHint"),
+        name: _loc("SWFFG.MedicalItemName"),
+        hint: _loc("SWFFG.MedicalItemNameHint"),
         type: "String",
         default: game.settings.get("starwarsffg", "medItemName"),
       });
       this.sheetoptions.register("enableForcePool", {
-        name: game.i18n.localize("SWFFG.EnableForcePool"),
-        hint: game.i18n.localize("SWFFG.EnableForcePoolHint"),
+        name: _loc("SWFFG.EnableForcePool"),
+        hint: _loc("SWFFG.EnableForcePoolHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableStrainThreshold", {
-        name: game.i18n.localize("SWFFG.EnableStrainThreshold"),
-        hint: game.i18n.localize("SWFFG.EnableStrainThresholdHint"),
+        name: _loc("SWFFG.EnableStrainThreshold"),
+        hint: _loc("SWFFG.EnableStrainThresholdHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("talentSorting", {
-        name: game.i18n.localize("SWFFG.EnableSortTalentsByActivation"),
-        hint: game.i18n.localize("SWFFG.EnableSortTalentsByActivationHint"),
+        name: _loc("SWFFG.EnableSortTalentsByActivation"),
+        hint: _loc("SWFFG.EnableSortTalentsByActivationHint"),
         type: "Array",
         default: 0,
-        options: [game.i18n.localize("SWFFG.UseGlobalSetting"), game.i18n.localize("SWFFG.OptionValueYes"), game.i18n.localize("SWFFG.OptionValueNo")],
+        options: [_loc("SWFFG.UseGlobalSetting"), _loc("SWFFG.OptionValueYes"), _loc("SWFFG.OptionValueNo")],
       });
     }
 
     if (this.actor.type === "minion") {
       this.sheetoptions = new ActorOptions(this, html);
       this.sheetoptions.register("enableAutoSoakCalculation", {
-        name: game.i18n.localize("SWFFG.EnableSoakCalc"),
-        hint: game.i18n.localize("SWFFG.EnableSoakCalcHint"),
+        name: _loc("SWFFG.EnableSoakCalc"),
+        hint: _loc("SWFFG.EnableSoakCalcHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableCriticalInjuries", {
-        name: game.i18n.localize("SWFFG.EnableCriticalInjuries"),
-        hint: game.i18n.localize("SWFFG.EnableCriticalInjuriesHint"),
+        name: _loc("SWFFG.EnableCriticalInjuries"),
+        hint: _loc("SWFFG.EnableCriticalInjuriesHint"),
         type: "Boolean",
         default: false,
       });
       this.sheetoptions.register("enableMount", {
-        name: game.i18n.localize("SWFFG.EnableMount"),
-        hint: game.i18n.localize("SWFFG.EnableMountHint"),
+        name: _loc("SWFFG.EnableMount"),
+        hint: _loc("SWFFG.EnableMountHint"),
         type: "Boolean",
         default: false,
       });
       this.sheetoptions.register("talentSorting", {
-        name: game.i18n.localize("SWFFG.EnableSortTalentsByActivation"),
-        hint: game.i18n.localize("SWFFG.EnableSortTalentsByActivationHint"),
+        name: _loc("SWFFG.EnableSortTalentsByActivation"),
+        hint: _loc("SWFFG.EnableSortTalentsByActivationHint"),
         type: "Array",
         default: 0,
-        options: [game.i18n.localize("SWFFG.UseGlobalSetting"), game.i18n.localize("SWFFG.OptionValueYes"), game.i18n.localize("SWFFG.OptionValueNo")],
+        options: [_loc("SWFFG.UseGlobalSetting"), _loc("SWFFG.OptionValueYes"), _loc("SWFFG.OptionValueNo")],
       });
     }
 
     if (this.actor.type === "vehicle") {
       this.sheetoptions = new ActorOptions(this, html);
       this.sheetoptions.register("enableHyperdrive", {
-        name: game.i18n.localize("SWFFG.EnableHyperdrive"),
-        hint: game.i18n.localize("SWFFG.EnableHyperdriveHint"),
+        name: _loc("SWFFG.EnableHyperdrive"),
+        hint: _loc("SWFFG.EnableHyperdriveHint"),
         type: "Boolean",
         default: true,
       });
       this.sheetoptions.register("enableSensors", {
-        name: game.i18n.localize("SWFFG.EnableSensors"),
-        hint: game.i18n.localize("SWFFG.EnableSensorsHint"),
+        name: _loc("SWFFG.EnableSensors"),
+        hint: _loc("SWFFG.EnableSensorsHint"),
         type: "Boolean",
         default: true,
       });
@@ -778,8 +778,8 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     if (this.actor.type !== "homestead") {
       this.sheetoptions.register("enableEditMode", {
-        name: game.i18n.localize("SWFFG.EnableEditMode"),
-        hint: game.i18n.localize("SWFFG.EnableEditModeHint"),
+        name: _loc("SWFFG.EnableEditMode"),
+        hint: _loc("SWFFG.EnableEditModeHint"),
         type: "Boolean",
         default: false,
       });
@@ -795,18 +795,18 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     html.find(".medical").click(async (ev) => {
       const item = await $(ev.currentTarget);
-      let prevUses = (this.object.system?.stats?.medical?.uses === undefined) ? 0 : this.object.system.stats.medical.uses;
+      const prevUses = (this.object.system?.stats?.medical?.uses === undefined) ? 0 : this.object.system.stats.medical.uses;
       let updateData = {};
       let newUses = 0;
-      const item_name = this.object?.flags?.starwarsffg?.config?.medicalItemName || game.i18n.localize("SWFFG.DefaultMedicalItemName");
+      const item_name = this.object?.flags?.starwarsffg?.config?.medicalItemName || _loc("SWFFG.DefaultMedicalItemName");
       let msg_content;
       if (item[0].className === "fas fa-plus-circle medical") {
         newUses = prevUses + 1;
-        msg_content = `<i>${game.i18n.localize("SWFFG.MedicalItemUse")} ${item_name} #${newUses}</i>`;
+        msg_content = `<i>${_loc("SWFFG.MedicalItemUse")} ${item_name} #${newUses}</i>`;
       } else {
         newUses = prevUses - 1;
         newUses = (newUses < 0) ? 0 : newUses;
-        msg_content = `<i>${game.i18n.localize("SWFFG.MedicalItemUnUse")} ${item_name} #${prevUses}</i>`;
+        msg_content = `<i>${_loc("SWFFG.MedicalItemUnUse")} ${item_name} #${prevUses}</i>`;
       }
 
       ChatMessage.create({
@@ -825,11 +825,11 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           // show a prompt asking what the user wants to do
           new Dialog(
               {
-                  title: game.i18n.localize("SWFFG.MedicalItemNameUseTitle"),
+                  title: _loc("SWFFG.MedicalItemNameUseTitle"),
                   buttons: {
                       done: {
                           icon: '<i class="fas fa-hourglass"></i>',
-                          label: game.i18n.localize("SWFFG.MedicalItemNameUseRest"),
+                          label: _loc("SWFFG.MedicalItemNameUseRest"),
                           callback: (that) => {
                               // rest
                               let updateData = {};
@@ -839,22 +839,22 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                               this.object.update(updateData);
                               ChatMessage.create({
                                 speaker: { alias: this.object.name },
-                                content: `<i>${game.i18n.localize("SWFFG.MedicalItemRest")}</i>`,
+                                content: `<i>${_loc("SWFFG.MedicalItemRest")}</i>`,
                               });
                           },
                       },
                       cancel: {
                           icon: '<i class="fas fa-recycle"></i>',
-                          label: game.i18n.localize("SWFFG.MedicalItemNameUseReset"),
+                          label: _loc("SWFFG.MedicalItemNameUseReset"),
                           callback: (that) => {
                               // reset
                               let updateData = {};
                               foundry.utils.setProperty(updateData, `system.stats.medical.uses`, 0);
                               this.object.update(updateData);
-                              const item_name = this.object?.flags?.starwarsffg?.config?.medicalItemName || game.i18n.localize("SWFFG.DefaultMedicalItemName");
+                              const item_name = this.object?.flags?.starwarsffg?.config?.medicalItemName || _loc("SWFFG.DefaultMedicalItemName");
                               ChatMessage.create({
                                 speaker: { alias: this.object.name },
-                                content: `<i>${game.i18n.localize("SWFFG.MedicalItemResetStart")} ${item_name} ${game.i18n.localize("SWFFG.MedicalItemResetEnd")}</i>`,
+                                content: `<i>${_loc("SWFFG.MedicalItemResetStart")} ${item_name} ${_loc("SWFFG.MedicalItemResetEnd")}</i>`,
                               });
                           },
                       },
@@ -1014,20 +1014,20 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       let itemType = "";
       switch (ev.currentTarget.classList[1]) {
         case "armour":
-          itemType = game.i18n.localize("TYPES.Item.armour");
+          itemType = _loc("TYPES.Item.armour");
           break;
         case "weapon":
-          itemType = game.i18n.localize("TYPES.Item.weapon");
+          itemType = _loc("TYPES.Item.weapon");
           break;
         case "shipattachment":
-          itemType = game.i18n.localize("TYPES.Item.shipattachment");
+          itemType = _loc("TYPES.Item.shipattachment");
           break;
         case "shipweapon":
-          itemType = game.i18n.localize("TYPES.Item.shipweapon");
+          itemType = _loc("TYPES.Item.shipweapon");
           break;
 
         default:
-          itemType = game.i18n.localize("TYPES.Item.gear");
+          itemType = _loc("TYPES.Item.gear");
           break;
       }
 
@@ -1088,9 +1088,9 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         const dicePool = new DicePoolFFG({
           force: forcedice,
         });
-        DiceHelpers.displayRollDialog(sheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${item.name}`, item.name, item);
+        DiceHelpers.displayRollDialog(sheet, dicePool, `${_loc("SWFFG.Rolling")} ${item.name}`, item.name, item);
       } else {
-        ui.notifications.info(game.i18n.localize("SWFFG.Roll.ForcePowers.NoDice"));
+        ui.notifications.info("SWFFG.Roll.ForcePowers.NoDice", { localize: true });
       }
     });
 
@@ -1128,11 +1128,11 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
       new Dialog(
         {
-          title: game.i18n.localize("SWFFG.Crew.Title"),
+          title: _loc("SWFFG.Crew.Title"),
           content: content,
           buttons: {
             confirm: {
-              label: game.i18n.localize("SWFFG.Crew.Role.Update"),
+              label: _loc("SWFFG.Crew.Role.Update"),
               callback: async (html) => {
                 if(!this.actor.verifyEditModeIsNotEnabled()) {
                   return;
@@ -1160,7 +1160,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         return talent.name === itemName;
       });
 
-      const title = `${game.i18n.localize("SWFFG.TalentSource")} ${item.name}`;
+      const title = `${_loc("SWFFG.TalentSource")} ${item.name}`;
 
       new Dialog(
         {
@@ -1171,7 +1171,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           buttons: {
             done: {
               icon: '<i class="fas fa-check"></i>',
-              label: game.i18n.localize("SWFFG.ButtonAccept"),
+              label: _loc("SWFFG.ButtonAccept"),
               callback: (html) => {
                 if(!this.actor.verifyEditModeIsNotEnabled()) {
                   return;
@@ -1187,7 +1187,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
             },
             cancel: {
               icon: '<i class="fas fa-times"></i>',
-              label: game.i18n.localize("SWFFG.Cancel"),
+              label: _loc("SWFFG.Cancel"),
             },
           },
         },
@@ -1279,10 +1279,10 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
             ["system.stats.medical.uses"]: newUses,
             ["system.stats.wounds.value"]: newWounds,
           });
-          const itemName = this.actor?.flags?.starwarsffg?.config?.medicalItemName || game.i18n.localize("SWFFG.DefaultMedicalItemName");
+          const itemName = this.actor?.flags?.starwarsffg?.config?.medicalItemName || _loc("SWFFG.DefaultMedicalItemName");
           ChatMessage.create({
             speaker: { alias: this.actor.name },
-            content: `<i>${game.i18n.localize("SWFFG.MedicalItemUse")} ${itemName} #${newUses}</i>`,
+            content: `<i>${_loc("SWFFG.MedicalItemUse")} ${itemName} #${newUses}</i>`,
           });
         }
       });
@@ -1302,7 +1302,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       // look up the sheet for passing to the roller
       const crew_member = game.actors.get(crew_id);
       if (crew_member === undefined) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Actor.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Actor.Removed", { localize: true });
         deregister_crew(ship, crew_id, crew_role);
         return;
       }
@@ -1314,12 +1314,12 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const role_info = registeredRoles.filter(i => i.role_name === crew_role);
       // validate the role still exists in our settings
       if (role_info.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Role.Removed", { localize: true });
         return;
       }
       // validate that it's a valid role
       if (role_info[0].role_skill === undefined) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Invalid"));
+        ui.notifications.warn("SWFFG.Crew.Role.Invalid", { localize: true });
         return;
       }
       // check if the pool uses handling
@@ -1364,7 +1364,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
               await DiceHelpers.displayRollDialog(
                 crewSheet,
                 pool,
-                `${game.i18n.localize("SWFFG.Rolling")} ${skill}`,
+                `${_loc("SWFFG.Rolling")} ${skill}`,
                 skill,
                 foundry.utils.mergeObject(raw_weapons[i], card_data)
               );
@@ -1375,8 +1375,8 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         // actually show the dialog
         await new Dialog(
           {
-            title: game.i18n.localize("SWFFG.Crew.Roles.Gunner.Title"),
-            content: `<p>${game.i18n.localize("SWFFG.Crew.Roles.Gunner.Description")}</p>`,
+            title: _loc("SWFFG.Crew.Roles.Gunner.Title"),
+            content: `<p>${_loc("SWFFG.Crew.Roles.Gunner.Description")}</p>`,
             buttons: weapons,
           },
         ).render(true);
@@ -1387,7 +1387,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         await DiceHelpers.displayRollDialog(
           crewSheet,
           pool,
-          `${game.i18n.localize("SWFFG.Rolling")} ${role_info[0].role_skill}`,
+          `${_loc("SWFFG.Rolling")} ${role_info[0].role_skill}`,
           `${role_info[0].role_skill}`,
           card_data
         );
@@ -1403,7 +1403,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const weapon = ship.items.get(weaponId);
       // validate the weapon still exists
       if (!weapon) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Weapon.Removed"));
+        ui.notifications.warn("SWFFG.Crew.Weapon.Removed", { localize: true });
         return;
       }
       const weaponSkill = weapon.system.skill.value;
@@ -1436,8 +1436,8 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         // actually show the dialog
         await new Dialog(
           {
-            title: game.i18n.localize("SWFFG.Crew.Roles.Weapon.Title"),
-            content: `<p>${game.i18n.localize("SWFFG.Crew.Roles.Weapon.Description")}</p>`,
+            title: _loc("SWFFG.Crew.Roles.Weapon.Title"),
+            content: `<p>${_loc("SWFFG.Crew.Roles.Weapon.Description")}</p>`,
             buttons: crewMembers,
           },
         ).render(true);
@@ -1648,7 +1648,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     await DiceHelpers.displayRollDialog(
       crewSheet,
       pool,
-      `${game.i18n.localize("SWFFG.Rolling")} ${weaponSkill}`,
+      `${_loc("SWFFG.Rolling")} ${weaponSkill}`,
       weaponSkill,
       foundry.utils.mergeObject(weapon, card_data)
     );
@@ -1815,7 +1815,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     new Dialog(
       {
-        title: `${game.i18n.localize("SWFFG.SkillCharacteristicDialogTitle")} ${game.i18n.localize(label)}`,
+        title: `${_loc("SWFFG.SkillCharacteristicDialogTitle")} ${_loc(label)}`,
         content: {
           options: CONFIG.FFG.characteristics,
           char: characteristic,
@@ -1823,9 +1823,9 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         buttons: {
           one: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.ButtonAccept"),
+            label: _loc("SWFFG.ButtonAccept"),
             callback: (html) => {
-              let newCharacteristic = $(html).find("input[type='radio']:checked").val();
+              const newCharacteristic = $(html).find("input[type='radio']:checked").val();
 
               CONFIG.logger.debug(`Updating ${ability} Characteristic from ${characteristic} to ${newCharacteristic}`);
 
@@ -1837,7 +1837,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           two: {
             icon: '<i class="fas fa-times"></i>',
-            label: game.i18n.localize("SWFFG.Cancel"),
+            label: _loc("SWFFG.Cancel"),
           },
         },
       },
@@ -1857,14 +1857,14 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     new Dialog(
       {
-        title: `${game.i18n.localize("SWFFG.SkillAddDialogTitle")}`,
+        title: `${_loc("SWFFG.SkillAddDialogTitle")}`,
         content: {
           options: CONFIG.FFG.characteristics,
         },
         buttons: {
           one: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.ButtonAccept"),
+            label: _loc("SWFFG.ButtonAccept"),
             callback: (html) => {
               const name = $(html).find("input[name='name']").val();
               const characteristic = $(html).find("select[name='characteristic']").val();
@@ -1893,7 +1893,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           two: {
             icon: '<i class="fas fa-times"></i>',
-            label: game.i18n.localize("SWFFG.Cancel"),
+            label: _loc("SWFFG.Cancel"),
           },
         },
       },
@@ -1919,17 +1919,17 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const cost = careerSkill ? (curRank + 1) * 5 : (curRank + 1) * 5 + 5;
 
     if (cost > availableXP) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
     const dialog = new Dialog(
       {
-        title: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle"),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.ConfirmTitle"),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.SkillRank.Text", {cost: cost, skill: skill, old: curRank, new: curRank + 1}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -1939,7 +1939,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -2000,12 +2000,12 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     if (purchasedEffect) {
       const dialog = new Dialog(
         {
-          title: game.i18n.localize("SWFFG.Actors.Sheets.Refund.DialogTitle"),
-          content: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Text"),
+          title: _loc("SWFFG.Actors.Sheets.Refund.DialogTitle"),
+          content: _loc("SWFFG.Actors.Sheets.Refund.Text"),
           buttons: {
             done: {
               icon: '<i class="fa-solid fa-check"></i>',
-              label: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Confirm"),
+              label: _loc("SWFFG.Actors.Sheets.Refund.Confirm"),
               callback: async (that) => {
                 if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -2039,7 +2039,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
             },
             cancel: {
               icon: '<i class="fas fa-cancel"></i>',
-              label: game.i18n.localize("SWFFG.Actors.Sheets.Refund.Cancel"),
+              label: _loc("SWFFG.Actors.Sheets.Refund.Cancel"),
             },
           },
         },
@@ -2389,12 +2389,12 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const baseCost = (this.object.items.filter(i => i.type === "specialization").length + 1) * 10;
       const increasedCost = baseCost + 10;
       if (baseCost > availableXP) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
         return;
       } else if (increasedCost > availableXP) {
         outCareer = [];
       }
-      itemType =  game.i18n.localize("TYPES.Item.specialization");
+      itemType =  _loc("TYPES.Item.specialization");
       groups.push("Universal");
       groups.push("In Career");
       groups.push("Out of Career");
@@ -2403,7 +2403,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const sources = game.settings.get("starwarsffg", "signatureAbilityCompendiums").split(",");
       const career = this.object.items.find(i => i.type === "career");
       if (!career) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CareerNotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.CareerNotSet", { localize: true });
         return;
       }
       const rawSelectableItems = career.system.signatureabilities;
@@ -2441,7 +2441,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       if (selectableItems.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SA.NotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.SA.NotSet", { localize: true });
         return;
       }
       // filter purchasable signature abilities to those where the required specialization upgrades have been purchased
@@ -2449,11 +2449,11 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       const permittedSpecializations = Object.values(career.system.specializations).map(i => i.name);
       const matchingSpecializations = this.object.items.filter(i => i.type === "specialization" && permittedSpecializations.includes(i.name));
       if (matchingSpecializations.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Career.Specializations.NotSet"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.Career.Specializations.NotSet", { localize: true });
         return;
       }
       // loop through signature abilities and build a map of required upgrades
-      let newSelectableItems = [];
+      const newSelectableItems = [];
       for (const selectableItem of selectableItems) {
         const fullItem = fromUuidSync(selectableItem.source);
         // check if any specializations match the required upgrades, discarding them if they do not
@@ -2475,7 +2475,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       if (newSelectableItems.length === 0) {
-        ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.SA.NoMatch"));
+        ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.SA.NoMatch", { localize: true });
         return;
       }
 
@@ -2483,7 +2483,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
       selectableItems = newSelectableItems;
 
       selectableItems = sortDataBy(selectableItems, "name");
-      itemType = game.i18n.localize("TYPES.Item.signatureability");
+      itemType = _loc("TYPES.Item.signatureability");
       content = await foundry.applications.handlebars.renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "signatureability" });
     } else if (action === "forcepower") {
       const sources = game.settings.get("starwarsffg", "forcePowerCompendiums").split(",");
@@ -2517,13 +2517,13 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       selectableItems = sortDataBy(selectableItems, "name");
-      itemType = game.i18n.localize("TYPES.Item.forcepower");
+      itemType = _loc("TYPES.Item.forcepower");
       groups.sort();
       content = await foundry.applications.handlebars.renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "forcepower", groups: groups });
     } else if (action === "talent") {
       const purchasedItems = this.object.talentList;
       const sources = game.settings.get("starwarsffg", "talentCompendiums").split(",");
-      let selectableItems = [];
+      const selectableItems = [];
       const worldItems = game.items.filter(i => i.type === "talent");
       let worldItemsPack = [];
       for (const worldItem of worldItems) {
@@ -2538,7 +2538,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         }
       }
       worldItemsPack = sortDataBy(worldItemsPack, "name");
-      selectableItems.push({pack: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Talent.WorldItemsGroup"), items: worldItemsPack});
+      selectableItems.push({pack: _loc("SWFFG.Actors.Sheets.Purchase.Talent.WorldItemsGroup"), items: worldItemsPack});
 
       for (const source of sources) {
         const pack = game.packs.get(source);
@@ -2561,7 +2561,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
         packItems = sortDataBy(packItems, "name");
         selectableItems.push({pack: pack.metadata.label, items: packItems});
       }
-      itemType = game.i18n.localize("TYPES.Item.talent");
+      itemType = _loc("TYPES.Item.talent");
       content = await foundry.applications.handlebars.renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "talent" });
     } else if (action === "characteristic") {
       const characteristic = $(event.target).data("buy-characteristic");
@@ -2577,12 +2577,12 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
 
     const dialog = new Dialog(
     {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
         content: content,
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -2590,7 +2590,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
               const selected_id = $("#ffgPurchase option:selected", that).data("id");
               const selected_source = $("#ffgPurchase option:selected", that).data("source");
               if (cost > availableXP) {
-                ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+                ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
                 return;
               }
               let purchasedItem = game.items.get(selected_id);
@@ -2601,7 +2601,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
                 const currentForceRating = parseInt(this.actor.system.stats.forcePool.max);
                 const requiredForceRating = parseInt(purchasedItem.system.required_force_rating);
                 if (currentForceRating < requiredForceRating) {
-                  ui.notifications.warn(game.i18n.format("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", {forceRating: currentForceRating, requiredForceRating: requiredForceRating}));
+                  ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.FP.FRTooLow", { format: {forceRating: currentForceRating, requiredForceRating: requiredForceRating} });
                   return;
                 }
               }
@@ -2622,7 +2622,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
         render: (html) => {
@@ -2653,24 +2653,24 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const characteristicWithoutAEs =  this.object.toObject().system.characteristics[characteristic].value;
 
     if (characteristicValue >= game.settings.get("starwarsffg", "maxAttribute")) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.Characteristic.Max"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.Characteristic.Max", { localize: true });
       return;
     }
     const availableXP = this.actor.system.experience.available;
     const totalXP = this.actor.system.experience.total;
     const cost = (characteristicValue + 1) * 10;
     if (cost > availableXP) {
-      ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+      ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       return;
     }
     const dialog = new Dialog(
       {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}),
-        content: game.i18n.format("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmTitle", {characteristic: characteristic}),
+        content: _loc("SWFFG.Actors.Sheets.Purchase.Characteristic.ConfirmText", {cost: cost, level: characteristicValue + 1, characteristic: characteristic}),
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (that) => {
               if(!this.actor.verifyEditModeIsNotEnabled()) return;
 
@@ -2681,7 +2681,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
@@ -2715,25 +2715,25 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     event.stopPropagation();
 
     const content = `
-    <label for="adjustAmount">${game.i18n.localize("SWFFG.XP.Adjust.Window.Amount")}</label>
+    <label for="adjustAmount">${_loc("SWFFG.XP.Adjust.Window.Amount")}</label>
     <input type="number" id="adjustAmount" name="adjustAmount" value="0" />
-    <label for="adjustReason">${game.i18n.localize("SWFFG.XP.Adjust.Window.Reason")}</label>
-    <input type="text" id="adjustReason" name="adjustReason" value="${game.i18n.localize("SWFFG.XP.Adjust.Window.Default")}" />
-    <label for="adjustTarget">${game.i18n.localize("SWFFG.XP.Adjust.Window.ApplyTo")}</label>
+    <label for="adjustReason">${_loc("SWFFG.XP.Adjust.Window.Reason")}</label>
+    <input type="text" id="adjustReason" name="adjustReason" value="${_loc("SWFFG.XP.Adjust.Window.Default")}" />
+    <label for="adjustTarget">${_loc("SWFFG.XP.Adjust.Window.ApplyTo")}</label>
     <select id="adjustTarget" name="adjustTarget">
-      <option value="both">${game.i18n.localize("SWFFG.XP.Adjust.Window.ApplyBoth")}</option>
-      <option value="available">${game.i18n.localize("SWFFG.XP.Adjust.Window.ApplyAvailable")}</option>
-      <option value="total">${game.i18n.localize("SWFFG.XP.Adjust.Window.ApplyTotal")}</option>
+      <option value="both">${_loc("SWFFG.XP.Adjust.Window.ApplyBoth")}</option>
+      <option value="available">${_loc("SWFFG.XP.Adjust.Window.ApplyAvailable")}</option>
+      <option value="total">${_loc("SWFFG.XP.Adjust.Window.ApplyTotal")}</option>
     </select>
     `;
 
     let d = new Dialog({
-      title: game.i18n.localize("SWFFG.XP.Adjust.Window.Title"),
+      title: _loc("SWFFG.XP.Adjust.Window.Title"),
       content: content,
       buttons: {
         one: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.XP.Adjust.Confirm"),
+          label: _loc("SWFFG.XP.Adjust.Confirm"),
           callback: async () => {
             const availableXPToLog = foundry.utils.deepClone(parseInt(this.actor.system.experience.available));
             const adjustAmount = parseInt($("#adjustAmount").val());
@@ -2793,19 +2793,19 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     event.stopPropagation();
 
     const content = `
-    <label for="adjustAmount">${game.i18n.localize("SWFFG.XP.Import.Title")}</label>
+    <label for="adjustAmount">${_loc("SWFFG.XP.Import.Title")}</label>
     <div>
       <input type="file" name="xpLogFile" id="xpLogFile" accept=".txt" />
     </div>
     `;
 
     let d = new Dialog({
-      title: game.i18n.localize("SWFFG.XP.Import.Title"),
+      title: _loc("SWFFG.XP.Import.Title"),
       content: content,
       buttons: {
         one: {
           icon: '<i class="fas fa-check"></i>',
-          label: game.i18n.localize("SWFFG.XP.Import.Title"),
+          label: _loc("SWFFG.XP.Import.Title"),
           callback: async () => {
             const fileElement = $("#xpLogFile");
             const file = fileElement[0].files?.[0];
@@ -2869,17 +2869,17 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const sourceIndex = $(event.currentTarget).data("index");
     if (action === "add") {
       const addSource = new Dialog({
-        title: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Title"),
+        title: _loc("SWFFG.Meta.Sources.AddSource.Title"),
         content: `
-          <p>${game.i18n.localize("SWFFG.Meta.Sources.AddSource.Book")} :</p>
+          <p>${_loc("SWFFG.Meta.Sources.AddSource.Book")} :</p>
           <input type="text" id="book" name="book" value="Force and Destiny Core Rulebook" autofocus>
-          <p>${game.i18n.localize("SWFFG.Meta.Sources.AddSource.Page")}:</p>
+          <p>${_loc("SWFFG.Meta.Sources.AddSource.Page")}:</p>
           <input type="number" id="page" name="page" value="0">
         `,
         buttons: {
           submit: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Submit"),
+            label: _loc("SWFFG.Meta.Sources.AddSource.Submit"),
             callback: async (obj, event) => {
               const jObj = $(obj);
               const bookName = jObj.find("#book").val();
@@ -2889,7 +2889,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-x"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Sources.AddSource.Cancel"),
+            label: _loc("SWFFG.Meta.Sources.AddSource.Cancel"),
           },
         },
         default: "submit",
@@ -2916,15 +2916,15 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
     const tagIndex = $(event.currentTarget).data("index");
     if (action === "add") {
       const addTag = new Dialog({
-        title: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Title"),
+        title: _loc("SWFFG.Meta.Tags.AddTag.Title"),
         content: `
-          <p>${game.i18n.localize("SWFFG.Meta.Tags.AddTag.Tag")} :</p>
+          <p>${_loc("SWFFG.Meta.Tags.AddTag.Tag")} :</p>
           <input type="text" id="tag" name="tag" value="" autofocus>
         `,
         buttons: {
           submit: {
             icon: '<i class="fas fa-check"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Submit"),
+            label: _loc("SWFFG.Meta.Tags.AddTag.Submit"),
             callback: async (obj, event) => {
               const jObj = $(obj);
               const tag = jObj.find("#tag").val();
@@ -2935,7 +2935,7 @@ export class ActorSheetFFG extends foundry.appv1.sheets.ActorSheet {
           },
           cancel: {
             icon: '<i class="fas fa-x"></i>',
-            label: game.i18n.localize("SWFFG.Meta.Tags.AddTag.Cancel"),
+            label: _loc("SWFFG.Meta.Tags.AddTag.Cancel"),
           },
         },
         default: "submit",

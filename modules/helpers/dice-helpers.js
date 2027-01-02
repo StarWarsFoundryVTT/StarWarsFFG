@@ -47,7 +47,7 @@ export default class DiceHelpers {
       despair: 0,
       remsetback: 0,
       upgrades: 0,
-      label: skillData?.label ? game.i18n.localize(skillData.label) : game.i18n.localize(skillName),
+      label: skillData?.label ? _loc(skillData.label) : _loc(skillName),
       source: {},
     };
     let characteristic = {
@@ -117,7 +117,7 @@ export default class DiceHelpers {
     }
 
     dicePool = new DicePoolFFG(await this.getModifiers(dicePool, itemData));
-    await this.displayRollDialog(data, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${game.i18n.localize(skill.label)}`, skill.label, itemData, flavorText, sound);
+    await this.displayRollDialog(data, dicePool, `${_loc("SWFFG.Rolling")} ${_loc(skill.label)}`, skill.label, itemData, flavorText, sound);
   }
 
   static getDefenseDice(skill, itemData){
@@ -230,7 +230,7 @@ export default class DiceHelpers {
 
     dicePool = new DicePoolFFG(await this.getModifiers(dicePool, item));
 
-    this.displayRollDialog(actorSheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${skill.label}`, skill.label, item, flavorText, sound);
+    this.displayRollDialog(actorSheet, dicePool, `${_loc("SWFFG.Rolling")} ${skill.label}`, skill.label, item, flavorText, sound);
   }
 
   // Takes a skill object, characteristic object, difficulty number and ActorSheetFFG.getData() object and creates the appropriate roll dialog.
@@ -255,7 +255,7 @@ export default class DiceHelpers {
 
     dicePool.upgrade(Math.min(characteristic.value, skill.rank) + dicePool.upgrades);
 
-    this.displayRollDialog(sheet, dicePool, `${game.i18n.localize("SWFFG.Rolling")} ${skill.label}`, skill.label, {}, flavorText, sound);
+    this.displayRollDialog(sheet, dicePool, `${_loc("SWFFG.Rolling")} ${skill.label}`, skill.label, {}, flavorText, sound);
   }
 
   static getWeaponStatus(item) {
@@ -272,7 +272,7 @@ export default class DiceHelpers {
           difficulty = 1;
         }
       } else {
-        ui.notifications.error(`${item.name} ${game.i18n.localize("SWFFG.ItemTooDamagedToUse")} (${game.i18n.localize(CONFIG.FFG.itemstatus[item.system.status].label)}).`);
+        ui.notifications.error(`${item.name} ${_loc("SWFFG.ItemTooDamagedToUse")} (${_loc(CONFIG.FFG.itemstatus[item.system.status].label)}).`);
         return;
       }
     }
@@ -349,7 +349,7 @@ function convert_skill_name(pool_skill_name) {
   CONFIG.logger.debug(`Converting ${pool_skill_name} to skill name`);
   const skills = CONFIG.FFG.skills;
   for (var skill in skills) {
-    if (game.i18n.localize(skills[skill]['label']) === pool_skill_name) {
+    if (_loc(skills[skill]['label']) === pool_skill_name) {
       CONFIG.logger.debug(`Found mapping to ${skill}`);
       return skill;
     }

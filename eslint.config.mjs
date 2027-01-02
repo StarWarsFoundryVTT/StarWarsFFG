@@ -110,6 +110,7 @@ export default [
         fromUuid: "readonly",
         fromUuidSync: "readonly",
         game: "readonly",
+        _loc: "readonly",
         getDocumentClass: "readonly",
         getProperty: "readonly",
         globals: "readonly",

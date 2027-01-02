@@ -166,7 +166,7 @@ export class RollFFG extends Roll {
     // Step 4 - safely evaluate the final total
     const total = Roll.safeEval(this.results.join(" "));
     if (!Number.isNumeric(total)) {
-      throw new Error(game.i18n.format("DICE.ErrorNonNumeric", { formula: this.formula }));
+      throw new Error(_loc("DICE.ErrorNonNumeric", { formula: this.formula }));
     }
 
     // Step 5 - Retrieve all FFG results and combine into a single total.

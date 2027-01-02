@@ -89,7 +89,7 @@ export function listPresets(config = CONFIG.FFG.npcGenerator) {
   const list = {};
   for (const [kind, table] of Object.entries(KINDS)) {
     list[kind] = Object.entries(config[table]).map(([key, preset]) => ({
-      id: key, label: game.i18n.localize(preset.label),
+      id: key, label: _loc(preset.label),
     }));
   }
   return list;
@@ -101,7 +101,7 @@ export function listPresets(config = CONFIG.FFG.npcGenerator) {
 
 /** An item search in words, for a tooltip, e.g., "gear; needs cybernetics; 40% of the time" */
 function describeQuery(query = {}) {
-  const t = (key, list) => game.i18n.format(`${PREFIX}.Query.${key}`, { list: list });
+  const t = (key, list) => _loc(`${PREFIX}.Query.${key}`, { list: list });
   const parts = [];
   if (query.types?.length) parts.push(query.types.join("/"));
   if (query.require?.length) parts.push(t("Require", query.require.join(", ")));
@@ -113,7 +113,7 @@ function describeQuery(query = {}) {
 
 /** A modifier's tooltip: an HTML list with one line for each thing the modifier changes */
 export function explainModifier(recipe = {}) {
-  const t = (key, data = {}) => game.i18n.format(`${PREFIX}.Tip.${key}`, data);
+  const t = (key, data = {}) => _loc(`${PREFIX}.Tip.${key}`, data);
   const esc = foundry.utils.escapeHTML;
   const shifts = (weights = {}) => {
     const listed = Object.entries(weights).filter(([, weight]) => weight);

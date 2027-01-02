@@ -8,8 +8,8 @@ export function confirmDeletes(element) {
     event.preventDefault();
     event.stopImmediatePropagation();
     const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: {title: game.i18n.localize("SWFFG.DeleteConfirm.Title")},
-      content: `<p>${game.i18n.localize("SWFFG.DeleteConfirm.Body")}</p>`,
+      window: {title: "SWFFG.DeleteConfirm.Title"},
+      content: `<p>${_loc("SWFFG.DeleteConfirm.Body")}</p>`,
     });
     if (!confirmed) return;
     const replay = new MouseEvent("click", {bubbles: true, cancelable: true, shiftKey: true});

@@ -359,7 +359,7 @@ export default class ModifierHelpers {
     event.preventDefault();
     const a = event.currentTarget.parentElement;
 
-    const title = `${game.i18n.localize("SWFFG.TabModifiers")}: ${this.object.name}`;
+    const title = `${_loc("SWFFG.TabModifiers")}: ${this.object.name}`;
 
     new PopoutModifiers(this.object, {
       title,
@@ -371,7 +371,7 @@ export default class ModifierHelpers {
     const a = event.currentTarget.parentElement;
     const keyname = a.dataset.itemid;
 
-    const title = `${game.i18n.localize("SWFFG.TabModifiers")}: ${this.object.system.upgrades[keyname].name}`;
+    const title = `${_loc("SWFFG.TabModifiers")}: ${this.object.system.upgrades[keyname].name}`;
 
     const data = {
       parent: this.object,

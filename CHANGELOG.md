@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Use Foundry’s _loc helper for system translations.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped

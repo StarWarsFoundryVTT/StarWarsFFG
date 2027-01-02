@@ -539,7 +539,7 @@ async function stepIdentity(draft, ctx, rng) {
     name = rollName(patterns, lists, rng);
     if (!name || !taken.has(name)) break;
   }
-  draft.name = name ?? game.i18n.localize(ctx.recipe.label ?? "SWFFG.NpcGenerator.DefaultName");
+  draft.name = name ?? _loc(ctx.recipe.label ?? "SWFFG.NpcGenerator.DefaultName");
 }
 
 /** The steps that fill each section of a draft, in the order they run */

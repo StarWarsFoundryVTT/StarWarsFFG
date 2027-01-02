@@ -1,7 +1,7 @@
 export function registerTokenControls() {
   game.settings.register("starwarsffg", "showMinionCount", {
-    name: game.i18n.localize("SWFFG.Settings.showMinionCount.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.showMinionCount.Hint"),
+    name: _loc("SWFFG.Settings.showMinionCount.Name"),
+    hint: "SWFFG.Settings.showMinionCount.Hint",
     scope: "world",
     config: false,
     default: true,
@@ -9,8 +9,8 @@ export function registerTokenControls() {
     onChange: (rule) => window.location.reload()
   });
   game.settings.register("starwarsffg", "showAdversaryCount", {
-    name: game.i18n.localize("SWFFG.Settings.showAdversaryCount.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.showAdversaryCount.Hint"),
+    name: _loc("SWFFG.Settings.showAdversaryCount.Name"),
+    hint: "SWFFG.Settings.showAdversaryCount.Hint",
     scope: "world",
     config: false,
     default: true,
@@ -18,8 +18,8 @@ export function registerTokenControls() {
     onChange: (rule) => window.location.reload()
   });
     game.settings.register("starwarsffg", "adversaryItemName", {
-    name: game.i18n.localize("SWFFG.Settings.AdversaryItemName.Name"),
-    hint: game.i18n.localize("SWFFG.Settings.AdversaryItemName.Hint"),
+    name: _loc("SWFFG.Settings.AdversaryItemName.Name"),
+    hint: "SWFFG.Settings.AdversaryItemName.Hint",
     scope: "world",
     config: false,
     default: "Adversary",

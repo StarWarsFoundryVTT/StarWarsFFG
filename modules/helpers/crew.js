@@ -87,7 +87,7 @@ export async function change_role(vehicle_actor, crew_member, old_crew_role, new
 
     if (flag_data.filter(i => i.actor_id === crew_member && i.role === new_crew_role).length > 0) {
       CONFIG.logger.debug("Crew member already has same role, aborting");
-      ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Duplicate"));
+      ui.notifications.warn("SWFFG.Crew.Role.Duplicate", { localize: true });
       return;
     }
 
@@ -155,7 +155,7 @@ export function build_crew_roll(vehicle, crew_id, crew_role) {
   const crew_member = game.actors.get(crew_id);
   const vehicle_actor = game.actors.get(vehicle);
   if (crew_member === undefined) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Actor.Removed"));
+    ui.notifications.warn("SWFFG.Crew.Actor.Removed", { localize: true });
     deregister_crew(vehicle_actor, crew_id, crew_role);
     return false;
   }
@@ -170,12 +170,12 @@ export function build_crew_roll(vehicle, crew_id, crew_role) {
   const role_info = registeredRoles.filter(i => i.role_name === crew_role);
   // validate the role still exists in our settings
   if (role_info.length === 0) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Removed"));
+    ui.notifications.warn("SWFFG.Crew.Role.Removed", { localize: true });
     return false;
   }
   // validate that it's a valid role
   if (role_info[0].role_skill === undefined) {
-    ui.notifications.warn(game.i18n.localize("SWFFG.Crew.Role.Invalid"));
+    ui.notifications.warn("SWFFG.Crew.Role.Invalid", { localize: true });
     return false;
   }
   // check if the pool uses handling
@@ -258,7 +258,7 @@ export async function handlePilotCheck(vehicle, pilot_id) {
   await DiceHelpers.displayRollDialog(
     crewSheet,
     pool,
-    `${game.i18n.localize("SWFFG.Rolling")} ${skill}`,
+    `${_loc("SWFFG.Rolling")} ${skill}`,
     skill,
     card_data
   );
@@ -283,7 +283,7 @@ export async function selectRoles(vehicle, crew_member_id) {
 
   new Dialog(
     {
-      title: game.i18n.localize("SWFFG.Crew.Title"),
+      title: _loc("SWFFG.Crew.Title"),
       content: content,
       buttons: {
         confirm: {

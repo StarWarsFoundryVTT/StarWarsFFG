@@ -182,7 +182,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
     this.compendiumData = {};
 
     if (game.users.filter(u => u.isGM && u.active).length === 0) {
-      ui.notifications.error(game.i18n.localize("SWFFG.CharacterCreator.Checks.GM"));
+      ui.notifications.error("SWFFG.CharacterCreator.Checks.GM", { localize: true });
       return this.close();
     }
     // configure socket events
@@ -1359,11 +1359,11 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
       const baseCost = (owned + 1) * 10;
       const increasedCost = baseCost + 10;
       if (baseCost > availableXP) {
-        return ui.notifications.warn(game.i18n.localize("SWFFG.Actors.Sheets.Purchase.NotEnoughXP"));
+        return ui.notifications.warn("SWFFG.Actors.Sheets.Purchase.NotEnoughXP", { localize: true });
       } else if (increasedCost > availableXP) {
         outCareer = [];
       }
-      const itemType =  game.i18n.localize("TYPES.Item.specialization");
+      const itemType =  _loc("TYPES.Item.specialization");
       groups.push("Universal");
       groups.push("In Career");
       groups.push("Out of Career");
@@ -1406,7 +1406,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
         }
       }
       selectableItems = sortDataBy(selectableItems, "name");
-      const itemType = game.i18n.localize("TYPES.Item.forcepower");
+      const itemType = _loc("TYPES.Item.forcepower");
       groups.sort();
       const content = await foundry.applications.handlebars.renderTemplate(template, { selectableItems, itemType: itemType, itemCategory: "forcepower", groups: groups });
       // actually show the purchase menu
@@ -1529,12 +1529,12 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
   async showPurchaseConfirmation(itemType, content) {
     const dialog = new Dialog(
       {
-        title: game.i18n.format("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
+        title: _loc("SWFFG.Actors.Sheets.Purchase.DialogTitle", {itemType: itemType}),
         content: content,
         buttons: {
           done: {
             icon: '<i class="fa-regular fa-circle-up"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.ConfirmPurchase"),
             callback: async (purchaseWindow) => {
               CONFIG.logger.debug(purchaseWindow);
               const cost = $("#ffgPurchase option:selected", purchaseWindow).data("cost");
@@ -1557,7 +1557,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
           },
           cancel: {
             icon: '<i class="fas fa-cancel"></i>',
-            label: game.i18n.localize("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
+            label: _loc("SWFFG.Actors.Sheets.Purchase.CancelPurchase"),
           },
         },
       },
