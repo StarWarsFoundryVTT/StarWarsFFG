@@ -134,5 +134,5 @@ export async function changeSkillCharacteristic(
 
   const dialog = page.locator('.dialog', { has: page.locator('.skill-characteristic-select-dialog') }).last();
   await dialog.locator(`input[type="radio"][value="${characteristic}"]`).check();
-  await dialog.locator('[data-button="one"]').click();
+  await dialog.locator('[data-action="one"]').click();
 }
