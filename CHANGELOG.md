@@ -1,3 +1,7 @@
+`Unreleased`
+* Enhancements:
+  * Save XP adjustments and grants with their log entries.
+
 `2.1.0`
 * Features:
   * Foundry v14 support added, v13 dropped
