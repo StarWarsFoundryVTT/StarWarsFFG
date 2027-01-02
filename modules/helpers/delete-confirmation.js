@@ -1,3 +1,5 @@
+const { DialogV2 } = foundry.applications.api;
+
 const DELETE_CONTROLS = '.item-delete, .crew-delete, .remove-item, .flat_editor[data-action="delete"]';
 
 export function confirmDeletes(element) {
@@ -7,9 +9,9 @@ export function confirmDeletes(element) {
     if (!control || !element.contains(control) || event.shiftKey) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: {title: game.i18n.localize("SWFFG.DeleteConfirm.Title")},
-      content: `<p>${game.i18n.localize("SWFFG.DeleteConfirm.Body")}</p>`,
+    const confirmed = await DialogV2.confirm({
+      window: {title: "SWFFG.DeleteConfirm.Title"},
+      content: `<p>${_loc("SWFFG.DeleteConfirm.Body")}</p>`,
     });
     if (!confirmed) return;
     const replay = new MouseEvent("click", {bubbles: true, cancelable: true, shiftKey: true});
