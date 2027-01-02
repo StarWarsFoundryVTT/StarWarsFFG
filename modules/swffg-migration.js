@@ -1,5 +1,9 @@
 import ModifierHelpers from "./helpers/modifiers.js";
 
+const { DialogV2 } = foundry.applications.api;
+const { renderTemplate } = foundry.applications.handlebars;
+const { deepClone } = foundry.utils;
+
 /**
  * Handles all logic related to migrating the system to a new version, including sending notifications
  * @returns {Promise<void>}
@@ -46,7 +50,7 @@ async function handleMigration(oldVersion, newVersion) {
  */
 async function sendChanges(newVersion) {
   const template = "systems/starwarsffg/templates/notifications/new_version.html";
-  const html = await foundry.applications.handlebars.renderTemplate(template, { version: newVersion });
+  const html = await renderTemplate(template, { version: newVersion });
   const messageData = {
     user: game.user.id,
     style: CONST.CHAT_MESSAGE_STYLES.OTHER,
@@ -199,16 +203,16 @@ async function migrateTo1907() {
         }
         // wounds, soak, strain, defense, encumbrance
         inputStats.system.stats = {
-          wounds: foundry.utils.deepClone(actor.system.stats.wounds),
-          soak: foundry.utils.deepClone(actor.system.stats.soak),
-          defence: foundry.utils.deepClone(actor.system.stats.defence),
-          encumbrance: foundry.utils.deepClone(actor.system.stats.encumbrance),
+          wounds: deepClone(actor.system.stats.wounds),
+          soak: deepClone(actor.system.stats.soak),
+          defence: deepClone(actor.system.stats.defence),
+          encumbrance: deepClone(actor.system.stats.encumbrance),
         };
         if (actor.type !== "rival") {
-          inputStats.system.stats.strain = foundry.utils.deepClone(actor.system.stats.strain);
+          inputStats.system.stats.strain = deepClone(actor.system.stats.strain);
         }
         // skills
-        inputStats.system.skills = foundry.utils.deepClone(actor.system.skills);
+        inputStats.system.skills = deepClone(actor.system.skills);
       }
 
       for (const item of actor.items) {
@@ -223,12 +227,12 @@ async function migrateTo1907() {
       }
 
       const updatedStats = game.actors.get(actor.id);
-      const finalStats = foundry.utils.deepClone(inputStats);
+      const finalStats = deepClone(inputStats);
 
       if (["character", "nemesis", "rival"].includes(actor.type)) {
         // characteristics
         for (const characteristic in actor.system.characteristics) {
-          finalStats.system.characteristics[characteristic].value = updatedStats.system.characteristics[characteristic].value - ((updatedStats.system.characteristics[characteristic].value - foundry.utils.deepClone(inputStats.system.characteristics[characteristic].value)) * 2);
+          finalStats.system.characteristics[characteristic].value = updatedStats.system.characteristics[characteristic].value - ((updatedStats.system.characteristics[characteristic].value - deepClone(inputStats.system.characteristics[characteristic].value)) * 2);
         }
         // wounds
         finalStats.system.stats.wounds.max = updatedStats.system.stats.wounds.max - ((updatedStats.system.stats.wounds.max - inputStats.system.stats.wounds.max) * 2);
@@ -246,7 +250,7 @@ async function migrateTo1907() {
 
         // skills
         for (const skill in actor.system.skills) {
-          finalStats.system.skills[skill].rank = updatedStats.system.skills[skill].rank - ((updatedStats.system.skills[skill].rank - foundry.utils.deepClone(inputStats.system.skills[skill].rank)) * 2);
+          finalStats.system.skills[skill].rank = updatedStats.system.skills[skill].rank - ((updatedStats.system.skills[skill].rank - deepClone(inputStats.system.skills[skill].rank)) * 2);
         }
 
         await updatedStats.update({system: finalStats.system});
@@ -414,20 +418,18 @@ async function migrateTo1907() {
 }
 
 async function warnUnsupportedWorld() {
-  const content = game.i18n.localize("SWFFG.Migrate.Unsupported.Text");
-  new Dialog(
-    {
-      title: game.i18n.localize("SWFFG.Migrate.Unsupported.Title"),
-      content: content,
-      buttons: {
-        ok: {
-          icon: '<i class="fas fa-exclamation"></i>',
-          label: game.i18n.localize("SWFFG.Migrate.Unsupported.Button"),
-        },
+  const content = _loc("SWFFG.Migrate.Unsupported.Text");
+  new DialogV2({
+    position: { width: 400 },
+    window: { title: "SWFFG.Migrate.Unsupported.Title" },
+    classes: ["starwarsffg", "starwarsffg-dialog", "themed", "theme-light"],
+    content,
+    buttons: [
+      {
+        action: "ok",
+        icon: "fas fa-exclamation",
+        label: "SWFFG.Migrate.Unsupported.Button",
       },
-    },
-    {
-      classes: ["dialog", "starwarsffg"],
-    }
-  ).render(true);
+    ],
+  }).render({ force: true });
 }
